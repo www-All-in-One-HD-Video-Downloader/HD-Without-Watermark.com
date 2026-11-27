@@ -1,14 +1,14 @@
-const CACHE_NAME = 'allsnap-pro-auto-sync-v1';
+const CACHE_NAME = 'allsnap-pro-auto-sync-v3';
 
-self.addEventListener('install', (event) => {
+self.addEventListener('install', () => {
   self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    ).then(() => self.clients.claim())
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
   );
 });
 
@@ -18,7 +18,7 @@ self.addEventListener('message', (event) => {
   }
 });
 
-// Network-First: Always fetch latest website changes so installed PWA stays in sync
+// Network-First: Always pulls latest website updates so the installed PWA updates automatically
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
