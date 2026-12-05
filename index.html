@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>AllSnap Pro v4.0 — Ultra HDR Video Downloader</title>
+  <title>AllSnap Pro v4.1 — Ultra HDR Universal Video &amp; Movie Downloader</title>
 
   <!-- SEO, PWA & Meta Suggestions -->
-  <meta name="description" content="AllSnap Pro v4.0 is a free ultra-fast HD Video Downloader for TikTok, Meta (Facebook & Instagram), Snapchat, YouTube, VidMate, and Any Website / Movie / Series URL with Batch Queue, QR Phone Transfer, Studio Controls, and Auto-Updating App." />
-  <meta name="keywords" content="TikTok video downloader, Meta video downloader, Facebook reels downloader, Instagram reels downloader, Snapchat spotlight downloader, YouTube video downloader, VidMate video downloader, universal website video downloader, movie series video downloader, batch video downloader, HD video download, AllSnap Pro" />
+  <meta name="description" content="AllSnap Pro v4.1 is a free ultra-fast HD Video Downloader for TikTok, Meta (Facebook & Instagram), Snapchat, YouTube, VidMate (sharevideo1.com), MoviesMod, DriveSeed, X/Twitter, Dailymotion, Google Drive, and Any Website / Movie / Series URL." />
+  <meta name="keywords" content="TikTok video downloader, Meta video downloader, Facebook reels downloader, Instagram reels downloader, Snapchat spotlight downloader, YouTube video downloader, VidMate sharevideo1 downloader, MoviesMod DriveSeed downloader, universal website video downloader, movie series video downloader, batch video downloader, HD video download, AllSnap Pro" />
   <meta name="author" content="AllSnap Pro" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="theme-color" content="#05060b" />
@@ -20,14 +20,14 @@
 
   <!-- Open Graph / Meta Tags -->
   <meta property="og:locale" content="en_US" />
-  <meta property="og:title" content="AllSnap Pro v4.0 — All-in-One & Universal Web HD Video Downloader" />
-  <meta property="og:description" content="Download TikTok, Meta (Facebook & Instagram), Snapchat, YouTube, VidMate & any public Website/Movie/Series videos in HD quality with Batch Mode, QR Transfer & original audio." />
+  <meta property="og:title" content="AllSnap Pro v4.1 — All-in-One & Universal Web HD Video Downloader" />
+  <meta property="og:description" content="Download TikTok, Meta (Facebook & Instagram), Snapchat, YouTube, VidMate sharevideo1.com, MoviesMod & any public Website/Movie/Series videos in HD quality." />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="AllSnap Pro" />
 
   <!-- Twitter Card Meta Tags -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="AllSnap Pro v4.0 — All-in-One & Universal Web HD Video Downloader" />
+  <meta name="twitter:title" content="AllSnap Pro v4.1 — All-in-One & Universal Web HD Video Downloader" />
   <meta name="twitter:description" content="Fast, free & Ultra HDR Universal video downloader. Installable PWA App with auto-updates." />
 
   <!-- Dynamic PWA Manifest Placeholder -->
@@ -58,7 +58,6 @@
       --muted: #9ca3af;
     }
 
-    /* True HDR Wide-Gamut P3 Colors on Supported Displays */
     @supports (color: color(display-p3 1 1 1)) {
       :root {
         --accent-1: color(display-p3 0 0.98 0.93);
@@ -69,7 +68,6 @@
       }
     }
 
-    /* Selectable HDR Color Themes */
     body[data-theme="emerald"] {
       --accent-1: #10f5a0;
       --accent-2: #00b4d8;
@@ -99,7 +97,6 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* Allow typing & pasting only inside URL input fields */
     input, textarea {
       -webkit-user-select: text !important;
       -moz-user-select: text !important;
@@ -111,7 +108,6 @@
       -webkit-user-drag: none; 
     }
 
-    /* Smooth Up/Down Scrolling + No-Zoom */
     html {
       scroll-behavior: smooth;
       overflow-y: auto;
@@ -134,7 +130,6 @@
       touch-action: pan-x pan-y;
     }
 
-    /* HDR Animated Aurora Background Layer */
     .hdr-backdrop {
       position: fixed;
       inset: 0;
@@ -195,7 +190,6 @@
       100% { background-position: 0% 50%; }
     }
 
-    /* Offline Banner */
     .offline-banner {
       display: none;
       background: rgba(255, 37, 110, 0.92);
@@ -208,7 +202,6 @@
     }
     .offline-banner.visible { display: block; }
 
-    /* Glassmorphic Header */
     header {
       width: 100%;
       padding: 14px 24px;
@@ -340,7 +333,6 @@
       box-shadow: 0 0 8px var(--success);
     }
 
-    /* Main Container */
     main {
       flex: 1 0 auto;
       width: 100%;
@@ -350,7 +342,6 @@
       padding: 36px 24px 64px;
     }
 
-    /* Pages */
     .page {
       display: none;
       width: 100%;
@@ -364,7 +355,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* HOME PAGE */
     .hero {
       text-align: center;
       max-width: 880px;
@@ -409,7 +399,6 @@
       line-height: 1.65;
     }
 
-    /* Platform Pills */
     .platform-pills {
       display: flex;
       flex-wrap: wrap;
@@ -466,7 +455,6 @@
       box-shadow: 0 0 24px rgba(16, 245, 160, 0.3);
     }
 
-    /* Mode Switcher Bar */
     .mode-controls {
       display: flex;
       justify-content: space-between;
@@ -547,7 +535,6 @@
       background: #000;
     }
 
-    /* HDR Input Box + Live Detector + Suggestions Dropdown */
     .search-zone { position: relative; z-index: 20; width: 100%; }
 
     .input-card {
@@ -661,7 +648,6 @@
     .submit-btn:hover { transform: translateY(-1px); box-shadow: 0 12px 34px rgba(255, 37, 110, 0.55); }
     .submit-btn:active { transform: scale(0.98); }
 
-    /* Batch Queue Card */
     .batch-panel {
       display: none;
       background: var(--surface);
@@ -763,7 +749,6 @@
     .mini-btn.active { border-color: var(--accent-1); color: var(--accent-1); background: rgba(0, 245, 235, 0.12); }
     .mini-btn.primary { background: linear-gradient(135deg, var(--accent-1), #00b4d8); color: #000; border: none; }
 
-    /* Smart & Meta Suggestions Panel */
     .suggestions-box {
       display: none;
       margin-top: 10px;
@@ -824,7 +809,6 @@
     }
     .sug-hint { font-size: 0.74rem; color: var(--muted); white-space: nowrap; }
 
-    /* Quick Meta Suggestion Bar */
     .quick-suggestions {
       margin-top: 14px;
       display: flex;
@@ -872,7 +856,6 @@
       box-shadow: 0 8px 24px rgba(255, 37, 110, 0.14);
     }
 
-    /* Live Stats Strip */
     .stats-strip {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
@@ -910,7 +893,6 @@
     .stat-val { font-size: 1.15rem; font-weight: 800; color: #fff; }
     .stat-lbl { font-size: 0.75rem; color: var(--muted); }
 
-    /* Features Grid */
     .features {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -951,7 +933,6 @@
     .feature-box h3 { font-size: 1.05rem; margin-bottom: 6px; }
     .feature-box p { font-size: 0.88rem; color: var(--muted); line-height: 1.5; }
 
-    /* RECENT DOWNLOADS HISTORY */
     .history-section {
       display: none;
       margin-top: 42px;
@@ -1112,7 +1093,6 @@
     .pin-btn:hover { color: var(--accent-4); background: rgba(255, 255, 255, 0.05); }
     .pin-btn.active { color: var(--accent-4); }
 
-    /* ABOUT, FAQ, COPYRIGHT, DIRECT PWA & CUSTOMER SERVICE SECTION */
     .about-section {
       margin-top: 52px;
       background: var(--surface);
@@ -1148,7 +1128,6 @@
     .about-card h4 { display: flex; align-items: center; gap: 8px; font-size: 0.98rem; margin-bottom: 8px; color: var(--accent-1); }
     .about-card p { color: var(--muted); font-size: 0.86rem; line-height: 1.55; }
 
-    /* FAQ Accordion */
     .faq-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
     .faq-title i { color: var(--accent-3); }
     .faq-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
@@ -1172,9 +1151,8 @@
       max-height: 0; overflow: hidden; transition: max-height 0.28s ease;
       padding: 0 16px; color: var(--muted); font-size: 0.86rem; line-height: 1.6;
     }
-    .faq-item.open .faq-a { max-height: 260px; padding-bottom: 14px; }
+    .faq-item.open .faq-a { max-height: 280px; padding-bottom: 14px; }
 
-    /* Copyright Box */
     .copyright-box {
       background: linear-gradient(135deg, rgba(109, 106, 255, 0.1), rgba(255, 37, 110, 0.08));
       border: 1px solid rgba(109, 106, 255, 0.28);
@@ -1190,7 +1168,6 @@
     }
     .copyright-box i { color: var(--accent-4); font-size: 1.15rem; margin-top: 3px; }
 
-    /* Direct Download App (PWA Auto-Sync) Box */
     .pwa-download-box {
       background: linear-gradient(135deg, rgba(0, 245, 235, 0.12), rgba(109, 106, 255, 0.14));
       border: 1px solid rgba(0, 245, 235, 0.35);
@@ -1247,9 +1224,6 @@
 
     .pwa-status-text { font-size: 0.76rem; color: var(--muted); }
 
-    /* =======================================================
-       ADVANCE & COLOURFUL CUSTOMER SERVICE + OFFICIAL CHANNEL
-       ======================================================= */
     .wa-support-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
@@ -1441,7 +1415,6 @@
       box-shadow: 0 8px 26px rgba(255, 37, 110, 0.34);
     }
 
-    /* STEP-BY-STEP LOADING OVERLAY */
     #loading-screen {
       display: none;
       position: fixed;
@@ -1501,7 +1474,6 @@
       background: rgba(16, 245, 160, 0.1);
     }
 
-    /* RESULT PAGE (NEXT PAGE) — RESPONSIVE & OVERFLOW-PROOF */
     .result-topbar {
       display: flex;
       justify-content: space-between;
@@ -1595,7 +1567,6 @@
     .media-box.vertical video { object-fit: cover; }
     .media-box img, .media-box iframe { display: none; }
 
-    /* Pro Studio Bar under video */
     .studio-bar {
       width: 100%;
       max-width: 100%;
@@ -1706,7 +1677,6 @@
     .dl-secondary { background: linear-gradient(135deg, var(--accent-2), var(--accent-3)); color: #fff; box-shadow: 0 8px 26px rgba(255, 37, 110, 0.28); }
     .dl-audio { background: var(--surface-light); color: var(--text); border: 1px solid var(--border); }
 
-    /* MODALS (QR Phone Transfer & Advanced Colorful 15s WhatsApp Ads) */
     .modal-backdrop {
       display: none;
       position: fixed;
@@ -1761,9 +1731,6 @@
     }
     .modal-close-btn:hover { border-color: var(--accent-1); background: rgba(0, 245, 235, 0.12); }
 
-    /* =======================================================
-       ADVANCE & COLOURFUL 15-SECOND WHATSAPP CHANNEL & SUPPORT ADS
-       ======================================================= */
     .wa-ad-card {
       max-width: 440px;
       padding: 24px;
@@ -1989,7 +1956,6 @@
       box-shadow: 0 10px 28px rgba(255, 37, 110, 0.34);
     }
 
-    /* Toast Notification */
     .toast-container {
       position: fixed;
       bottom: 24px;
@@ -2019,7 +1985,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Scroll to Top */
     .scroll-top-btn {
       position: fixed; bottom: 24px; left: 24px;
       width: 42px; height: 42px; border-radius: 50%;
@@ -2031,7 +1996,6 @@
     .scroll-top-btn.visible { display: grid; }
     .scroll-top-btn:hover { border-color: var(--accent-1); color: var(--accent-1); }
 
-    /* Footer with Copyright */
     footer {
       text-align: center;
       padding: 26px 20px;
@@ -2044,18 +2008,9 @@
     }
     .footer-copy { color: #e5e7eb; font-weight: 600; }
 
-    /* ==========================================
-       RESPONSIVE BREAKPOINTS: MOBILE / LAPTOP / COMPUTER
-       ========================================== */
-
-    /* Large Desktop / Computer (>= 1367px) */
     @media (min-width: 1367px) {
-      .nav-container, main {
-        max-width: 1320px;
-      }
-      .hero {
-        max-width: 960px;
-      }
+      .nav-container, main { max-width: 1320px; }
+      .hero { max-width: 960px; }
       .result-grid {
         grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
         gap: 38px;
@@ -2063,22 +2018,16 @@
       }
     }
 
-    /* Laptop (1025px - 1366px) */
     @media (min-width: 1025px) and (max-width: 1366px) {
-      .nav-container, main {
-        max-width: 1140px;
-      }
+      .nav-container, main { max-width: 1140px; }
       .result-grid {
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         gap: 28px;
       }
     }
 
-    /* Tablet & Small Laptop (<= 900px) */
     @media (max-width: 900px) {
-      main {
-        padding: 28px 18px 56px;
-      }
+      main { padding: 28px 18px 56px; }
       .result-grid {
         grid-template-columns: minmax(0, 1fr);
         padding: 22px;
@@ -2086,90 +2035,35 @@
       }
     }
 
-    /* Mobile (<= 640px) */
     @media (max-width: 640px) {
-      header {
-        padding: 12px 14px;
-      }
-      .logo {
-        font-size: 1.25rem;
-        gap: 8px;
-      }
-      .logo-icon {
-        width: 36px;
-        height: 36px;
-        font-size: 1rem;
-      }
+      header { padding: 12px 14px; }
+      .logo { font-size: 1.25rem; gap: 8px; }
+      .logo-icon { width: 36px; height: 36px; font-size: 1rem; }
       .nav-link, .net-pill { display: none; }
-      main {
-        padding: 20px 12px 52px;
-      }
-      .hero-pill {
-        font-size: 0.74rem;
-        padding: 6px 12px;
-      }
-      .hero p {
-        font-size: 0.94rem;
-      }
-      .input-card {
-        flex-direction: column;
-        padding: 8px;
-      }
-      .input-wrapper {
-        padding: 0 10px;
-      }
-      .input-wrapper input {
-        font-size: 16px;
-        padding: 13px 2px;
-      }
-      .submit-btn {
-        padding: 14px;
-        width: 100%;
-      }
-      .result-topbar {
-        gap: 10px;
-      }
-      .quick-tools {
-        width: 100%;
-      }
-      .tool-btn {
-        flex: 1 1 auto;
-        justify-content: center;
-      }
+      main { padding: 20px 12px 52px; }
+      .hero-pill { font-size: 0.74rem; padding: 6px 12px; }
+      .hero p { font-size: 0.94rem; }
+      .input-card { flex-direction: column; padding: 8px; }
+      .input-wrapper { padding: 0 10px; }
+      .input-wrapper input { font-size: 16px; padding: 13px 2px; }
+      .submit-btn { padding: 14px; width: 100%; }
+      .result-topbar { gap: 10px; }
+      .quick-tools { width: 100%; }
+      .tool-btn { flex: 1 1 auto; justify-content: center; }
       .result-grid {
         grid-template-columns: minmax(0, 1fr);
         padding: 14px;
         gap: 20px;
         border-radius: 18px;
       }
-      .media-box.vertical {
-        width: min(100%, 270px);
-        max-height: 460px;
-      }
-      .studio-bar {
-        justify-content: center;
-      }
-      .about-section {
-        padding: 22px 16px;
-        margin-top: 36px;
-      }
-      .pwa-download-box {
-        padding: 16px;
-      }
-      .pwa-actions {
-        width: 100%;
-        align-items: stretch;
-      }
-      .pwa-btn-row {
-        justify-content: stretch;
-      }
-      .pwa-install-btn {
-        flex: 1;
-        justify-content: center;
-      }
-      .wa-card {
-        padding: 18px 16px;
-      }
+      .media-box.vertical { width: min(100%, 270px); max-height: 460px; }
+      .studio-bar { justify-content: center; }
+      .about-section { padding: 22px 16px; margin-top: 36px; }
+      .pwa-download-box { padding: 16px; }
+      .pwa-actions { width: 100%; align-items: stretch; }
+      .pwa-btn-row { justify-content: stretch; }
+      .pwa-install-btn { flex: 1; justify-content: center; }
+      .wa-card { padding: 18px 16px; }
       .sug-meta-group { display: none; }
       .toast-container { right: 12px; left: 12px; bottom: 12px; }
     }
@@ -2197,7 +2091,7 @@
           <i class="fa-solid fa-cloud-arrow-down"></i>
         </div>
         <span>AllSnap</span>
-        <span class="hdr-tag">v4.0 HDR</span>
+        <span class="hdr-tag">v4.1 HDR</span>
       </a>
       <div class="nav-right">
         <a href="#about-website" class="nav-link" id="aboutNavLink">About &amp; App</a>
@@ -2221,14 +2115,14 @@
       <div class="hero">
         <div class="hero-pill">
           <i class="fa-solid fa-wand-magic-sparkles"></i>
-          <span>v4.0 Ultra • Universal Web, Movies &amp; VidMate • Batch Queue • QR Transfer</span>
+          <span>v4.1 Ultra • VidMate (sharevideo1) • MoviesMod / DriveSeed • X, Dailymotion &amp; Live Web</span>
         </div>
         <h1>
           All-in-One HD Video Downloader <br />
           <span class="highlight">Fast, Clean &amp; Ultra HDR</span>
         </h1>
         <p>
-          Paste single or multiple public links from TikTok, Meta (Facebook &amp; Instagram), Snapchat, YouTube, VidMate, or any Google / Website video, movie &amp; series URL to watch and download in crisp HD.
+          Paste single links or full WhatsApp share text from TikTok, Meta (Facebook &amp; Instagram), Snapchat, YouTube, VidMate (<code>sharevideo1.com</code>), MoviesMod, DriveSeed, Google Drive, X/Twitter, Dailymotion, Vimeo, or any live Website / Movie URL.
         </p>
 
         <!-- Platform Pills -->
@@ -2256,7 +2150,7 @@
           </button>
         </div>
 
-        <!-- Mode Controls (Single vs Batch Queue + Auto-Fetch) -->
+        <!-- Mode Controls -->
         <div class="mode-controls">
           <div class="mode-tabs">
             <button type="button" class="mode-tab active" id="singleModeBtn">
@@ -2276,7 +2170,6 @@
 
         <!-- Search & Smart Meta Suggestions Zone -->
         <div class="search-zone">
-          <!-- Single Mode Form -->
           <form id="downloadForm" class="input-card">
             <div class="input-wrapper">
               <i class="fa-solid fa-link input-link-icon"></i>
@@ -2286,7 +2179,7 @@
               <input
                 type="text"
                 id="videoUrl"
-                placeholder="Paste TikTok, FB, IG, Snap, YouTube, VidMate or Any Website / Movie URL..."
+                placeholder="Paste link or full VidMate / MoviesMod / Social share text..."
                 required
                 autocomplete="off"
               />
@@ -2307,7 +2200,7 @@
             <textarea
               id="batchTextarea"
               class="batch-textarea"
-              placeholder="Paste multiple video links (Social, VidMate, or Website/Movie URLs) one per line..."
+              placeholder="Paste multiple video links (Social, VidMate sharevideo1.com, MoviesMod/DriveSeed, or any Website/Movie URLs) one per line..."
             ></textarea>
             <div class="batch-actions">
               <span class="batch-hint"><i class="fa-solid fa-circle-info"></i> Processes up to 8 public links in queue</span>
@@ -2326,7 +2219,7 @@
           <!-- Live Smart & Meta Suggestions Dropdown -->
           <div class="suggestions-box" id="suggestionsBox">
             <div class="sug-header">
-              <span><i class="fa-solid fa-wand-magic-sparkles"></i> Smart &amp; Universal Link Suggestions</span>
+              <span><i class="fa-solid fa-wand-magic-sparkles"></i> Smart &amp; Live Web URL Formats</span>
               <button type="button" class="sug-close" id="closeSugBtn"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <div class="sug-list" id="sugList"></div>
@@ -2338,9 +2231,10 @@
             <button type="button" class="quick-sug-chip" data-example="https://www.tiktok.com/@tiktok/video/">TikTok HD</button>
             <button type="button" class="quick-sug-chip" data-example="https://www.facebook.com/reel/">Meta FB Reels</button>
             <button type="button" class="quick-sug-chip" data-example="https://www.instagram.com/reel/">Meta IG Reels</button>
-            <button type="button" class="quick-sug-chip" data-example="https://www.snapchat.com/spotlight/">Snap Spotlight</button>
-            <button type="button" class="quick-sug-chip" data-example="https://youtube.com/shorts/">YT Shorts</button>
-            <button type="button" class="quick-sug-chip" data-example="https://www.vidmateapp.com/">VidMate URL</button>
+            <button type="button" class="quick-sug-chip" data-example="http://sharevideo1.com/v/">VidMate Share</button>
+            <button type="button" class="quick-sug-chip" data-example="https://moviesmod.free/">MoviesMod</button>
+            <button type="button" class="quick-sug-chip" data-example="https://drive.google.com/file/d/">Google Drive</button>
+            <button type="button" class="quick-sug-chip" data-example="https://x.com/">X / Twitter</button>
             <button type="button" class="quick-sug-chip" data-example="https://">Any Web / Movie URL</button>
           </div>
         </div>
@@ -2374,7 +2268,7 @@
             <div class="stat-icon" style="color: var(--success);"><i class="fa-solid fa-globe"></i></div>
             <div>
               <div class="stat-val">Universal Web</div>
-              <div class="stat-lbl">Social + VidMate + Sites</div>
+              <div class="stat-lbl">VidMate + Movies + Sites</div>
             </div>
           </div>
         </div>
@@ -2384,8 +2278,8 @@
             <div class="feature-icon">
               <i class="fa-solid fa-bolt"></i>
             </div>
-            <h3>Universal Web &amp; Movie Scraper</h3>
-            <p>Supports TikTok, Meta, Snapchat, YouTube, VidMate links, and public website/movie/series video URLs with MP4 &amp; HLS streams.</p>
+            <h3>VidMate &amp; Live Web Decoder</h3>
+            <p>Automatically extracts &amp; decodes VidMate <code>sharevideo1.com/v/...</code> links (even from full WhatsApp share text), plus MoviesMod, DriveSeed, Google Drive, X, Dailymotion &amp; Vimeo.</p>
           </div>
           <div class="feature-box">
             <div class="feature-icon">
@@ -2399,7 +2293,7 @@
               <i class="fa-solid fa-rotate"></i>
             </div>
             <h3>Auto-Sync Cross-Device App</h3>
-            <p>Optimized automatically for Mobile, Laptop &amp; Desktop Computers with live speed download progress.</p>
+            <p>Smart large-movie download handoff (.mkv / &gt;60MB) prevents browser memory crashes across Mobile, Laptop &amp; PC.</p>
           </div>
         </div>
       </div>
@@ -2442,17 +2336,17 @@
           <div class="about-header-icon">
             <i class="fa-solid fa-circle-info"></i>
           </div>
-          <h2>About AllSnap Pro v4.0 — Ultra HDR Universal Downloader</h2>
+          <h2>About AllSnap Pro v4.1 — Ultra HDR Universal Downloader</h2>
         </div>
 
         <p class="about-desc">
-          <strong>AllSnap Pro v4.0</strong> is an advanced, ultra-fast <strong>All-in-One &amp; Universal Web Video Downloader</strong> engineered for <strong>Mobile, Laptop, and Desktop Computers</strong>. Preview, batch-fetch, and save public videos, Reels, Stories, Shorts, <strong>VidMate links</strong>, and public <strong>Website / Movie / Series video URLs</strong> from Google or across the web in HD quality.
+          <strong>AllSnap Pro v4.1</strong> is an advanced, ultra-fast <strong>All-in-One &amp; Universal Web Video Downloader</strong> engineered for <strong>Mobile, Laptop, and Desktop Computers</strong>. Preview, batch-fetch, and save public videos, Reels, Stories, Shorts, <strong>VidMate share links (<code>sharevideo1.com</code>)</strong>, and public <strong>Website / Movie / Series URLs</strong> (MoviesMod, DriveSeed, Google Drive, X/Twitter, Dailymotion, Vimeo, Archive.org, Pixeldrain) in HD quality.
         </p>
 
         <div class="about-grid">
           <div class="about-card">
-            <h4><i class="fa-solid fa-list-check"></i> Single or Batch Mode</h4>
-            <p>Paste one link for instant preview, or switch to Batch Queue to process up to 8 links together with a live progress bar.</p>
+            <h4><i class="fa-solid fa-list-check"></i> Smart Share-Text Parser</h4>
+            <p>Paste a direct link or an entire WhatsApp/VidMate message with emojis &amp; titles—AllSnap automatically isolates the true video link and ignores app promo links.</p>
           </div>
           <div class="about-card">
             <h4><i class="fa-solid fa-lock-open"></i> 100% Free &amp; Smart Privacy</h4>
@@ -2464,7 +2358,7 @@
           </div>
         </div>
 
-        <!-- FAQ Accordion (10 Questions) -->
+        <!-- FAQ Accordion -->
         <div class="faq-title">
           <i class="fa-solid fa-circle-question"></i> Frequently Asked Questions
         </div>
@@ -2475,12 +2369,30 @@
               <i class="fa-solid fa-chevron-down"></i>
             </button>
             <div class="faq-a">
-              Yes! AllSnap Pro v4.0 uses upgraded multi-mirror extractors to fetch the highest quality clean HD MP4 streams available from each platform or website.
+              Yes! AllSnap Pro v4.1 uses upgraded multi-mirror extractors to fetch the highest quality clean HD MP4/MKV streams available from each platform or website.
             </div>
           </div>
           <div class="faq-item">
             <button type="button" class="faq-q">
-              <span>2. When do Recent Downloads reset automatically?</span>
+              <span>2. How do VidMate (sharevideo1.com) links work?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-a">
+              When you share a video from VidMate to WhatsApp, it creates a link like <code>http://sharevideo1.com/v/dmc3NjVGRWJhTXc=?t=ytb&amp;f=sy</code>. You can paste just that link OR the entire WhatsApp message—AllSnap Pro decodes the Base64 video token automatically and extracts the HD video &amp; MP3 audio!
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>3. How do MoviesMod, DriveSeed, Google Drive &amp; live Movie websites work?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-a">
+              AllSnap Pro scans movie pages and cloud file hosts (MoviesMod, DriveSeed, HubCloud, GDFlix, Google Drive, Pixeldrain, Internet Archive) to extract direct <code>.mp4</code>, <code>.mkv</code>, <code>.m3u8</code>, and cloud mirror download links. Large files (&gt;60MB or .mkv) hand off smoothly to your browser's native download manager.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>4. When do Recent Downloads reset automatically?</span>
               <i class="fa-solid fa-chevron-down"></i>
             </button>
             <div class="faq-a">
@@ -2489,29 +2401,11 @@
           </div>
           <div class="faq-item">
             <button type="button" class="faq-q">
-              <span>3. Why cannot private or DRM-protected videos be downloaded?</span>
-              <i class="fa-solid fa-chevron-down"></i>
-            </button>
-            <div class="faq-a">
-              Only publicly accessible videos, Reels, Spotlight links, and open HTML5/MP4/HLS web streams can be fetched. Private posts or DRM-encrypted paid streaming platforms (like Netflix/Prime) block direct extraction.
-            </div>
-          </div>
-          <div class="faq-item">
-            <button type="button" class="faq-q">
-              <span>4. How does the Direct App Download update automatically?</span>
-              <i class="fa-solid fa-chevron-down"></i>
-            </button>
-            <div class="faq-a">
-              AllSnap Pro uses a Network-First Progressive Web App Service Worker. Whenever any new feature or fix is uploaded to the website, your installed app automatically fetches and updates itself on your next open.
-            </div>
-          </div>
-          <div class="faq-item">
-            <button type="button" class="faq-q">
               <span>5. Which platforms, websites, and video formats are supported?</span>
               <i class="fa-solid fa-chevron-down"></i>
             </button>
             <div class="faq-a">
-              You can download TikTok, Meta Facebook &amp; Instagram, Snapchat, YouTube, VidMate links, and public website / movie / series / direct video URLs found on Google in HD MP4, WebM, HLS (.m3u8), JPG thumbnails, PNG frames, and MP3/M4A audio.
+              You can download TikTok, Meta Facebook &amp; Instagram, Snapchat, YouTube, VidMate (<code>sharevideo1.com</code>), X/Twitter, Dailymotion, Vimeo, Reddit, Google Drive, Pixeldrain, Archive.org, MoviesMod/DriveSeed, and public website video URLs in HD MP4, MKV, WebM, HLS (.m3u8), JPG thumbnails, PNG frames, and MP3/M4A audio.
             </div>
           </div>
           <div class="faq-item">
@@ -2520,7 +2414,7 @@
               <i class="fa-solid fa-chevron-down"></i>
             </button>
             <div class="faq-a">
-              Yes! After pasting a TikTok, Facebook, YouTube, or direct audio link, the studio page provides a dedicated Audio button to save the soundtrack in MP3 or M4A format.
+              Yes! After pasting a TikTok, Facebook, YouTube, VidMate, or direct audio link, the studio page provides a dedicated Audio button to save the soundtrack in MP3 or M4A format.
             </div>
           </div>
           <div class="faq-item">
@@ -2534,11 +2428,11 @@
           </div>
           <div class="faq-item">
             <button type="button" class="faq-q">
-              <span>8. What if the browser shows "Clipboard permission denied" when clicking Paste?</span>
+              <span>8. Why cannot private or DRM-protected videos be downloaded?</span>
               <i class="fa-solid fa-chevron-down"></i>
             </button>
             <div class="faq-a">
-              If your browser blocks one-click clipboard access, simply allow Clipboard Permission in site settings or tap inside the link box and press Ctrl+V (or long-press and select Paste on mobile).
+              Only publicly accessible videos, Reels, Spotlight links, and open HTML5/MP4/HLS/cloud streams can be fetched. Private posts or DRM-encrypted paid streaming platforms (like Netflix/Prime) block direct extraction.
             </div>
           </div>
           <div class="faq-item">
@@ -2577,7 +2471,7 @@
             </div>
             <div>
               <div class="pwa-title-row">
-                <h4>Direct Download — AllSnap Pro App v4.0</h4>
+                <h4>Direct Download — AllSnap Pro App v4.1</h4>
                 <span class="pwa-sync-badge">
                   <i class="fa-solid fa-rotate"></i> Auto-Updates with Website
                 </span>
@@ -2600,7 +2494,7 @@
           </div>
         </div>
 
-        <!-- Advance & Colourful Customer Service & Official WhatsApp Channel -->
+        <!-- Customer Service & Official WhatsApp Channel -->
         <div class="wa-support-grid">
           <div class="wa-card support-card">
             <div class="wa-card-top">
@@ -2696,7 +2590,6 @@
             <audio id="audioSync" preload="metadata"></audio>
           </div>
 
-          <!-- Pro Studio Playback Controls -->
           <div class="studio-bar" id="studioBar">
             <div class="speed-group">
               <span class="speed-label"><i class="fa-solid fa-gauge-high"></i> Speed:</span>
@@ -2756,7 +2649,7 @@
     </section>
   </main>
 
-  <!-- ADVANCE & COLOURFUL 15-SECOND AD MODAL (ROTATES WHATSAPP CHANNEL & CUSTOMER SERVICE) -->
+  <!-- 15-SECOND AD MODAL -->
   <div class="modal-backdrop" id="waAdModal">
     <div class="modal-card wa-ad-card" id="waAdCard">
       <div class="wa-ad-topbar">
@@ -2787,7 +2680,7 @@
 
       <h3 class="wa-ad-title" id="waAdTitle">Join Our Official WhatsApp Channel!</h3>
       <p id="waAdDesc">
-        Unlock instant update alerts, pro downloading tips, and early access to new AllSnap Pro v4.0 features.
+        Unlock instant update alerts, pro downloading tips, and early access to new AllSnap Pro v4.1 features.
       </p>
 
       <div class="wa-ad-perks" id="waAdPerks">
@@ -2838,13 +2731,13 @@
     <i class="fa-solid fa-arrow-up"></i>
   </button>
 
-  <!-- Footer with Copyright -->
+  <!-- Footer -->
   <footer>
     <div class="footer-copy">
-      <i class="fa-solid fa-copyright"></i> 2026 AllSnap Pro v4.0. All Rights Reserved.
+      <i class="fa-solid fa-copyright"></i> 2026 AllSnap Pro v4.1. All Rights Reserved.
     </div>
     <div>
-      All-in-One Ultra HDR Video Downloader (TikTok • Meta FB &amp; IG • Snapchat • YouTube • VidMate • Any Website / Movie / Series URL) — Protected &amp; Optimized for Mobile, Laptop &amp; Computer.
+      All-in-One Ultra HDR Video Downloader (TikTok • Meta FB &amp; IG • Snapchat • YouTube • VidMate sharevideo1 • MoviesMod / DriveSeed / GDrive / X / Dailymotion / Any Live Website) — Protected &amp; Optimized for Mobile, Laptop &amp; Computer.
     </div>
   </footer>
 
@@ -2862,7 +2755,7 @@
 
   <script>
     // ==========================================
-    // HIGH-LEVEL SECURITY: ANTI-COPY & NO-ZOOM SHIELD (SCROLL-SAFE)
+    // HIGH-LEVEL SECURITY: ANTI-COPY & NO-ZOOM SHIELD
     // ==========================================
     (function initHighSecurityAndNoZoom() {
       const isEditable = (el) => el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable);
@@ -2954,7 +2847,6 @@
     const pwaCheckUpdateBtn = document.getElementById('pwaCheckUpdateBtn');
     const pwaStatusText = document.getElementById('pwaStatusText');
 
-    // 15s Ad Elements (Rotating Channel + Customer Service)
     const waAdModal = document.getElementById('waAdModal');
     const waAdCard = document.getElementById('waAdCard');
     const waAdBadge = document.getElementById('waAdBadge');
@@ -2969,7 +2861,6 @@
     const waAdRingProgress = document.getElementById('waAdRingProgress');
     const waAdSeconds = document.getElementById('waAdSeconds');
 
-    // Mode, Batch, Theme, Net
     const singleModeBtn = document.getElementById('singleModeBtn');
     const batchModeBtn = document.getElementById('batchModeBtn');
     const batchPanel = document.getElementById('batchPanel');
@@ -2986,12 +2877,10 @@
     const netPill = document.getElementById('netPill');
     const netLabel = document.getElementById('netLabel');
 
-    // Stats
     const statTotalDownloads = document.getElementById('statTotalDownloads');
     const statPinnedCount = document.getElementById('statPinnedCount');
     const statBatchReady = document.getElementById('statBatchReady');
 
-    // Result Elements
     const mediaBox = document.getElementById('mediaBox');
     const videoPreview = document.getElementById('videoPreview');
     const imagePreview = document.getElementById('imagePreview');
@@ -3026,9 +2915,6 @@
     let currentHistoryFilter = 'all';
     let batchResultsCache = [];
 
-    // ==========================================
-    // TOASTS, THEMES, ONLINE STATUS & SHORTCUTS
-    // ==========================================
     function showToast(msg, icon = 'fa-solid fa-check') {
       const toast = document.createElement('div');
       toast.className = 'toast';
@@ -3042,7 +2928,6 @@
       }, 2800);
     }
 
-    // Theme Switcher with persistence
     const THEME_KEY = 'allsnap_theme_v3';
     function applyTheme(t) {
       document.body.dataset.theme = t;
@@ -3060,7 +2945,6 @@
       });
     });
 
-    // Online / Offline Status
     function updateNetworkState() {
       const online = navigator.onLine;
       offlineBanner.classList.toggle('visible', !online);
@@ -3071,7 +2955,6 @@
     window.addEventListener('offline', updateNetworkState);
     updateNetworkState();
 
-    // Auto-Fetch preference
     const AUTOFETCH_KEY = 'allsnap_autofetch_v3';
     try { autoFetchToggle.checked = localStorage.getItem(AUTOFETCH_KEY) === '1'; } catch {}
     autoFetchToggle.addEventListener('change', () => {
@@ -3079,7 +2962,6 @@
       showToast(autoFetchToggle.checked ? 'Auto-Fetch on Paste Enabled!' : 'Auto-Fetch Disabled', 'fa-solid fa-bolt');
     });
 
-    // FAQ & Scroll Top
     document.querySelectorAll('.faq-q').forEach((btn) => {
       btn.addEventListener('click', () => btn.parentElement.classList.toggle('open'));
     });
@@ -3089,7 +2971,6 @@
     });
     scrollTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
-    // Keyboard Shortcuts
     document.addEventListener('keydown', (e) => {
       const tag = document.activeElement?.tagName;
       if (e.key === '/' && tag !== 'INPUT' && tag !== 'TEXTAREA' && homePage.classList.contains('active')) {
@@ -3101,9 +2982,6 @@
       }
     });
 
-    // ==========================================
-    // STATS COUNTER
-    // ==========================================
     const STATS_KEY = 'allsnap_stats_v3';
     function getTotalCount() {
       try { return Number(localStorage.getItem(STATS_KEY) || 0); } catch { return 0; }
@@ -3123,7 +3001,7 @@
     }
 
     // ==========================================
-    // PWA DIRECT DOWNLOAD, SHARE TARGET & AUTO-UPDATE
+    // PWA DIRECT DOWNLOAD & AUTO-UPDATE
     // ==========================================
     let deferredInstallPrompt = null;
     let swRegistration = null;
@@ -3233,7 +3111,7 @@
         });
 
         if (!isStandalone && !deferredInstallPrompt) {
-          pwaStatusText.textContent = 'PWA v4.0 Ready';
+          pwaStatusText.textContent = 'PWA v4.1 Ready';
         }
       } catch {
         if (!isStandalone) pwaStatusText.textContent = 'Place sw.js next to index.html on your server for auto-sync';
@@ -3288,16 +3166,17 @@
     registerAutoUpdatingSW();
 
     // ==========================================
-    // SMART & META SUGGESTIONS ENGINE
+    // SMART & LIVE WEB URL SUGGESTIONS
     // ==========================================
     const suggestionTemplates = [
+      { key: 'vidmate sharevideo1', icon: 'fa-solid fa-clapperboard', color: '#ff7a45', label: 'http://sharevideo1.com/v/dmc3NjVGRWJhTXc=?t=ytb&f=sy', meta: 'VidMate', hint: 'VidMate Share / WhatsApp Text', fill: 'http://sharevideo1.com/v/' },
+      { key: 'moviesmod driveseed hubcloud', icon: 'fa-solid fa-film', color: '#10f5a0', label: 'https://moviesmod.free/... (or driveseed.org/file/...)', meta: 'Movies', hint: 'MoviesMod / DriveSeed / Cloud', fill: 'https://moviesmod.free/' },
+      { key: 'google drive gdrive', icon: 'fa-brands fa-google-drive', color: '#38bdf8', label: 'https://drive.google.com/file/d/.../view', meta: 'GDrive', hint: 'Google Drive Movie/Video', fill: 'https://drive.google.com/file/d/' },
       { key: 'tiktok', icon: 'fa-brands fa-tiktok', color: '#25f4ee', label: 'https://www.tiktok.com/@username/video/...', meta: 'HD MP4', hint: 'TikTok HD', fill: 'https://www.tiktok.com/' },
       { key: 'facebook meta', icon: 'fa-brands fa-facebook-f', color: '#60a5fa', label: 'https://www.facebook.com/reel/... (or fb.watch/...)', meta: 'Meta HD', hint: 'Facebook Watch / Reel', fill: 'https://www.facebook.com/reel/' },
       { key: 'instagram meta', icon: 'fa-brands fa-instagram', color: '#ff6ba1', label: 'https://www.instagram.com/reel/...', meta: 'Meta Reels', hint: 'Instagram Reel / Post', fill: 'https://www.instagram.com/reel/' },
-      { key: 'snapchat', icon: 'fa-brands fa-snapchat', color: '#fffc00', label: 'https://www.snapchat.com/spotlight/...', meta: 'Spotlight', hint: 'Snapchat Spotlight', fill: 'https://www.snapchat.com/spotlight/' },
       { key: 'youtube', icon: 'fa-brands fa-youtube', color: '#ff574f', label: 'https://youtube.com/shorts/... (or youtu.be/...)', meta: 'MP4 + MP3', hint: 'YouTube Video / Shorts', fill: 'https://youtube.com/shorts/' },
-      { key: 'vidmate', icon: 'fa-solid fa-clapperboard', color: '#ff7a45', label: 'https://www.vidmateapp.com/... (VidMate share link)', meta: 'VidMate', hint: 'VidMate Video / Movie', fill: 'https://www.vidmateapp.com/' },
-      { key: 'web movie series google', icon: 'fa-solid fa-globe', color: '#10f5a0', label: 'https://example.com/movie-or-video.mp4 (Any Website URL)', meta: 'Universal', hint: 'Any Website / Movie / Series', fill: 'https://' }
+      { key: 'x twitter dailymotion vimeo reddit', icon: 'fa-solid fa-globe', color: '#10f5a0', label: 'https://x.com/... | dailymotion.com | vimeo.com | archive.org', meta: 'Universal', hint: 'Any Live Website URL', fill: 'https://' }
     ];
 
     function renderSuggestions() {
@@ -3305,7 +3184,21 @@
       const lower = val.toLowerCase();
       const rows = [];
 
-      if (val && !val.startsWith('http://') && !val.startsWith('https://') && val.includes('.')) {
+      const extracted = extractTargetUrlFromText(val);
+      if (val && val.includes(' ') && extracted && extracted !== val) {
+        rows.push({
+          icon: 'fa-solid fa-wand-magic-sparkles',
+          color: 'var(--accent-1)',
+          text: `Clean Extracted Link: ${extracted}`,
+          meta: 'Share Text',
+          hint: 'Use Video Link',
+          action: () => {
+            videoUrlInput.value = extracted;
+            updateInputState();
+            suggestionsBox.classList.remove('open');
+          }
+        });
+      } else if (val && !val.startsWith('http://') && !val.startsWith('https://') && val.includes('.')) {
         rows.push({
           icon: 'fa-solid fa-wand-magic-sparkles',
           color: 'var(--accent-1)',
@@ -3533,24 +3426,99 @@
     setInterval(renderHistory, 60000);
 
     // ==========================================
-    // URL UNWRAPPER (GOOGLE REDIRECT / VIDMATE) & PLATFORM DETECTION
+    // SMART TEXT-TO-URL EXTRACTOR & VIDMATE BASE64 DECODER
     // ==========================================
+    function decodeBase64Safe(b64) {
+      try {
+        let normalized = decodeURIComponent(b64).replace(/-/g, '+').replace(/_/g, '/').trim();
+        while (normalized.length % 4 !== 0) normalized += '=';
+        const decoded = atob(normalized).trim();
+        if (/^[\x20-\x7E]+$/.test(decoded)) return decoded;
+      } catch {}
+      return '';
+    }
+
+    function decodeVidMateShareUrl(rawUrl) {
+      try {
+        const u = new URL(rawUrl);
+        const host = u.hostname.toLowerCase();
+        if (!/(sharevideo|vidmate|vmate)/i.test(host)) return null;
+
+        // Pattern: http://sharevideo1.com/v/dmc3NjVGRWJhTXc=?t=ytb&f=sy
+        const pathMatch = u.pathname.match(/\/(?:v|s|video|share)\/([A-Za-z0-9+/_=%-]+)/i);
+        const typeParam = (u.searchParams.get('t') || '').toLowerCase();
+        const directParam = u.searchParams.get('url') || u.searchParams.get('link') || u.searchParams.get('target') || u.searchParams.get('u');
+
+        if (directParam && /^https?:\/\//i.test(directParam)) {
+          return { resolvedUrl: directParam, sourceType: 'url', fromVidMate: true };
+        }
+
+        if (pathMatch && pathMatch[1]) {
+          const decoded = decodeBase64Safe(pathMatch[1]);
+          if (decoded) {
+            if (/^https?:\/\//i.test(decoded)) {
+              return { resolvedUrl: decoded, sourceType: 'url', fromVidMate: true };
+            }
+            if (typeParam === 'ytb' || /^[A-Za-z0-9_-]{11}$/.test(decoded)) {
+              return {
+                resolvedUrl: `https://www.youtube.com/watch?v=${decoded}`,
+                sourceType: 'youtube',
+                youtubeId: decoded,
+                fromVidMate: true
+              };
+            }
+            if (typeParam === 'tk' || typeParam === 'tiktok') {
+              return {
+                resolvedUrl: /^\d+$/.test(decoded) ? `https://www.tiktok.com/@tiktok/video/${decoded}` : decoded,
+                sourceType: 'tiktok',
+                fromVidMate: true
+              };
+            }
+          }
+        }
+      } catch {}
+      return null;
+    }
+
+    function extractTargetUrlFromText(rawInput) {
+      const text = (rawInput || '').trim();
+      if (!text) return '';
+
+      // Grab all HTTP/HTTPS URLs from pasted WhatsApp / Share messages
+      const urls = text.match(/https?:\/\/[^\s<>"'`]+/gi) || [];
+      if (urls.length > 0) {
+        const cleanedUrls = urls.map((u) => u.replace(/[),.;!?]+$/, ''));
+        // Prefer actual video/share URLs over VidMate app-download promo links
+        const preferred =
+          cleanedUrls.find((u) => /sharevideo\d*\./i.test(u)) ||
+          cleanedUrls.find((u) => !/vidmateapp\.com\/?\?subpub/i.test(u) && !/^https?:\/\/(www\.)?vidmateapp\.com\/?$/i.test(u)) ||
+          cleanedUrls[0];
+        return preferred;
+      }
+
+      // Single domain without protocol
+      if (!/\s/.test(text) && text.includes('.')) {
+        return `https://${text}`;
+      }
+      return text;
+    }
+
     function unwrapRedirectUrl(rawUrl) {
-      let current = (rawUrl || '').trim();
+      let current = extractTargetUrlFromText(rawUrl);
       if (!current) return '';
-      if (!/^https?:\/\//i.test(current) && current.includes('.')) {
+      if (!/^https?:\/\//i.test(current) && current.includes('.') && !/\s/.test(current)) {
         current = 'https://' + current;
       }
       try {
         const u = new URL(current);
         const host = u.hostname.toLowerCase();
-        // Unwrap Google search / redirect links (google.com/url?q=...)
+        // Unwrap Google search / redirect links
         if (host.includes('google.') && (u.pathname === '/url' || u.pathname.startsWith('/imgres'))) {
           const target = u.searchParams.get('q') || u.searchParams.get('url') || u.searchParams.get('imgrefurl');
           if (target && /^https?:\/\//i.test(target)) return target;
         }
-        // Unwrap VidMate or generic wrapper query links (?url= / ?link= / ?target=)
-        if (host.includes('vidmate') || host.includes('vmate')) {
+        // Unwrap VidMate query wrapper
+        if (host.includes('vidmate') || host.includes('vmate') || host.includes('sharevideo')) {
           const wrapped = u.searchParams.get('url') || u.searchParams.get('link') || u.searchParams.get('target') || u.searchParams.get('u');
           if (wrapped && /^https?:\/\//i.test(wrapped)) return wrapped;
         }
@@ -3580,12 +3548,12 @@
       let host = '';
       try { host = new URL(clean).hostname.toLowerCase(); } catch {}
 
+      if (host.includes('sharevideo') || host.includes('vidmate') || host.includes('vmate')) return 'vidmate';
       if (host.includes('tiktok.com') || u.includes('tiktok.com')) return 'tiktok';
       if (host.includes('facebook.com') || host.includes('fb.watch') || host.includes('fb.me')) return 'facebook';
       if (host.includes('instagram.com') || host.includes('instagr.am')) return 'instagram';
       if (host.includes('snapchat.com')) return 'snapchat';
       if (host.includes('youtube.com') || host.includes('youtu.be')) return 'youtube';
-      if (host.includes('vidmate') || host.includes('vmate')) return 'vidmate';
       return 'web';
     }
 
@@ -3637,8 +3605,8 @@
       instagram: 'Paste Instagram Reel or Post link (e.g. https://www.instagram.com/reel/...)',
       snapchat: 'Paste Snapchat Spotlight or Story link (e.g. https://www.snapchat.com/spotlight/...)',
       youtube: 'Paste YouTube Video or Shorts link (e.g. https://youtu.be/...)',
-      vidmate: 'Paste VidMate share or movie/video URL (e.g. https://www.vidmateapp.com/...)',
-      web: 'Paste ANY Google / Website video, movie, series, or .mp4 / .m3u8 URL...'
+      vidmate: 'Paste VidMate link (sharevideo1.com/v/...) or full WhatsApp share message...',
+      web: 'Paste MoviesMod, DriveSeed, GDrive, X, Dailymotion, Vimeo, or any Website / Movie URL...'
     };
 
     platformPills.forEach((pill) => {
@@ -3686,11 +3654,12 @@
     pasteBtn.addEventListener('click', async () => {
       const text = await readClipboardSafely(videoUrlInput);
       if (text === null) return;
-      videoUrlInput.value = text;
+      const cleaned = unwrapRedirectUrl(text);
+      videoUrlInput.value = cleaned || text;
       updateInputState();
       suggestionsBox.classList.remove('open');
       showToast('Link pasted from clipboard!', 'fa-solid fa-paste');
-      if (autoFetchToggle.checked && detectPlatform(text)) {
+      if (autoFetchToggle.checked && detectPlatform(videoUrlInput.value)) {
         downloadForm.dispatchEvent(new Event('submit'));
       }
     });
@@ -3760,7 +3729,6 @@
       }
     });
 
-    // Studio Playback Speed + Loop + Mute + Audio Sync
     speedBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         const rate = parseFloat(btn.dataset.rate) || 1;
@@ -3788,7 +3756,6 @@
         : '<i class="fa-solid fa-volume-high"></i> Sound';
     });
 
-    // Studio: Capture Frame PNG
     captureFrameBtn.addEventListener('click', () => {
       if (!videoPreview.videoWidth) {
         showToast('Play or load the video preview first to capture a frame!', 'fa-solid fa-camera');
@@ -3810,7 +3777,6 @@
       }
     });
 
-    // Studio: Picture-in-Picture
     pipBtn.addEventListener('click', async () => {
       try {
         if (document.pictureInPictureElement) {
@@ -3825,7 +3791,6 @@
       }
     });
 
-    // Sync hidden audio for separated Facebook DASH streams
     videoPreview.addEventListener('play', () => {
       if (needsAudioSync && audioSync.src) {
         audioSync.currentTime = videoPreview.currentTime;
@@ -3861,7 +3826,6 @@
       return `${m}:${s < 10 ? '0' : ''}${s}`;
     }
 
-    // Quick Tools: QR Modal & Share
     qrTransferBtn.addEventListener('click', () => {
       const target = activeShareData.directUrl || activeShareData.url;
       if (!target) return;
@@ -3902,7 +3866,7 @@
     });
 
     // ==========================================
-    // SHARED MULTI-MIRROR HELPERS (UPGRADED v4.0)
+    // SHARED MULTI-MIRROR HELPERS
     // ==========================================
     function cleanEscapedUrl(str) {
       return (str || '')
@@ -3915,7 +3879,7 @@
     function resolveUrlSafe(candidate, baseUrl) {
       if (!candidate || typeof candidate !== 'string') return '';
       const c = cleanEscapedUrl(candidate.trim());
-      if (!c || c.startsWith('data:') || c.startsWith('blob:') || c.startsWith('javascript:')) return '';
+      if (!c || c.startsWith('data:') || c.startsWith('blob:') || c.startsWith('javascript:') || c.startsWith('#')) return '';
       try {
         return new URL(c, baseUrl).href;
       } catch {
@@ -3952,10 +3916,10 @@
           if (!res.ok) continue;
           if (p.jsonWrap) {
             const j = await res.json();
-            if (j?.contents && j.contents.length > 200) return j.contents;
+            if (j?.contents && j.contents.length > 150) return j.contents;
           } else {
             const text = await res.text();
-            if (text && text.length > 200) return text;
+            if (text && text.length > 150) return text;
           }
         } catch {}
       }
@@ -4058,19 +4022,11 @@
         if (coverUrl) buttons.push({ label: 'Download Cover JPG', url: coverUrl, filename: `AllSnap_TikTok_Cover_${Date.now()}.jpg`, style: 'dl-audio', icon: 'fa-solid fa-image' });
 
         return {
-          platformKey: 'tiktok',
-          platformLabel: 'TikTok',
-          platformIcon: 'fa-brands fa-tiktok',
-          author: d.author?.nickname || 'TikTok Creator',
-          handle: '@' + (d.author?.unique_id || 'tiktok'),
-          avatar: fullTikUrl(d.author?.avatar),
-          title: d.title || 'TikTok Video',
-          duration: formatDuration(d.duration),
-          poster: coverUrl,
-          previewVideoUrl: hdUrl || sdUrl,
-          audioSyncUrl: '',
-          isVertical: true,
-          buttons
+          platformKey: 'tiktok', platformLabel: 'TikTok', platformIcon: 'fa-brands fa-tiktok',
+          author: d.author?.nickname || 'TikTok Creator', handle: '@' + (d.author?.unique_id || 'tiktok'),
+          avatar: fullTikUrl(d.author?.avatar), title: d.title || 'TikTok Video',
+          duration: formatDuration(d.duration), poster: coverUrl,
+          previewVideoUrl: hdUrl || sdUrl, audioSyncUrl: '', isVertical: true, buttons
         };
       }
 
@@ -4186,19 +4142,11 @@
         if (info.thumbnail) buttons.push({ label: 'Download Thumbnail JPG', url: info.thumbnail, filename: `AllSnap_FB_Thumb_${Date.now()}.jpg`, style: 'dl-audio', icon: 'fa-solid fa-image' });
 
         return {
-          platformKey: 'facebook',
-          platformLabel: 'Facebook',
-          platformIcon: 'fa-brands fa-facebook-f',
-          author: info.uploader || 'Facebook Creator',
-          handle: url.includes('/reel/') ? 'Facebook Reel' : 'Facebook Video',
-          avatar: '',
-          title: info.title || 'Facebook Video',
-          duration: formatDuration(info.duration),
-          poster: info.thumbnail || '',
-          previewVideoUrl: previewUrl,
-          audioSyncUrl: syncAudioUrl,
-          isVertical: url.includes('/reel/'),
-          buttons
+          platformKey: 'facebook', platformLabel: 'Facebook', platformIcon: 'fa-brands fa-facebook-f',
+          author: info.uploader || 'Facebook Creator', handle: url.includes('/reel/') ? 'Facebook Reel' : 'Facebook Video',
+          avatar: '', title: info.title || 'Facebook Video', duration: formatDuration(info.duration),
+          poster: info.thumbnail || '', previewVideoUrl: previewUrl, audioSyncUrl: syncAudioUrl,
+          isVertical: url.includes('/reel/'), buttons
         };
       }
 
@@ -4593,7 +4541,7 @@
     }
 
     // ==========================================
-    // 6 & 7. VIDMATE + UNIVERSAL GOOGLE / WEBSITE / MOVIE / SERIES EXTRACTOR
+    // 6 & 7. VIDMATE (SHAREVIDEO1) + ALL LIVE GOOGLE WEBSITES & MOVIE PORTALS
     // ==========================================
     function findJsonLdMedia(obj, out = { videos: [], thumbs: [], title: '', author: '', duration: '' }) {
       if (!obj || typeof obj !== 'object') return out;
@@ -4612,7 +4560,7 @@
       }
       for (const [k, v] of Object.entries(obj)) {
         if (typeof v === 'string' && v.startsWith('http')) {
-          if (k === 'contentUrl' || k === 'url' && /\.(mp4|webm|mov|m4v|mkv|m3u8)(\?|$)/i.test(v)) out.videos.push(v);
+          if (k === 'contentUrl' || (k === 'url' && /\.(mp4|mkv|webm|mov|m4v|m3u8)(\?|$)/i.test(v))) out.videos.push(v);
           else if (k === 'thumbnailUrl' || k === 'image') out.thumbs.push(v);
         } else if (typeof v === 'object') {
           findJsonLdMedia(v, out);
@@ -4621,7 +4569,7 @@
       return out;
     }
 
-    function buildUniversalResult({ platformKey, platformLabel, platformIcon, host, url, videos, audios, thumbs, title, author, duration }) {
+    function buildUniversalResult({ platformKey, platformLabel, platformIcon, host, url, videos, audios, thumbs, mirrors = [], title, author, duration, extraEmbedId = '' }) {
       const uniqueVideos = [...new Set(videos)].filter((v) => v && v.startsWith('http'));
       const uniqueAudios = [...new Set(audios)].filter((a) => a && a.startsWith('http'));
       const poster = thumbs.find((t) => t && t.startsWith('http')) || '';
@@ -4630,11 +4578,11 @@
 
       const mp4List = uniqueVideos.filter((v) => !/\.m3u8(\?|$)/i.test(v));
       const hlsList = uniqueVideos.filter((v) => /\.m3u8(\?|$)/i.test(v));
-      const primaryPreview = mp4List[0] || hlsList[0] || '';
+      const previewCapable = mp4List.find((v) => !/\.mkv(\?|$)/i.test(v) && !/drive\.usercontent\.google/i.test(v)) || hlsList[0] || '';
 
       const buttons = [];
       mp4List.slice(0, 4).forEach((v, idx) => {
-        const extMatch = v.match(/\.(mp4|webm|mov|m4v|mkv)(\?|$)/i);
+        const extMatch = v.match(/\.(mp4|mkv|webm|mov|m4v)(\?|$)/i);
         const ext = extMatch ? extMatch[1].toLowerCase() : 'mp4';
         buttons.push({
           label: idx === 0 ? `Download HD ${ext.toUpperCase()}` : `Download Mirror #${idx + 1} (${ext.toUpperCase()})`,
@@ -4655,6 +4603,18 @@
         });
       });
 
+      // Cloud / Movie portal mirror buttons (DriveSeed, HubCloud, GDFlix, Pixeldrain, GoFile, etc.)
+      mirrors.slice(0, 5).forEach((m, idx) => {
+        buttons.push({
+          label: m.label || `Open Movie Mirror #${idx + 1}`,
+          url: m.url,
+          filename: '',
+          openOnly: true,
+          style: buttons.length === 0 && idx === 0 ? 'dl-primary' : 'dl-secondary',
+          icon: 'fa-solid fa-cloud-arrow-down'
+        });
+      });
+
       uniqueAudios.slice(0, 2).forEach((aUrl, idx) => {
         const ext = /\.m4a(\?|$)/i.test(aUrl) ? 'm4a' : 'mp3';
         buttons.push({
@@ -4665,7 +4625,7 @@
           icon: 'fa-solid fa-music'
         });
       });
-
+      
       if (poster) {
         buttons.push({
           label: 'Download Poster / Thumbnail JPG',
@@ -4686,11 +4646,244 @@
         title: safeTitle,
         duration: duration || '',
         poster,
-        previewVideoUrl: primaryPreview,
+        previewVideoUrl: previewCapable,
+        previewImageUrl: !previewCapable && poster ? poster : '',
+        youtubeId: extraEmbedId || '',
         audioSyncUrl: '',
         isVertical: false,
         buttons
       };
+    }
+
+    // Dedicated Extractors for Major Live Google Video & Movie Sites
+    async function fetchTwitterX(url) {
+      const m = url.match(/(?:x\.com|twitter\.com)\/([^/]+)\/status\/(\d+)/i);
+      if (!m) return null;
+      const apiUrls = [
+        `https://api.vxtwitter.com/${m[1]}/status/${m[2]}`,
+        `https://api.fxtwitter.com/${m[1]}/status/${m[2]}`
+      ];
+      for (const api of apiUrls) {
+        const j = await fetchJsonSafe(api, {}, 9000);
+        if (!j) continue;
+        const mediaList = j.media_extended || j.tweet?.media?.videos || j.tweet?.media?.all || [];
+        const vids = [];
+        const thumbs = [];
+        if (Array.isArray(j.mediaURLs)) {
+          j.mediaURLs.forEach((u) => { if (/\.mp4/i.test(u)) vids.push(u); else thumbs.push(u); });
+        }
+        if (Array.isArray(mediaList)) {
+          mediaList.forEach((item) => {
+            if (item?.url && /\.mp4/i.test(item.url)) vids.push(item.url);
+            if (item?.thumbnail_url) thumbs.push(item.thumbnail_url);
+          });
+        }
+        if (vids.length > 0) {
+          return buildUniversalResult({
+            platformKey: 'web',
+            platformLabel: 'X (Twitter)',
+            platformIcon: 'fa-brands fa-x-twitter',
+            host: 'x.com',
+            url,
+            videos: vids,
+            audios: [],
+            thumbs,
+            title: j.text || j.tweet?.text || 'X / Twitter Video',
+            author: j.user_name || j.tweet?.author?.name || `@${m[1]}`,
+            duration: ''
+          });
+        }
+      }
+      return null;
+    }
+
+    async function fetchDailymotion(url) {
+      const m = url.match(/(?:dailymotion\.com\/video\/|dai\.ly\/)([A-Za-z0-9]+)/i);
+      if (!m) return null;
+      const meta = await fetchJsonSafe(`https://www.dailymotion.com/player/metadata/video/${m[1]}`, {}, 9000);
+      if (!meta || meta.error) return null;
+      const vids = [];
+      if (meta.qualities && typeof meta.qualities === 'object') {
+        const order = ['1080', '720', '480', '380', '240', 'auto'];
+        order.forEach((q) => {
+          if (Array.isArray(meta.qualities[q])) {
+            meta.qualities[q].forEach((entry) => {
+              if (entry?.url) vids.push(entry.url);
+            });
+          }
+        });
+      }
+      if (vids.length === 0) return null;
+      const thumb = meta.posters?.['720'] || meta.posters?.['480'] || meta.thumbnail_url || '';
+      return buildUniversalResult({
+        platformKey: 'web',
+        platformLabel: 'Dailymotion',
+        platformIcon: 'fa-solid fa-play-circle',
+        host: 'dailymotion.com',
+        url,
+        videos: vids,
+        audios: [],
+        thumbs: thumb ? [thumb] : [],
+        title: meta.title || 'Dailymotion Video',
+        author: meta.owner?.screenname || 'Dailymotion Creator',
+        duration: formatDuration(meta.duration)
+      });
+    }
+
+    async function fetchVimeo(url) {
+      const m = url.match(/vimeo\.com\/(?:video\/)?(\d+)/i);
+      if (!m) return null;
+      const oembed = await fetchJsonSafe(`https://vimeo.com/api/oembed.json?url=${encodeURIComponent(url)}`, {}, 7000);
+      const cfgText = await fetchTextViaSafeProxies(`https://player.vimeo.com/video/${m[1]}/config`);
+      if (cfgText) {
+        try {
+          const cfg = JSON.parse(cfgText);
+          const prog = cfg?.request?.files?.progressive || [];
+          prog.sort((a, b) => (b.height || 0) - (a.height || 0));
+          const vids = prog.map((p) => p.url).filter(Boolean);
+          const hls = cfg?.request?.files?.hls?.cdns?.[cfg?.request?.files?.hls?.default_cdn]?.url;
+          if (hls) vids.push(hls);
+          if (vids.length > 0) {
+            return buildUniversalResult({
+              platformKey: 'web',
+              platformLabel: 'Vimeo',
+              platformIcon: 'fa-brands fa-vimeo-v',
+              host: 'vimeo.com',
+              url,
+              videos: vids,
+              audios: [],
+              thumbs: oembed?.thumbnail_url ? [oembed.thumbnail_url] : [],
+              title: oembed?.title || cfg?.video?.title || 'Vimeo Video',
+              author: oembed?.author_name || cfg?.video?.owner?.name || 'Vimeo Creator',
+              duration: formatDuration(cfg?.video?.duration)
+            });
+          }
+        } catch {}
+      }
+      return null;
+    }
+
+    async function fetchReddit(url) {
+      const clean = url.split('?')[0].replace(/\/$/, '');
+      if (!/reddit\.com|redd\.it/i.test(clean)) return null;
+      const jsonData = await fetchJsonSafe(`${clean}.json`, {}, 9000);
+      if (Array.isArray(jsonData) && jsonData[0]?.data?.children?.[0]?.data) {
+        const post = jsonData[0].data.children[0].data;
+        const rv = post.secure_media?.reddit_video || post.media?.reddit_video;
+        if (rv?.fallback_url) {
+          const mp4 = rv.fallback_url.replace(/&amp;/g, '&');
+          const audio = mp4.replace(/DASH_\d+\.mp4/i, 'DASH_audio.mp4');
+          return buildUniversalResult({
+            platformKey: 'web',
+            platformLabel: 'Reddit',
+            platformIcon: 'fa-brands fa-reddit-alien',
+            host: 'reddit.com',
+            url,
+            videos: [mp4],
+            audios: [audio],
+            thumbs: post.thumbnail && post.thumbnail.startsWith('http') ? [post.thumbnail] : [],
+            title: post.title || 'Reddit Video',
+            author: post.author ? `u/${post.author}` : 'Reddit',
+            duration: formatDuration(rv.duration)
+          });
+        }
+      }
+      return null;
+    }
+
+    async function fetchGoogleDrive(url) {
+      const m = url.match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/i) || url.match(/[?&]id=([A-Za-z0-9_-]+)/i);
+      if (!m || !/drive\.google\.com|docs\.google\.com/i.test(url)) return null;
+      const fileId = m[1];
+      const directDownload = `https://drive.usercontent.google.com/download?id=${fileId}&export=download&confirm=t`;
+      const altDownload = `https://drive.google.com/uc?export=download&id=${fileId}`;
+      const thumb = `https://drive.google.com/thumbnail?id=${fileId}&sz=w1000`;
+
+      let title = 'Google Drive Movie / Video';
+      const html = await fetchTextViaSafeProxies(`https://drive.google.com/file/d/${fileId}/view`);
+      if (html) {
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        const t = doc.querySelector('meta[property="og:title"]')?.content || doc.querySelector('title')?.textContent || '';
+        if (t) title = t.replace(/\s*-\s*Google Drive$/i, '').trim();
+      }
+
+      return buildUniversalResult({
+        platformKey: 'web',
+        platformLabel: 'Google Drive',
+        platformIcon: 'fa-brands fa-google-drive',
+        host: 'drive.google.com',
+        url,
+        videos: [],
+        audios: [],
+        thumbs: [thumb],
+        mirrors: [
+          { label: 'Direct Download (Google Drive HD)', url: directDownload },
+          { label: 'Mirror Download Link', url: altDownload },
+          { label: 'Open in Google Drive Player', url: `https://drive.google.com/file/d/${fileId}/preview` }
+        ],
+        title,
+        author: 'Google Drive File',
+        duration: ''
+      });
+    }
+
+    async function fetchPixeldrain(url) {
+      const m = url.match(/pixeldrain\.com\/u\/([A-Za-z0-9_-]+)/i);
+      if (!m) return null;
+      const id = m[1];
+      const info = await fetchJsonSafe(`https://pixeldrain.com/api/file/${id}/info`, {}, 8000);
+      const dlUrl = `https://pixeldrain.com/api/file/${id}?download`;
+      const thumb = `https://pixeldrain.com/api/file/${id}/thumbnail`;
+      return buildUniversalResult({
+        platformKey: 'web',
+        platformLabel: 'Pixeldrain Cloud',
+        platformIcon: 'fa-solid fa-cloud-arrow-down',
+        host: 'pixeldrain.com',
+        url,
+        videos: [dlUrl],
+        audios: [],
+        thumbs: [thumb],
+        title: info?.name || `Pixeldrain_Video_${id}.mp4`,
+        author: 'Pixeldrain Host',
+        duration: ''
+      });
+    }
+
+    async function fetchArchiveOrg(url) {
+      const m = url.match(/archive\.org\/(?:details|download)\/([^/?#]+)/i);
+      if (!m) return null;
+      const id = m[1];
+      const meta = await fetchJsonSafe(`https://archive.org/metadata/${id}`, {}, 10000);
+      if (!meta || !Array.isArray(meta.files)) return null;
+
+      const server = meta.d1 || meta.d2 || 'archive.org';
+      const dir = meta.dir || `/items/${id}`;
+      const vids = [];
+      const auds = [];
+      const thumbs = [];
+
+      meta.files.forEach((f) => {
+        if (!f?.name) return;
+        const fileUrl = `https://${server}${dir}/${encodeURIComponent(f.name).replace(/%2F/g, '/')}`;
+        if (/\.(mp4|mkv|webm|mov|ogv)$/i.test(f.name)) vids.push(fileUrl);
+        else if (/\.(mp3|m4a|ogg)$/i.test(f.name)) auds.push(fileUrl);
+        else if (/\.(jpg|jpeg|png)$/i.test(f.name) && thumbs.length === 0) thumbs.push(fileUrl);
+      });
+
+      if (vids.length === 0 && auds.length === 0) return null;
+      return buildUniversalResult({
+        platformKey: 'web',
+        platformLabel: 'Internet Archive',
+        platformIcon: 'fa-solid fa-landmark',
+        host: 'archive.org',
+        url,
+        videos: vids,
+        audios: auds,
+        thumbs,
+        title: meta.metadata?.title || id,
+        author: meta.metadata?.creator || 'Archive.org',
+        duration: ''
+      });
     }
 
     async function fetchUniversalWeb(rawUrl, isVidMate = false, depth = 0) {
@@ -4698,11 +4891,33 @@
       let host = 'Website';
       try { host = new URL(url).hostname.replace(/^www\./, ''); } catch {}
 
+      // 0A. VidMate Share Link Decoder (e.g., http://sharevideo1.com/v/dmc3NjVGRWJhTXc=?t=ytb&f=sy)
+      if (isVidMate || /(sharevideo|vidmate|vmate)/i.test(host)) {
+        const vm = decodeVidMateShareUrl(url);
+        if (vm && vm.sourceType === 'youtube' && vm.youtubeId) {
+          const ytData = await fetchYouTube(vm.resolvedUrl);
+          ytData.platformKey = 'vidmate';
+          ytData.platformLabel = 'VidMate • YouTube';
+          ytData.platformIcon = 'fa-solid fa-clapperboard';
+          return ytData;
+        }
+        if (vm && vm.resolvedUrl && vm.resolvedUrl !== url && depth === 0) {
+          const innerPlat = detectPlatform(vm.resolvedUrl);
+          if (innerPlat && innerPlat !== 'vidmate') {
+            const innerRes = await extractByPlatform(innerPlat, vm.resolvedUrl);
+            innerRes.platformKey = 'vidmate';
+            innerRes.platformLabel = `VidMate • ${innerRes.platformLabel}`;
+            return innerRes;
+          }
+          return fetchUniversalWeb(vm.resolvedUrl, true, 1);
+        }
+      }
+
       const platformKey = isVidMate ? 'vidmate' : 'web';
       const platformLabel = isVidMate ? 'VidMate' : `Web • ${host}`;
       const platformIcon = isVidMate ? 'fa-solid fa-clapperboard' : 'fa-solid fa-globe';
 
-      // 0. If the unwrapped URL is actually one of the 5 major platforms, route directly
+      // 0B. Route major social platforms if unwrapped
       if (depth === 0) {
         const innerPlatform = detectPlatform(url);
         if (innerPlatform && innerPlatform !== 'web' && innerPlatform !== 'vidmate') {
@@ -4710,7 +4925,7 @@
         }
       }
 
-      // 1. Direct Media File URL (.mp4, .webm, .mov, .m4v, .mkv, .m3u8, .mp3, .m4a)
+      // 1. Direct Media File URL (.mp4, .mkv, .webm, .mov, .m4v, .m3u8, .mp3, .m4a)
       if (/\.(mp4|webm|mov|m4v|mkv|m3u8)(\?|#|$)/i.test(url)) {
         const nameFromPath = decodeURIComponent(url.split('/').pop().split('?')[0] || '') || `${host} Video`;
         return buildUniversalResult({
@@ -4726,7 +4941,30 @@
         });
       }
 
-      // 2. Universal Multi-Mirror APIs (Supports 1000+ video, movie, anime & streaming websites)
+      // 2. Specialized Live Website Handlers (X/Twitter, Dailymotion, Vimeo, Reddit, Google Drive, Pixeldrain, Archive.org)
+      const specializedHandlers = [
+        () => fetchTwitterX(url),
+        () => fetchDailymotion(url),
+        () => fetchVimeo(url),
+        () => fetchReddit(url),
+        () => fetchGoogleDrive(url),
+        () => fetchPixeldrain(url),
+        () => fetchArchiveOrg(url)
+      ];
+      for (const fn of specializedHandlers) {
+        try {
+          const res = await fn();
+          if (res) {
+            if (isVidMate) {
+              res.platformKey = 'vidmate';
+              res.platformLabel = `VidMate • ${res.platformLabel}`;
+            }
+            return res;
+          }
+        } catch {}
+      }
+
+      // 3. Universal Multi-Mirror APIs
       const universalApis = [
         `https://bandaheali-apis.vercel.app/api/downloader/universal?url=${encodeURIComponent(url)}`,
         `https://api.ryzumi.net/api/downloader/all-in-one?url=${encodeURIComponent(url)}`
@@ -4748,7 +4986,7 @@
         }
       }
 
-      // 3. FDown yt-dlp backend (works on many movie, news, & web video pages)
+      // 4. FDown yt-dlp Universal Backend
       const fdownJson = await fetchJsonSafe('https://fdown.isuru.eu.org/download', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -4772,7 +5010,7 @@
         }
       }
 
-      // 4. Microlink OpenGraph / HTML5 Video Extractor
+      // 5. Microlink OpenGraph / HTML5 Video Extractor
       const ml = await fetchViaMicrolink(url);
       if (ml?.videoUrl) {
         return buildUniversalResult({
@@ -4785,7 +5023,7 @@
         });
       }
 
-      // 5. SaveNow Universal Job
+      // 6. SaveNow Universal Job
       const sn = await fetchSaveNowJob(url, '720');
       if (sn?.url) {
         return buildUniversalResult({
@@ -4798,23 +5036,24 @@
         });
       }
 
-      // 6. Deep HTML DOM + Regex Scraper (Meta tags, JSON-LD Movie/VideoObject, <video>, <source>, inline .mp4/.m3u8, iframes)
+      // 7. Deep HTML DOM + Movie Mirror Scanner (MoviesMod, DriveSeed, HubCloud, GDFlix, HTML5 <video>, JSON-LD, Regex, Iframes)
       const html = await fetchTextViaSafeProxies(url);
       if (html) {
         const doc = new DOMParser().parseFromString(html, 'text/html');
         const videos = [];
         const audios = [];
         const thumbs = [];
+        const mirrors = [];
         let title =
           doc.querySelector('meta[property="og:title"]')?.content ||
           doc.querySelector('meta[name="twitter:title"]')?.content ||
+          doc.querySelector('h1')?.textContent?.trim() ||
           doc.querySelector('title')?.textContent || '';
         let author =
           doc.querySelector('meta[name="author"]')?.content ||
           doc.querySelector('meta[property="og:site_name"]')?.content || host;
         let duration = '';
 
-        // Meta video & image tags
         doc.querySelectorAll('meta[property="og:video"], meta[property="og:video:url"], meta[property="og:video:secure_url"], meta[name="twitter:player:stream"], link[rel="video_src"]').forEach((el) => {
           const val = el.getAttribute('content') || el.getAttribute('href');
           const resolved = resolveUrlSafe(val, url);
@@ -4825,9 +5064,8 @@
           const resolved = resolveUrlSafe(el.getAttribute('content'), url);
           if (resolved) thumbs.push(resolved);
         });
-        
-          // HTML5 <video> and <source> elements
-          doc.querySelectorAll('video, video source').forEach((el) => {
+
+        doc.querySelectorAll('video, video source').forEach((el) => {
           ['src', 'data-src', 'data-video', 'data-mp4', 'data-file'].forEach((attr) => {
             const resolved = resolveUrlSafe(el.getAttribute(attr), url);
             if (resolved) videos.push(resolved);
@@ -4836,6 +5074,27 @@
           if (posterAttr) {
             const resolvedPoster = resolveUrlSafe(posterAttr, url);
             if (resolvedPoster) thumbs.push(resolvedPoster);
+          }
+        });
+
+        // Scan <a href="..."> download & movie cloud host links (MoviesMod, DriveSeed, HubCloud, GDFlix, GDrive, Pixeldrain, GoFile)
+        doc.querySelectorAll('a[href]').forEach((aEl) => {
+          const href = resolveUrlSafe(aEl.getAttribute('href'), url);
+          if (!href) return;
+          const linkText = (aEl.textContent || '').replace(/\s+/g, ' ').trim();
+          const lowerHref = href.toLowerCase();
+
+          if (/\.(mp4|mkv|webm|mov|m4v|m3u8)(\?|$)/i.test(lowerHref)) {
+            videos.push(href);
+          } else if (/\.(mp3|m4a)(\?|$)/i.test(lowerHref)) {
+            audios.push(href);
+          } else if (/(driveseed|hubcloud|gdflix|filepress|drive\.google|drive\.usercontent|pixeldrain|gofile|fastdl|moviesleech|streamtape|dood|filemoon|mixdrop|workers\.dev|r2\.dev|instant)/i.test(lowerHref) || /(instant download|resume cloud|direct download|1080p|720p|480p|download link|g-drive)/i.test(linkText)) {
+            if (!mirrors.some((m) => m.url === href)) {
+              const cleanLabel = linkText && linkText.length >= 3 && linkText.length <= 42
+                ? linkText
+                : `Movie Mirror (${new URL(href).hostname.replace(/^www\./, '')})`;
+              mirrors.push({ label: cleanLabel, url: href });
+            }
           }
         });
 
@@ -4859,8 +5118,8 @@
           } catch {}
         });
 
-        // Regex scan for direct MP4 / WebM / MOV / MKV / M3U8 streams inside page HTML/JS
-        const mediaRegex = /(?:https?:|\\\/\\\/|\/)[^"'\s<>`\\]+?\.(?:mp4|webm|mov|m4v|mkv|m3u8)(?:\?[^"'\s<>`\\]*)?/gi;
+        // Regex scan for direct MP4 / MKV / WebM / M3U8 streams inside HTML/JS
+        const mediaRegex = /(?:https?:|\\\/\\\/|\/)[^"'\s<>`\\]+?\.(?:mp4|mkv|webm|mov|m4v|m3u8)(?:\?[^"'\s<>`\\]*)?/gi;
         const matches = html.match(mediaRegex) || [];
         matches.forEach((rawMatch) => {
           const resolved = resolveUrlSafe(rawMatch, url);
@@ -4869,7 +5128,6 @@
           }
         });
 
-        // Regex scan for direct MP3 / M4A audio
         const audioRegex = /(?:https?:|\\\/\\\/|\/)[^"'\s<>`\\]+?\.(?:mp3|m4a)(?:\?[^"'\s<>`\\]*)?/gi;
         const audioMatches = html.match(audioRegex) || [];
         audioMatches.forEach((rawAud) => {
@@ -4877,26 +5135,42 @@
           if (resolved) audios.push(resolved);
         });
 
+        // Auto-follow 1 hop if a movie page points directly to DriveSeed / Google Drive / Pixeldrain / Archive
+        if (depth === 0 && videos.length === 0 && mirrors.length > 0) {
+          const directHostMirror = mirrors.find((m) => /(drive\.google|pixeldrain|archive\.org|driveseed)/i.test(m.url));
+          if (directHostMirror) {
+            try {
+              const hopRes = await fetchUniversalWeb(directHostMirror.url, isVidMate, 1);
+              if (hopRes && hopRes.buttons && hopRes.buttons.length > 0) {
+                if (!hopRes.title || hopRes.title.includes('Google Drive')) hopRes.title = title || hopRes.title;
+                if (thumbs[0] && !hopRes.poster) hopRes.poster = thumbs[0];
+                return hopRes;
+              }
+            } catch {}
+          }
+        }
+
         const uniqueVids = [...new Set(videos)].filter((v) => v.startsWith('http'));
         const uniqueAuds = [...new Set(audios)].filter((a) => a.startsWith('http'));
 
-        if (uniqueVids.length > 0 || uniqueAuds.length > 0) {
+        if (uniqueVids.length > 0 || uniqueAuds.length > 0 || mirrors.length > 0) {
           return buildUniversalResult({
             platformKey,
-            platformLabel,
-            platformIcon,
+            platformLabel: /(moviesmod|driveseed|hubcloud|gdflix|hdhub|vegamovies|uhdmovies)/i.test(host) ? `Movie • ${host}` : platformLabel,
+            platformIcon: /(moviesmod|driveseed|hubcloud|gdflix|hdhub|vegamovies|uhdmovies)/i.test(host) ? 'fa-solid fa-film' : platformIcon,
             host,
             url,
             videos: uniqueVids,
             audios: uniqueAuds,
             thumbs,
+            mirrors,
             title: title || `${host} Video`,
             author,
             duration
           });
         }
 
-        // Check embedded video iframes (e.g., movie/series players, YouTube, Vimeo, Dailymotion)
+        // Check embedded video iframes
         if (depth === 0) {
           const iframes = [...doc.querySelectorAll('iframe')]
             .map((f) => resolveUrlSafe(f.getAttribute('src') || f.getAttribute('data-src'), url))
@@ -4919,8 +5193,8 @@
 
       throw new Error(
         isVidMate
-          ? 'Could not extract video from this VidMate link. Try pasting the original source video URL directly.'
-          : `No direct public video stream found on ${host}. (DRM-protected or Cloudflare-locked movie sites block browser extraction.)`
+          ? 'Could not extract video from this VidMate link. Try pasting the sharevideo1.com/v/... link or full WhatsApp share text.'
+          : `No direct public video stream found on ${host}. (Cloudflare-protected or DRM streaming sites block browser extraction.)`
       );
     }
 
@@ -4936,18 +5210,18 @@
     }
 
     // ==========================================
-    // UPGRADED STREAMING DOWNLOAD WITH % + MB + MB/s SPEED
+    // UPGRADED STREAMING DOWNLOAD (SMART LARGE-MOVIE HANDOFF)
     // ==========================================
-    async function triggerDownload(url, filename, btn) {
+    async function triggerDownload(url, filename, btn, openOnly = false) {
       if (!url) return;
       const bar = btn.querySelector('.dl-progress-bar');
       const content = btn.querySelector('.dl-btn-content');
       const originalHTML = content.innerHTML;
 
-      // HLS .m3u8 playlists cannot be saved as a single MP4 via fetch
-      if (/\.m3u8(\?|$)/i.test(url)) {
+      // Cloud Mirrors, HLS .m3u8, or MKV movie links hand off cleanly to browser download/tab
+      if (openOnly || /\.m3u8(\?|$)/i.test(url) || /\.mkv(\?|$)/i.test(filename || url)) {
         window.open(url, '_blank', 'noopener,noreferrer');
-        showToast('Opened HLS (.m3u8) stream link in new tab!', 'fa-solid fa-film');
+        showToast('Opened direct movie/stream download in new tab!', 'fa-solid fa-film');
         return;
       }
 
@@ -4959,8 +5233,16 @@
         const res = await fetch(url);
         if (!res.ok) throw new Error('Network error');
         const contentLength = Number(res.headers.get('content-length')) || 0;
-        let blob;
 
+        // Prevent Mobile/PC RAM overload for large Movie files (>60 MB)
+        if (contentLength > 60 * 1024 * 1024) {
+          res.body?.cancel?.().catch(() => {});
+          window.open(url, '_blank', 'noopener,noreferrer');
+          showToast('Large HD file handed off to browser download manager!', 'fa-solid fa-cloud-arrow-down');
+          return;
+        }
+
+        let blob;
         if (res.body && res.body.getReader) {
           const reader = res.body.getReader();
           const chunks = [];
@@ -4974,6 +5256,14 @@
             if (done) break;
             chunks.push(value);
             received += value.length;
+
+            // Safety check if size unknown via headers exceeds 75MB
+            if (received > 75 * 1024 * 1024) {
+              reader.cancel().catch(() => {});
+              window.open(url, '_blank', 'noopener,noreferrer');
+              showToast('Large HD file handed off to browser download manager!', 'fa-solid fa-cloud-arrow-down');
+              return;
+            }
 
             const now = performance.now();
             if (now - lastTime >= 400) {
@@ -5003,7 +5293,7 @@
         const blobUrl = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = blobUrl;
-        a.download = filename;
+        a.download = filename || `AllSnap_${Date.now()}.mp4`;
         document.body.appendChild(a);
         a.click();
         a.remove();
@@ -5023,7 +5313,7 @@
     }
 
     // ==========================================
-    // RENDER RESULT PAGE HELPER (WITH HLS .M3U8 SUPPORT)
+    // RENDER RESULT PAGE HELPER
     // ==========================================
     function renderResultData(rawUrl, data) {
       cleanupHls();
@@ -5069,6 +5359,10 @@
         ytIframeFallback.style.display = 'block';
         studioBar.style.display = 'none';
         ytIframeFallback.src = `https://www.youtube.com/embed/${data.youtubeId}`;
+      } else if (data.poster) {
+        imagePreview.style.display = 'block';
+        studioBar.style.display = 'none';
+        imagePreview.src = data.poster;
       }
 
       detectedPlatformBadge.innerHTML = `<i class="${data.platformIcon}"></i> <span>${data.platformLabel}</span>`;
@@ -5095,7 +5389,7 @@
       activeShareData = {
         title: data.title,
         url: rawUrl,
-        directUrl: data.previewVideoUrl || data.previewImageUrl || data.buttons[0]?.url || ''
+        directUrl: data.previewVideoUrl || data.buttons[0]?.url || data.previewImageUrl || ''
       };
 
       saveHistoryItem({
@@ -5116,7 +5410,7 @@
           <span class="dl-progress-bar"></span>
           <span class="dl-btn-content"><i class="${b.icon}"></i> ${b.label}</span>
         `;
-        btn.addEventListener('click', () => triggerDownload(b.url, b.filename, btn));
+        btn.addEventListener('click', () => triggerDownload(b.url, b.filename, btn, Boolean(b.openOnly)));
         downloadActions.appendChild(btn);
       });
 
@@ -5126,7 +5420,6 @@
 
     // ==========================================
     // ADVANCE 15-SECOND AD CONTROLLER
-    // (ROTATES UPDATED WHATSAPP CHANNEL & CUSTOMER SERVICE)
     // ==========================================
     const AD_ROTATION_KEY = 'allsnap_ad_rotation_v4';
     function pickAdVariant() {
@@ -5158,7 +5451,7 @@
         badge: '<i class="fa-solid fa-sparkles"></i> Official Ad • 15s',
         icon: '<i class="fa-brands fa-whatsapp"></i>',
         title: 'Join Our Official WhatsApp Channel!',
-        desc: 'Unlock instant update alerts, pro downloading tips, and early access to new AllSnap Pro v4.0 features.',
+        desc: 'Unlock instant update alerts, pro downloading tips, and early access to new AllSnap Pro v4.1 features.',
         perks: `
           <span class="wa-ad-perk"><i class="fa-solid fa-bolt" style="color:var(--accent-1);"></i> Instant Updates</span>
           <span class="wa-ad-perk"><i class="fa-solid fa-crown" style="color:var(--accent-4);"></i> VIP Tips</span>
@@ -5229,7 +5522,7 @@
     }
 
     // ==========================================
-    // SINGLE FORM SUBMISSION (15s AD + BACKGROUND FETCH)
+    // SINGLE FORM SUBMISSION
     // ==========================================
     function setLoaderStep(stage) {
       [step1, step2, step3].forEach((el) => el.classList.remove('active', 'done'));
@@ -5254,11 +5547,14 @@
       if (rawUrl && !/^https?:\/\//i.test(rawUrl) && rawUrl.includes('.')) {
         rawUrl = 'https://' + rawUrl;
       }
-      if (rawUrl) videoUrlInput.value = rawUrl;
+      if (rawUrl) {
+        videoUrlInput.value = rawUrl;
+        updateInputState();
+      }
 
       const platform = detectPlatform(rawUrl);
       if (!rawUrl || !platform) {
-        errorMsg.innerHTML = '<i class="fa-solid fa-circle-exclamation"></i> Please paste a valid video URL (TikTok, Facebook, Instagram, Snapchat, YouTube, VidMate, or any website/movie URL)!';
+        errorMsg.innerHTML = '<i class="fa-solid fa-circle-exclamation"></i> Please paste a valid video URL (TikTok, Facebook, Instagram, Snapchat, YouTube, VidMate sharevideo1.com, MoviesMod, or any website URL)!';
         return;
       }
 
@@ -5312,7 +5608,7 @@
     });
 
     // ==========================================
-    // BATCH QUEUE PROCESSOR (WITH PROGRESS BAR)
+    // BATCH QUEUE PROCESSOR
     // ==========================================
     function renderBatchList() {
       batchList.innerHTML = '';
@@ -5359,12 +5655,12 @@
     runBatchBtn.addEventListener('click', async () => {
       const lines = batchTextarea.value
         .split(/\r?\n/)
-        .map((l) => l.trim())
-        .filter(Boolean)
+        .map((l) => unwrapRedirectUrl(l.trim()))
+        .filter((u) => u && isValidWebUrl(u))
         .slice(0, 8);
 
       if (lines.length === 0) {
-        showToast('Paste at least 1 link in the Batch box!', 'fa-solid fa-circle-exclamation');
+        showToast('Paste at least 1 valid link in the Batch box!', 'fa-solid fa-circle-exclamation');
         return;
       }
 
@@ -5373,8 +5669,7 @@
       batchProgressFill.style.width = '5%';
 
       batchResultsCache = lines.map((u) => {
-        const clean = unwrapRedirectUrl(u);
-        const fixed = /^https?:\/\//i.test(clean) ? clean : `https://${clean}`;
+        const fixed = /^https?:\/\//i.test(u) ? u : `https://${u}`;
         return { url: fixed, status: 'pending', message: 'Waiting in queue...', data: null };
       });
       renderBatchList();
@@ -5427,9 +5722,9 @@
       try {
         const params = new URLSearchParams(window.location.search);
         const sharedRaw = params.get('url') || params.get('text') || '';
-        const match = sharedRaw.match(/https?:\/\/[^\s]+/i);
-        if (match && detectPlatform(match[0])) {
-          videoUrlInput.value = unwrapRedirectUrl(match[0]);
+        const cleaned = unwrapRedirectUrl(sharedRaw);
+        if (cleaned && detectPlatform(cleaned)) {
+          videoUrlInput.value = cleaned;
           updateInputState();
           history.replaceState({}, '', location.pathname);
           setTimeout(() => downloadForm.dispatchEvent(new Event('submit')), 250);
