@@ -6,8 +6,8 @@
   <title>AllSnap Pro v4.0 — Ultra HDR Video Downloader</title>
 
   <!-- SEO, PWA & Meta Suggestions -->
-  <meta name="description" content="AllSnap Pro v4.0 is a free ultra-fast HD Video Downloader for TikTok, Meta (Facebook & Instagram), Snapchat, and YouTube with Batch Queue, QR Phone Transfer, Studio Controls, and Auto-Updating App." />
-  <meta name="keywords" content="TikTok video downloader, Meta video downloader, Facebook reels downloader, Instagram reels downloader, Snapchat spotlight downloader, YouTube video downloader, batch video downloader, HD video download, AllSnap Pro" />
+  <meta name="description" content="AllSnap Pro v4.0 is a free ultra-fast HD Video Downloader for TikTok, Meta (Facebook & Instagram), Snapchat, YouTube, VidMate, and Any Website / Movie / Series URL with Batch Queue, QR Phone Transfer, Studio Controls, and Auto-Updating App." />
+  <meta name="keywords" content="TikTok video downloader, Meta video downloader, Facebook reels downloader, Instagram reels downloader, Snapchat spotlight downloader, YouTube video downloader, VidMate video downloader, universal website video downloader, movie series video downloader, batch video downloader, HD video download, AllSnap Pro" />
   <meta name="author" content="AllSnap Pro" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="theme-color" content="#05060b" />
@@ -20,15 +20,15 @@
 
   <!-- Open Graph / Meta Tags -->
   <meta property="og:locale" content="en_US" />
-  <meta property="og:title" content="AllSnap Pro v4.0 — 5-in-1 HD Video Downloader" />
-  <meta property="og:description" content="Download TikTok, Meta (Facebook & Instagram), Snapchat & YouTube videos in HD quality with Batch Mode, QR Transfer & original audio." />
+  <meta property="og:title" content="AllSnap Pro v4.0 — All-in-One & Universal Web HD Video Downloader" />
+  <meta property="og:description" content="Download TikTok, Meta (Facebook & Instagram), Snapchat, YouTube, VidMate & any public Website/Movie/Series videos in HD quality with Batch Mode, QR Transfer & original audio." />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="AllSnap Pro" />
 
   <!-- Twitter Card Meta Tags -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="AllSnap Pro v4.0 — 5-in-1 HD Video Downloader" />
-  <meta name="twitter:description" content="Fast, free & Ultra HDR 5-in-1 video downloader. Installable PWA App with auto-updates." />
+  <meta name="twitter:title" content="AllSnap Pro v4.0 — All-in-One & Universal Web HD Video Downloader" />
+  <meta name="twitter:description" content="Fast, free & Ultra HDR Universal video downloader. Installable PWA App with auto-updates." />
 
   <!-- Dynamic PWA Manifest Placeholder -->
   <link rel="manifest" id="pwaManifestLink" />
@@ -37,6 +37,8 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
   <!-- QRCodeJS CDN for Phone Transfer -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <!-- HLS.js CDN for Website / Movie / Series .m3u8 Stream Playback -->
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.18/dist/hls.min.js"></script>
 
   <style>
     :root {
@@ -106,8 +108,7 @@
     }
 
     img, video, a {
-      -webkit-user-drag: none;
-      user-drag: none;
+      -webkit-user-drag: none; 
     }
 
     /* Smooth Up/Down Scrolling + No-Zoom */
@@ -455,6 +456,14 @@
     .p-pill.active[data-platform="youtube"] {
       color: #ff574f; border-color: #ff0033; background: rgba(255, 0, 51, 0.16);
       box-shadow: 0 0 24px rgba(255, 0, 51, 0.3);
+    }
+    .p-pill.active[data-platform="vidmate"] {
+      color: #ff7a45; border-color: #ff5722; background: rgba(255, 87, 34, 0.16);
+      box-shadow: 0 0 24px rgba(255, 87, 34, 0.32);
+    }
+    .p-pill.active[data-platform="web"] {
+      color: #10f5a0; border-color: #10f5a0; background: rgba(16, 245, 160, 0.14);
+      box-shadow: 0 0 24px rgba(16, 245, 160, 0.3);
     }
 
     /* Mode Switcher Bar */
@@ -2212,14 +2221,14 @@
       <div class="hero">
         <div class="hero-pill">
           <i class="fa-solid fa-wand-magic-sparkles"></i>
-          <span>v4.0 Ultra • Multi-Mirror Engine • Batch Queue • QR Transfer</span>
+          <span>v4.0 Ultra • Universal Web, Movies &amp; VidMate • Batch Queue • QR Transfer</span>
         </div>
         <h1>
           All-in-One HD Video Downloader <br />
           <span class="highlight">Fast, Clean &amp; Ultra HDR</span>
         </h1>
         <p>
-          Paste single or multiple public links from TikTok, Meta (Facebook &amp; Instagram), Snapchat, or YouTube to watch, capture frames, transfer via QR, and download in crisp HD with original audio.
+          Paste single or multiple public links from TikTok, Meta (Facebook &amp; Instagram), Snapchat, YouTube, VidMate, or any Google / Website video, movie &amp; series URL to watch and download in crisp HD.
         </p>
 
         <!-- Platform Pills -->
@@ -2238,6 +2247,12 @@
           </button>
           <button type="button" class="p-pill" data-platform="youtube">
             <i class="fa-brands fa-youtube"></i> YouTube
+          </button>
+          <button type="button" class="p-pill" data-platform="vidmate">
+            <i class="fa-solid fa-clapperboard"></i> VidMate
+          </button>
+          <button type="button" class="p-pill" data-platform="web">
+            <i class="fa-solid fa-globe"></i> Web / Movies
           </button>
         </div>
 
@@ -2271,7 +2286,7 @@
               <input
                 type="text"
                 id="videoUrl"
-                placeholder="Paste TikTok, Facebook, Instagram, Snapchat or YouTube link..."
+                placeholder="Paste TikTok, FB, IG, Snap, YouTube, VidMate or Any Website / Movie URL..."
                 required
                 autocomplete="off"
               />
@@ -2292,7 +2307,7 @@
             <textarea
               id="batchTextarea"
               class="batch-textarea"
-              placeholder="Paste multiple video links one per line..."
+              placeholder="Paste multiple video links (Social, VidMate, or Website/Movie URLs) one per line..."
             ></textarea>
             <div class="batch-actions">
               <span class="batch-hint"><i class="fa-solid fa-circle-info"></i> Processes up to 8 public links in queue</span>
@@ -2311,7 +2326,7 @@
           <!-- Live Smart & Meta Suggestions Dropdown -->
           <div class="suggestions-box" id="suggestionsBox">
             <div class="sug-header">
-              <span><i class="fa-solid fa-wand-magic-sparkles"></i> Smart &amp; Meta Link Suggestions</span>
+              <span><i class="fa-solid fa-wand-magic-sparkles"></i> Smart &amp; Universal Link Suggestions</span>
               <button type="button" class="sug-close" id="closeSugBtn"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <div class="sug-list" id="sugList"></div>
@@ -2325,6 +2340,8 @@
             <button type="button" class="quick-sug-chip" data-example="https://www.instagram.com/reel/">Meta IG Reels</button>
             <button type="button" class="quick-sug-chip" data-example="https://www.snapchat.com/spotlight/">Snap Spotlight</button>
             <button type="button" class="quick-sug-chip" data-example="https://youtube.com/shorts/">YT Shorts</button>
+            <button type="button" class="quick-sug-chip" data-example="https://www.vidmateapp.com/">VidMate URL</button>
+            <button type="button" class="quick-sug-chip" data-example="https://">Any Web / Movie URL</button>
           </div>
         </div>
 
@@ -2354,10 +2371,10 @@
             </div>
           </div>
           <div class="stat-card">
-            <div class="stat-icon" style="color: var(--success);"><i class="fa-solid fa-shield-halved"></i></div>
+            <div class="stat-icon" style="color: var(--success);"><i class="fa-solid fa-globe"></i></div>
             <div>
-              <div class="stat-val">Multi-Engine</div>
-              <div class="stat-lbl">v4.0 Ultra Protected</div>
+              <div class="stat-val">Universal Web</div>
+              <div class="stat-lbl">Social + VidMate + Sites</div>
             </div>
           </div>
         </div>
@@ -2367,8 +2384,8 @@
             <div class="feature-icon">
               <i class="fa-solid fa-bolt"></i>
             </div>
-            <h3>Multi-Mirror HD Extraction</h3>
-            <p>Upgraded parallel extractors for TikTok, Meta, Snapchat &amp; YouTube ensure maximum speed and reliability.</p>
+            <h3>Universal Web &amp; Movie Scraper</h3>
+            <p>Supports TikTok, Meta, Snapchat, YouTube, VidMate links, and public website/movie/series video URLs with MP4 &amp; HLS streams.</p>
           </div>
           <div class="feature-box">
             <div class="feature-icon">
@@ -2409,6 +2426,8 @@
             <button type="button" class="h-filter" data-filter="instagram">Instagram</button>
             <button type="button" class="h-filter" data-filter="snapchat">Snapchat</button>
             <button type="button" class="h-filter" data-filter="youtube">YouTube</button>
+            <button type="button" class="h-filter" data-filter="vidmate">VidMate</button>
+            <button type="button" class="h-filter" data-filter="web">Web / Movies</button>
             <button type="button" class="h-filter" data-filter="pinned"><i class="fa-solid fa-thumbtack"></i> Pinned</button>
           </div>
           <input type="text" class="history-search" id="historySearchInput" placeholder="Search history..." />
@@ -2423,11 +2442,11 @@
           <div class="about-header-icon">
             <i class="fa-solid fa-circle-info"></i>
           </div>
-          <h2>About AllSnap Pro v4.0 — Ultra HDR Downloader</h2>
+          <h2>About AllSnap Pro v4.0 — Ultra HDR Universal Downloader</h2>
         </div>
 
         <p class="about-desc">
-          <strong>AllSnap Pro v4.0</strong> is an advanced, ultra-fast <strong>5-in-1 Social Media Video Downloader</strong> engineered for <strong>Mobile, Laptop, and Desktop Computers</strong>. Preview, batch-fetch, and save public videos, Reels, Stories, and Shorts from <strong>TikTok, Meta (Facebook &amp; Instagram), Snapchat, and YouTube</strong> in HD quality with original audio.
+          <strong>AllSnap Pro v4.0</strong> is an advanced, ultra-fast <strong>All-in-One &amp; Universal Web Video Downloader</strong> engineered for <strong>Mobile, Laptop, and Desktop Computers</strong>. Preview, batch-fetch, and save public videos, Reels, Stories, Shorts, <strong>VidMate links</strong>, and public <strong>Website / Movie / Series video URLs</strong> from Google or across the web in HD quality.
         </p>
 
         <div class="about-grid">
@@ -2456,7 +2475,7 @@
               <i class="fa-solid fa-chevron-down"></i>
             </button>
             <div class="faq-a">
-              Yes! AllSnap Pro v4.0 uses upgraded multi-mirror extractors to fetch the highest quality clean HD MP4 streams available from each platform.
+              Yes! AllSnap Pro v4.0 uses upgraded multi-mirror extractors to fetch the highest quality clean HD MP4 streams available from each platform or website.
             </div>
           </div>
           <div class="faq-item">
@@ -2470,11 +2489,11 @@
           </div>
           <div class="faq-item">
             <button type="button" class="faq-q">
-              <span>3. Why cannot private videos be downloaded?</span>
+              <span>3. Why cannot private or DRM-protected videos be downloaded?</span>
               <i class="fa-solid fa-chevron-down"></i>
             </button>
             <div class="faq-a">
-              Only publicly accessible videos, Reels, and Spotlight links can be fetched due to platform privacy protections. Private or friends-only posts cannot be accessed.
+              Only publicly accessible videos, Reels, Spotlight links, and open HTML5/MP4/HLS web streams can be fetched. Private posts or DRM-encrypted paid streaming platforms (like Netflix/Prime) block direct extraction.
             </div>
           </div>
           <div class="faq-item">
@@ -2488,11 +2507,11 @@
           </div>
           <div class="faq-item">
             <button type="button" class="faq-q">
-              <span>5. Which platforms and video formats are supported?</span>
+              <span>5. Which platforms, websites, and video formats are supported?</span>
               <i class="fa-solid fa-chevron-down"></i>
             </button>
             <div class="faq-a">
-              You can download TikTok videos, Meta Facebook Watch &amp; Reels, Meta Instagram Reels &amp; Photos, Snapchat Spotlight &amp; Stories, and YouTube Videos &amp; Shorts in HD MP4, JPG thumbnails, PNG frames, and MP3/M4A audio.
+              You can download TikTok, Meta Facebook &amp; Instagram, Snapchat, YouTube, VidMate links, and public website / movie / series / direct video URLs found on Google in HD MP4, WebM, HLS (.m3u8), JPG thumbnails, PNG frames, and MP3/M4A audio.
             </div>
           </div>
           <div class="faq-item">
@@ -2501,7 +2520,7 @@
               <i class="fa-solid fa-chevron-down"></i>
             </button>
             <div class="faq-a">
-              Yes! After pasting a TikTok, Facebook, or YouTube link, the studio page provides a dedicated Audio button to save the soundtrack in MP3 or M4A format.
+              Yes! After pasting a TikTok, Facebook, YouTube, or direct audio link, the studio page provides a dedicated Audio button to save the soundtrack in MP3 or M4A format.
             </div>
           </div>
           <div class="faq-item">
@@ -2546,7 +2565,7 @@
         <div class="copyright-box">
           <i class="fa-solid fa-copyright"></i>
           <div>
-            <strong>Copyright &copy; 2026 AllSnap Pro:</strong> All rights reserved. AllSnap Pro is a web utility that fetches publicly accessible media links and does not host or store any files on any server. All trademarks and media copyrights belong exclusively to their respective creators and platforms (TikTok, Meta/Facebook/Instagram, Snap Inc., YouTube). Please download responsibly for personal use only.
+            <strong>Copyright &copy; 2026 AllSnap Pro:</strong> All rights reserved. AllSnap Pro is a web utility that fetches publicly accessible media links and does not host or store any files on any server. All trademarks and media copyrights belong exclusively to their respective creators and platforms. Please download responsibly for personal use only.
           </div>
         </div>
 
@@ -2581,7 +2600,7 @@
           </div>
         </div>
 
-        <!-- Advance & Colourful Customer Service & Official WhatsApp Channel (No Number / URL Written) -->
+        <!-- Advance & Colourful Customer Service & Official WhatsApp Channel -->
         <div class="wa-support-grid">
           <div class="wa-card support-card">
             <div class="wa-card-top">
@@ -2640,7 +2659,7 @@
             </div>
 
             <a
-              href="https://whatsapp.com/channel/0029VbA3TUUCnA7tG8vdmP1n"
+              href="https://whatsapp.com/channel/0029Vb9sohmElaglKeqPrV05"
               target="_blank"
               rel="noopener noreferrer"
               class="wa-action-btn channel-btn"
@@ -2786,7 +2805,7 @@
 
       <div class="wa-ad-actions">
         <a
-          href="https://whatsapp.com/channel/0029VbA3TUUCnA7tG8vdmP1n"
+          href="https://whatsapp.com/channel/0029Vb9sohmElaglKeqPrV05"
           target="_blank"
           rel="noopener noreferrer"
           class="wa-ad-join-btn"
@@ -2819,13 +2838,13 @@
     <i class="fa-solid fa-arrow-up"></i>
   </button>
 
-  <!-- Footer with Copyright (No WhatsApp Number or Channel URL Written) -->
+  <!-- Footer with Copyright -->
   <footer>
     <div class="footer-copy">
       <i class="fa-solid fa-copyright"></i> 2026 AllSnap Pro v4.0. All Rights Reserved.
     </div>
     <div>
-      5-in-1 Ultra HDR Video Downloader (TikTok • Meta Facebook &amp; Instagram • Snapchat • YouTube) — Protected &amp; Optimized for Mobile, Laptop &amp; Computer.
+      All-in-One Ultra HDR Video Downloader (TikTok • Meta FB &amp; IG • Snapchat • YouTube • VidMate • Any Website / Movie / Series URL) — Protected &amp; Optimized for Mobile, Laptop &amp; Computer.
     </div>
   </footer>
 
@@ -3002,6 +3021,7 @@
     let hasLoadedMedia = false;
     let needsAudioSync = false;
     let activeYouTubeId = '';
+    let activeHlsInstance = null;
     let activeShareData = { title: 'AllSnap Video', url: '', directUrl: '' };
     let currentHistoryFilter = 'all';
     let batchResultsCache = [];
@@ -3153,9 +3173,9 @@
         const icon512 = createPwaIconDataUrl(512);
         const startHref = location.protocol.startsWith('http') ? location.pathname || './' : './';
         const manifest = {
-          name: 'AllSnap Pro — 5-in-1 Video Downloader',
+          name: 'AllSnap Pro — Universal Video Downloader',
           short_name: 'AllSnap Pro',
-          description: 'Free 5-in-1 HD Video Downloader with Batch Queue & auto-updating PWA support.',
+          description: 'Free All-in-One & Universal Web HD Video Downloader with Batch Queue & auto-updating PWA support.',
           start_url: startHref,
           scope: './',
           display: 'standalone',
@@ -3275,7 +3295,9 @@
       { key: 'facebook meta', icon: 'fa-brands fa-facebook-f', color: '#60a5fa', label: 'https://www.facebook.com/reel/... (or fb.watch/...)', meta: 'Meta HD', hint: 'Facebook Watch / Reel', fill: 'https://www.facebook.com/reel/' },
       { key: 'instagram meta', icon: 'fa-brands fa-instagram', color: '#ff6ba1', label: 'https://www.instagram.com/reel/...', meta: 'Meta Reels', hint: 'Instagram Reel / Post', fill: 'https://www.instagram.com/reel/' },
       { key: 'snapchat', icon: 'fa-brands fa-snapchat', color: '#fffc00', label: 'https://www.snapchat.com/spotlight/...', meta: 'Spotlight', hint: 'Snapchat Spotlight', fill: 'https://www.snapchat.com/spotlight/' },
-      { key: 'youtube', icon: 'fa-brands fa-youtube', color: '#ff574f', label: 'https://youtube.com/shorts/... (or youtu.be/...)', meta: 'MP4 + MP3', hint: 'YouTube Video / Shorts', fill: 'https://youtube.com/shorts/' }
+      { key: 'youtube', icon: 'fa-brands fa-youtube', color: '#ff574f', label: 'https://youtube.com/shorts/... (or youtu.be/...)', meta: 'MP4 + MP3', hint: 'YouTube Video / Shorts', fill: 'https://youtube.com/shorts/' },
+      { key: 'vidmate', icon: 'fa-solid fa-clapperboard', color: '#ff7a45', label: 'https://www.vidmateapp.com/... (VidMate share link)', meta: 'VidMate', hint: 'VidMate Video / Movie', fill: 'https://www.vidmateapp.com/' },
+      { key: 'web movie series google', icon: 'fa-solid fa-globe', color: '#10f5a0', label: 'https://example.com/movie-or-video.mp4 (Any Website URL)', meta: 'Universal', hint: 'Any Website / Movie / Series', fill: 'https://' }
     ];
 
     function renderSuggestions() {
@@ -3321,7 +3343,7 @@
       });
 
       sugList.innerHTML = '';
-      rows.slice(0, 5).forEach((r) => {
+      rows.slice(0, 6).forEach((r) => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'sug-item';
@@ -3355,7 +3377,7 @@
         videoUrlInput.value = chip.dataset.example;
         updateInputState();
         videoUrlInput.focus();
-        showToast('Format prefix added — paste your video ID!', 'fa-solid fa-lightbulb');
+        showToast('Format prefix added — paste your video or movie URL!', 'fa-solid fa-lightbulb');
       });
     });
 
@@ -3511,16 +3533,60 @@
     setInterval(renderHistory, 60000);
 
     // ==========================================
-    // PLATFORM DETECTION & CLIPBOARD PERMISSION DENIED HANDLER
+    // URL UNWRAPPER (GOOGLE REDIRECT / VIDMATE) & PLATFORM DETECTION
     // ==========================================
+    function unwrapRedirectUrl(rawUrl) {
+      let current = (rawUrl || '').trim();
+      if (!current) return '';
+      if (!/^https?:\/\//i.test(current) && current.includes('.')) {
+        current = 'https://' + current;
+      }
+      try {
+        const u = new URL(current);
+        const host = u.hostname.toLowerCase();
+        // Unwrap Google search / redirect links (google.com/url?q=...)
+        if (host.includes('google.') && (u.pathname === '/url' || u.pathname.startsWith('/imgres'))) {
+          const target = u.searchParams.get('q') || u.searchParams.get('url') || u.searchParams.get('imgrefurl');
+          if (target && /^https?:\/\//i.test(target)) return target;
+        }
+        // Unwrap VidMate or generic wrapper query links (?url= / ?link= / ?target=)
+        if (host.includes('vidmate') || host.includes('vmate')) {
+          const wrapped = u.searchParams.get('url') || u.searchParams.get('link') || u.searchParams.get('target') || u.searchParams.get('u');
+          if (wrapped && /^https?:\/\//i.test(wrapped)) return wrapped;
+        }
+      } catch {}
+      return current;
+    }
+
+    function isValidWebUrl(url) {
+      if (!url) return false;
+      let test = url.trim();
+      if (!/^https?:\/\//i.test(test)) {
+        if (!test.includes('.') || /\s/.test(test)) return false;
+        test = 'https://' + test;
+      }
+      try {
+        const parsed = new URL(test);
+        return (parsed.protocol === 'http:' || parsed.protocol === 'https:') && parsed.hostname.includes('.');
+      } catch {
+        return false;
+      }
+    }
+
     function detectPlatform(url) {
-      const u = (url || '').toLowerCase();
-      if (u.includes('tiktok.com')) return 'tiktok';
-      if (u.includes('facebook.com') || u.includes('fb.watch') || u.includes('fb.me')) return 'facebook';
-      if (u.includes('instagram.com') || u.includes('instagr.am')) return 'instagram';
-      if (u.includes('snapchat.com') || u.includes('t.snapchat.com')) return 'snapchat';
-      if (u.includes('youtube.com') || u.includes('youtu.be')) return 'youtube';
-      return null;
+      const clean = unwrapRedirectUrl(url);
+      if (!isValidWebUrl(clean)) return null;
+      const u = clean.toLowerCase();
+      let host = '';
+      try { host = new URL(clean).hostname.toLowerCase(); } catch {}
+
+      if (host.includes('tiktok.com') || u.includes('tiktok.com')) return 'tiktok';
+      if (host.includes('facebook.com') || host.includes('fb.watch') || host.includes('fb.me')) return 'facebook';
+      if (host.includes('instagram.com') || host.includes('instagr.am')) return 'instagram';
+      if (host.includes('snapchat.com')) return 'snapchat';
+      if (host.includes('youtube.com') || host.includes('youtu.be')) return 'youtube';
+      if (host.includes('vidmate') || host.includes('vmate')) return 'vidmate';
+      return 'web';
     }
 
     function highlightPlatformPill(platform) {
@@ -3534,7 +3600,9 @@
       facebook: 'Facebook',
       instagram: 'Instagram',
       snapchat: 'Snapchat',
-      youtube: 'YouTube'
+      youtube: 'YouTube',
+      vidmate: 'VidMate',
+      web: 'Web / Movie'
     };
 
     function updateInputState() {
@@ -3568,7 +3636,9 @@
       facebook: 'Paste Facebook video or Reel link (e.g. https://www.facebook.com/reel/...)',
       instagram: 'Paste Instagram Reel or Post link (e.g. https://www.instagram.com/reel/...)',
       snapchat: 'Paste Snapchat Spotlight or Story link (e.g. https://www.snapchat.com/spotlight/...)',
-      youtube: 'Paste YouTube Video or Shorts link (e.g. https://youtu.be/...)'
+      youtube: 'Paste YouTube Video or Shorts link (e.g. https://youtu.be/...)',
+      vidmate: 'Paste VidMate share or movie/video URL (e.g. https://www.vidmateapp.com/...)',
+      web: 'Paste ANY Google / Website video, movie, series, or .mp4 / .m3u8 URL...'
     };
 
     platformPills.forEach((pill) => {
@@ -3636,12 +3706,20 @@
     // ==========================================
     // PAGE NAVIGATION & STUDIO CONTROLS
     // ==========================================
+    function cleanupHls() {
+      if (activeHlsInstance) {
+        try { activeHlsInstance.destroy(); } catch {}
+        activeHlsInstance = null;
+      }
+    }
+
     function openPage(pageName) {
       if (pageName === 'result') {
         homePage.classList.remove('active');
         resultPage.classList.add('active');
         if (location.hash !== '#video') history.pushState({ page: 'result' }, '', '#video');
       } else {
+        cleanupHls();
         videoPreview.pause();
         audioSync.pause();
         videoPreview.src = '';
@@ -3673,6 +3751,7 @@
         homePage.classList.remove('active');
         resultPage.classList.add('active');
       } else {
+        cleanupHls();
         videoPreview.pause();
         audioSync.pause();
         ytIframeFallback.src = '';
@@ -3833,6 +3912,17 @@
         .replace(/&amp;/g, '&');
     }
 
+    function resolveUrlSafe(candidate, baseUrl) {
+      if (!candidate || typeof candidate !== 'string') return '';
+      const c = cleanEscapedUrl(candidate.trim());
+      if (!c || c.startsWith('data:') || c.startsWith('blob:') || c.startsWith('javascript:')) return '';
+      try {
+        return new URL(c, baseUrl).href;
+      } catch {
+        return c.startsWith('http') ? c : '';
+      }
+    }
+
     async function fetchJsonSafe(url, options = {}, timeoutMs = 10000) {
       try {
         const ctrl = new AbortController();
@@ -3850,12 +3940,13 @@
       const proxies = [
         { url: `https://api.allorigins.win/get?url=${encodeURIComponent(targetUrl)}`, jsonWrap: true },
         { url: `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(targetUrl)}`, jsonWrap: false },
+        { url: `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`, jsonWrap: false },
         { url: `https://thingproxy.freeboard.io/fetch/${targetUrl}`, jsonWrap: false }
       ];
       for (const p of proxies) {
         try {
           const ctrl = new AbortController();
-          const t = setTimeout(() => ctrl.abort(), 11000);
+          const t = setTimeout(() => ctrl.abort(), 12000);
           const res = await fetch(p.url, { signal: ctrl.signal });
           clearTimeout(t);
           if (!res.ok) continue;
@@ -3947,7 +4038,7 @@
     }
 
     // ==========================================
-    // 1. TIKTOK EXTRACTOR (MULTI-MIRROR UPGRADED)
+    // 1. TIKTOK EXTRACTOR
     // ==========================================
     async function fetchTikTok(url) {
       const fullTikUrl = (u) => (!u ? '' : u.startsWith('http') ? u : 'https://www.tikwm.com' + u);
@@ -4039,7 +4130,7 @@
     }
 
     // ==========================================
-    // 2. FACEBOOK EXTRACTOR (VOICE-FIRST + MULTI-MIRROR)
+    // 2. FACEBOOK EXTRACTOR
     // ==========================================
     async function fetchFacebook(url) {
       const isDashAudio = (f) => {
@@ -4162,7 +4253,7 @@
     }
 
     // ==========================================
-    // 3. INSTAGRAM EXTRACTOR (UPGRADED)
+    // 3. INSTAGRAM EXTRACTOR
     // ==========================================
     async function fetchInstagram(url) {
       const cleanIgUrl = url.split('?')[0];
@@ -4282,7 +4373,7 @@
     }
 
     // ==========================================
-    // 4. SNAPCHAT EXTRACTOR (UPGRADED)
+    // 4. SNAPCHAT EXTRACTOR
     // ==========================================
     function findSnapMedia(obj, out = { videos: [], images: [], title: '', author: '' }) {
       if (!obj || typeof obj !== 'object') return out;
@@ -4394,7 +4485,7 @@
     }
 
     // ==========================================
-    // 5. YOUTUBE EXTRACTOR (1080P/720P + MP3 MULTI-MIRROR)
+    // 5. YOUTUBE EXTRACTOR
     // ==========================================
     function extractYouTubeId(url) {
       try {
@@ -4501,12 +4592,346 @@
       };
     }
 
+    // ==========================================
+    // 6 & 7. VIDMATE + UNIVERSAL GOOGLE / WEBSITE / MOVIE / SERIES EXTRACTOR
+    // ==========================================
+    function findJsonLdMedia(obj, out = { videos: [], thumbs: [], title: '', author: '', duration: '' }) {
+      if (!obj || typeof obj !== 'object') return out;
+      if (Array.isArray(obj)) { obj.forEach((x) => findJsonLdMedia(x, out)); return out; }
+      const type = String(obj['@type'] || '').toLowerCase();
+      if (type.includes('video') || type.includes('movie') || type.includes('episode') || type.includes('tv')) {
+        if (!out.title && typeof obj.name === 'string') out.title = obj.name;
+        if (!out.author && obj.author?.name) out.author = obj.author.name;
+        if (!out.duration && typeof obj.duration === 'string') {
+          const m = obj.duration.match(/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/i);
+          if (m) {
+            const total = (Number(m[1] || 0) * 3600) + (Number(m[2] || 0) * 60) + Number(m[3] || 0);
+            if (total > 0) out.duration = formatDuration(total);
+          }
+        }
+      }
+      for (const [k, v] of Object.entries(obj)) {
+        if (typeof v === 'string' && v.startsWith('http')) {
+          if (k === 'contentUrl' || k === 'url' && /\.(mp4|webm|mov|m4v|mkv|m3u8)(\?|$)/i.test(v)) out.videos.push(v);
+          else if (k === 'thumbnailUrl' || k === 'image') out.thumbs.push(v);
+        } else if (typeof v === 'object') {
+          findJsonLdMedia(v, out);
+        }
+      }
+      return out;
+    }
+
+    function buildUniversalResult({ platformKey, platformLabel, platformIcon, host, url, videos, audios, thumbs, title, author, duration }) {
+      const uniqueVideos = [...new Set(videos)].filter((v) => v && v.startsWith('http'));
+      const uniqueAudios = [...new Set(audios)].filter((a) => a && a.startsWith('http'));
+      const poster = thumbs.find((t) => t && t.startsWith('http')) || '';
+      const safeTitle = (title || `${host} Video`).trim();
+      const fileSlug = safeTitle.replace(/[^\w\s-]/g, '').trim().replace(/\s+/g, '_').slice(0, 48) || 'AllSnap_Web_Video';
+
+      const mp4List = uniqueVideos.filter((v) => !/\.m3u8(\?|$)/i.test(v));
+      const hlsList = uniqueVideos.filter((v) => /\.m3u8(\?|$)/i.test(v));
+      const primaryPreview = mp4List[0] || hlsList[0] || '';
+
+      const buttons = [];
+      mp4List.slice(0, 4).forEach((v, idx) => {
+        const extMatch = v.match(/\.(mp4|webm|mov|m4v|mkv)(\?|$)/i);
+        const ext = extMatch ? extMatch[1].toLowerCase() : 'mp4';
+        buttons.push({
+          label: idx === 0 ? `Download HD ${ext.toUpperCase()}` : `Download Mirror #${idx + 1} (${ext.toUpperCase()})`,
+          url: v,
+          filename: `${fileSlug}_${idx + 1}.${ext}`,
+          style: idx === 0 ? 'dl-primary' : 'dl-secondary',
+          icon: 'fa-solid fa-circle-down'
+        });
+      });
+
+      hlsList.slice(0, 2).forEach((m3u8Url, idx) => {
+        buttons.push({
+          label: mp4List.length === 0 && idx === 0 ? 'Open / Save HLS Stream (.m3u8)' : `HLS Stream #${idx + 1} (.m3u8)`,
+          url: m3u8Url,
+          filename: `${fileSlug}_stream_${idx + 1}.m3u8`,
+          style: mp4List.length === 0 && idx === 0 ? 'dl-primary' : 'dl-audio',
+          icon: 'fa-solid fa-film'
+        });
+      });
+
+      uniqueAudios.slice(0, 2).forEach((aUrl, idx) => {
+        const ext = /\.m4a(\?|$)/i.test(aUrl) ? 'm4a' : 'mp3';
+        buttons.push({
+          label: `Download Audio ${ext.toUpperCase()}`,
+          url: aUrl,
+          filename: `${fileSlug}_audio_${idx + 1}.${ext}`,
+          style: buttons.length === 0 ? 'dl-primary' : 'dl-audio',
+          icon: 'fa-solid fa-music'
+        });
+      });
+
+      if (poster) {
+        buttons.push({
+          label: 'Download Poster / Thumbnail JPG',
+          url: poster,
+          filename: `${fileSlug}_poster.jpg`,
+          style: 'dl-audio',
+          icon: 'fa-solid fa-image'
+        });
+      }
+
+      return {
+        platformKey,
+        platformLabel,
+        platformIcon,
+        author: author || host,
+        handle: url,
+        avatar: '',
+        title: safeTitle,
+        duration: duration || '',
+        poster,
+        previewVideoUrl: primaryPreview,
+        audioSyncUrl: '',
+        isVertical: false,
+        buttons
+      };
+    }
+
+    async function fetchUniversalWeb(rawUrl, isVidMate = false, depth = 0) {
+      const url = unwrapRedirectUrl(rawUrl);
+      let host = 'Website';
+      try { host = new URL(url).hostname.replace(/^www\./, ''); } catch {}
+
+      const platformKey = isVidMate ? 'vidmate' : 'web';
+      const platformLabel = isVidMate ? 'VidMate' : `Web • ${host}`;
+      const platformIcon = isVidMate ? 'fa-solid fa-clapperboard' : 'fa-solid fa-globe';
+
+      // 0. If the unwrapped URL is actually one of the 5 major platforms, route directly
+      if (depth === 0) {
+        const innerPlatform = detectPlatform(url);
+        if (innerPlatform && innerPlatform !== 'web' && innerPlatform !== 'vidmate') {
+          return extractByPlatform(innerPlatform, url);
+        }
+      }
+
+      // 1. Direct Media File URL (.mp4, .webm, .mov, .m4v, .mkv, .m3u8, .mp3, .m4a)
+      if (/\.(mp4|webm|mov|m4v|mkv|m3u8)(\?|#|$)/i.test(url)) {
+        const nameFromPath = decodeURIComponent(url.split('/').pop().split('?')[0] || '') || `${host} Video`;
+        return buildUniversalResult({
+          platformKey, platformLabel, platformIcon, host, url,
+          videos: [url], audios: [], thumbs: [], title: nameFromPath, author: host, duration: ''
+        });
+      }
+      if (/\.(mp3|m4a|aac|ogg|wav)(\?|#|$)/i.test(url)) {
+        const nameFromPath = decodeURIComponent(url.split('/').pop().split('?')[0] || '') || `${host} Audio`;
+        return buildUniversalResult({
+          platformKey, platformLabel, platformIcon, host, url,
+          videos: [], audios: [url], thumbs: [], title: nameFromPath, author: host, duration: ''
+        });
+      }
+
+      // 2. Universal Multi-Mirror APIs (Supports 1000+ video, movie, anime & streaming websites)
+      const universalApis = [
+        `https://bandaheali-apis.vercel.app/api/downloader/universal?url=${encodeURIComponent(url)}`,
+        `https://api.ryzumi.net/api/downloader/all-in-one?url=${encodeURIComponent(url)}`
+      ];
+
+      for (const ep of universalApis) {
+        const json = await fetchJsonSafe(ep, {}, 9000);
+        if (!json) continue;
+        const parsed = extractMediaFromJson(json);
+        if (parsed.videos.length > 0 || parsed.audios.length > 0) {
+          return buildUniversalResult({
+            platformKey, platformLabel, platformIcon, host, url,
+            videos: parsed.videos, audios: parsed.audios,
+            thumbs: parsed.thumb ? [parsed.thumb] : [],
+            title: parsed.title || `${host} Video`,
+            author: parsed.author || host,
+            duration: ''
+          });
+        }
+      }
+
+      // 3. FDown yt-dlp backend (works on many movie, news, & web video pages)
+      const fdownJson = await fetchJsonSafe('https://fdown.isuru.eu.org/download', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ url, quality: 'best' })
+      }, 10000);
+      if (fdownJson?.status === 'success' && (fdownJson.download_url || (Array.isArray(fdownJson.available_formats) && fdownJson.available_formats.length > 0))) {
+        const info = fdownJson.video_info || {};
+        const formats = Array.isArray(fdownJson.available_formats) ? fdownJson.available_formats : [];
+        const vids = formats.filter((f) => f.url && f.ext !== 'm4a' && f.ext !== 'mp3').map((f) => f.url);
+        if (fdownJson.download_url) vids.unshift(fdownJson.download_url);
+        const auds = formats.filter((f) => f.url && (f.ext === 'm4a' || f.ext === 'mp3')).map((f) => f.url);
+        if (vids.length > 0 || auds.length > 0) {
+          return buildUniversalResult({
+            platformKey, platformLabel, platformIcon, host, url,
+            videos: vids, audios: auds,
+            thumbs: info.thumbnail ? [info.thumbnail] : [],
+            title: info.title || `${host} Video`,
+            author: info.uploader || host,
+            duration: formatDuration(info.duration)
+          });
+        }
+      }
+
+      // 4. Microlink OpenGraph / HTML5 Video Extractor
+      const ml = await fetchViaMicrolink(url);
+      if (ml?.videoUrl) {
+        return buildUniversalResult({
+          platformKey, platformLabel, platformIcon, host, url,
+          videos: [ml.videoUrl], audios: [],
+          thumbs: ml.imageUrl ? [ml.imageUrl] : [],
+          title: ml.title || `${host} Video`,
+          author: ml.author || host,
+          duration: ''
+        });
+      }
+
+      // 5. SaveNow Universal Job
+      const sn = await fetchSaveNowJob(url, '720');
+      if (sn?.url) {
+        return buildUniversalResult({
+          platformKey, platformLabel, platformIcon, host, url,
+          videos: [sn.url], audios: [],
+          thumbs: sn.thumb ? [sn.thumb] : [],
+          title: sn.title || `${host} Video`,
+          author: host,
+          duration: ''
+        });
+      }
+
+      // 6. Deep HTML DOM + Regex Scraper (Meta tags, JSON-LD Movie/VideoObject, <video>, <source>, inline .mp4/.m3u8, iframes)
+      const html = await fetchTextViaSafeProxies(url);
+      if (html) {
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        const videos = [];
+        const audios = [];
+        const thumbs = [];
+        let title =
+          doc.querySelector('meta[property="og:title"]')?.content ||
+          doc.querySelector('meta[name="twitter:title"]')?.content ||
+          doc.querySelector('title')?.textContent || '';
+        let author =
+          doc.querySelector('meta[name="author"]')?.content ||
+          doc.querySelector('meta[property="og:site_name"]')?.content || host;
+        let duration = '';
+
+        // Meta video & image tags
+        doc.querySelectorAll('meta[property="og:video"], meta[property="og:video:url"], meta[property="og:video:secure_url"], meta[name="twitter:player:stream"], link[rel="video_src"]').forEach((el) => {
+          const val = el.getAttribute('content') || el.getAttribute('href');
+          const resolved = resolveUrlSafe(val, url);
+          if (resolved) videos.push(resolved);
+        });
+
+        doc.querySelectorAll('meta[property="og:image"], meta[name="twitter:image"]').forEach((el) => {
+          const resolved = resolveUrlSafe(el.getAttribute('content'), url);
+          if (resolved) thumbs.push(resolved);
+        });
+        
+          // HTML5 <video> and <source> elements
+          doc.querySelectorAll('video, video source').forEach((el) => {
+          ['src', 'data-src', 'data-video', 'data-mp4', 'data-file'].forEach((attr) => {
+            const resolved = resolveUrlSafe(el.getAttribute(attr), url);
+            if (resolved) videos.push(resolved);
+          });
+          const posterAttr = el.getAttribute('poster');
+          if (posterAttr) {
+            const resolvedPoster = resolveUrlSafe(posterAttr, url);
+            if (resolvedPoster) thumbs.push(resolvedPoster);
+          }
+        });
+
+        // JSON-LD VideoObject / Movie / TVEpisode
+        doc.querySelectorAll('script[type="application/ld+json"]').forEach((sc) => {
+          try {
+            const parsedLd = findJsonLdMedia(JSON.parse(sc.textContent));
+            parsedLd.videos.forEach((v) => {
+              const rv = resolveUrlSafe(v, url);
+              if (rv) videos.push(rv);
+            });
+            parsedLd.thumbs.forEach((t) => {
+              const rt = resolveUrlSafe(t, url);
+              if (rt) thumbs.push(rt);
+            });
+            if (!title && parsedLd.title) title = parsedLd.title;
+            if (!author || author === host) {
+              if (parsedLd.author) author = parsedLd.author;
+            }
+            if (!duration && parsedLd.duration) duration = parsedLd.duration;
+          } catch {}
+        });
+
+        // Regex scan for direct MP4 / WebM / MOV / MKV / M3U8 streams inside page HTML/JS
+        const mediaRegex = /(?:https?:|\\\/\\\/|\/)[^"'\s<>`\\]+?\.(?:mp4|webm|mov|m4v|mkv|m3u8)(?:\?[^"'\s<>`\\]*)?/gi;
+        const matches = html.match(mediaRegex) || [];
+        matches.forEach((rawMatch) => {
+          const resolved = resolveUrlSafe(rawMatch, url);
+          if (resolved && !/doubleclick|googlesyndication|adservice|analytics/i.test(resolved)) {
+            videos.push(resolved);
+          }
+        });
+
+        // Regex scan for direct MP3 / M4A audio
+        const audioRegex = /(?:https?:|\\\/\\\/|\/)[^"'\s<>`\\]+?\.(?:mp3|m4a)(?:\?[^"'\s<>`\\]*)?/gi;
+        const audioMatches = html.match(audioRegex) || [];
+        audioMatches.forEach((rawAud) => {
+          const resolved = resolveUrlSafe(rawAud, url);
+          if (resolved) audios.push(resolved);
+        });
+
+        const uniqueVids = [...new Set(videos)].filter((v) => v.startsWith('http'));
+        const uniqueAuds = [...new Set(audios)].filter((a) => a.startsWith('http'));
+
+        if (uniqueVids.length > 0 || uniqueAuds.length > 0) {
+          return buildUniversalResult({
+            platformKey,
+            platformLabel,
+            platformIcon,
+            host,
+            url,
+            videos: uniqueVids,
+            audios: uniqueAuds,
+            thumbs,
+            title: title || `${host} Video`,
+            author,
+            duration
+          });
+        }
+
+        // Check embedded video iframes (e.g., movie/series players, YouTube, Vimeo, Dailymotion)
+        if (depth === 0) {
+          const iframes = [...doc.querySelectorAll('iframe')]
+            .map((f) => resolveUrlSafe(f.getAttribute('src') || f.getAttribute('data-src'), url))
+            .filter((src) => src && !/facebook\.com\/plugins\/like|googletagmanager|ads|recaptcha/i.test(src));
+
+          for (const frameUrl of iframes.slice(0, 3)) {
+            try {
+              const ytId = extractYouTubeId(frameUrl);
+              if (ytId) {
+                return await fetchYouTube(`https://www.youtube.com/watch?v=${ytId}`);
+              }
+              const nested = await fetchUniversalWeb(frameUrl, isVidMate, 1);
+              if (nested && nested.buttons && nested.buttons.length > 0) {
+                return nested;
+              }
+            } catch {}
+          }
+        }
+      }
+
+      throw new Error(
+        isVidMate
+          ? 'Could not extract video from this VidMate link. Try pasting the original source video URL directly.'
+          : `No direct public video stream found on ${host}. (DRM-protected or Cloudflare-locked movie sites block browser extraction.)`
+      );
+    }
+
     async function extractByPlatform(platform, rawUrl) {
       if (platform === 'tiktok') return fetchTikTok(rawUrl);
       if (platform === 'facebook') return fetchFacebook(rawUrl);
       if (platform === 'instagram') return fetchInstagram(rawUrl);
       if (platform === 'snapchat') return fetchSnapchat(rawUrl);
       if (platform === 'youtube') return fetchYouTube(rawUrl);
+      if (platform === 'vidmate') return fetchUniversalWeb(rawUrl, true);
+      if (platform === 'web') return fetchUniversalWeb(rawUrl, false);
       throw new Error('Unsupported platform');
     }
 
@@ -4518,6 +4943,13 @@
       const bar = btn.querySelector('.dl-progress-bar');
       const content = btn.querySelector('.dl-btn-content');
       const originalHTML = content.innerHTML;
+
+      // HLS .m3u8 playlists cannot be saved as a single MP4 via fetch
+      if (/\.m3u8(\?|$)/i.test(url)) {
+        window.open(url, '_blank', 'noopener,noreferrer');
+        showToast('Opened HLS (.m3u8) stream link in new tab!', 'fa-solid fa-film');
+        return;
+      }
 
       btn.disabled = true;
       bar.style.width = '0%';
@@ -4579,7 +5011,7 @@
         showToast('Download complete!', 'fa-solid fa-circle-check');
         setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
       } catch {
-        window.open(url, '_blank');
+        window.open(url, '_blank', 'noopener,noreferrer');
         showToast('Opened direct download in new tab!', 'fa-solid fa-arrow-up-right-from-square');
       } finally {
         setTimeout(() => {
@@ -4591,9 +5023,10 @@
     }
 
     // ==========================================
-    // RENDER RESULT PAGE HELPER
+    // RENDER RESULT PAGE HELPER (WITH HLS .M3U8 SUPPORT)
     // ==========================================
     function renderResultData(rawUrl, data) {
+      cleanupHls();
       needsAudioSync = Boolean(data.audioSyncUrl);
       activeYouTubeId = data.youtubeId || '';
       mediaBox.classList.toggle('vertical', Boolean(data.isVertical));
@@ -4602,6 +5035,7 @@
       imagePreview.style.display = 'none';
       ytIframeFallback.style.display = 'none';
       ytIframeFallback.src = '';
+      videoPreview.src = '';
       audioSync.src = '';
 
       videoPreview.muted = false;
@@ -4617,7 +5051,15 @@
         videoPreview.style.display = 'block';
         studioBar.style.display = 'flex';
         videoPreview.poster = data.poster || '';
-        videoPreview.src = data.previewVideoUrl;
+
+        if (/\.m3u8(\?|$)/i.test(data.previewVideoUrl) && typeof Hls !== 'undefined' && Hls.isSupported()) {
+          activeHlsInstance = new Hls();
+          activeHlsInstance.loadSource(data.previewVideoUrl);
+          activeHlsInstance.attachMedia(videoPreview);
+        } else {
+          videoPreview.src = data.previewVideoUrl;
+        }
+
         if (data.audioSyncUrl) audioSync.src = data.audioSyncUrl;
       } else if (data.previewImageUrl) {
         imagePreview.style.display = 'block';
@@ -4658,7 +5100,7 @@
 
       saveHistoryItem({
         sourceUrl: rawUrl,
-        platformKey: data.platformKey || detectPlatform(rawUrl) || 'other',
+        platformKey: data.platformKey || detectPlatform(rawUrl) || 'web',
         platformLabel: data.platformLabel,
         platformIcon: data.platformIcon,
         title: data.title,
@@ -4684,7 +5126,7 @@
 
     // ==========================================
     // ADVANCE 15-SECOND AD CONTROLLER
-    // (ROTATES WHATSAPP CHANNEL & SOMETIMES CUSTOMER SERVICE)
+    // (ROTATES UPDATED WHATSAPP CHANNEL & CUSTOMER SERVICE)
     // ==========================================
     const AD_ROTATION_KEY = 'allsnap_ad_rotation_v4';
     function pickAdVariant() {
@@ -4694,7 +5136,6 @@
         localStorage.setItem(AD_ROTATION_KEY, String(count));
       } catch {}
 
-      // Show Customer Service ad occasionally (2nd click, 5th click, 8th click, etc.)
       if (count % 3 === 2) {
         return {
           isService: true,
@@ -4723,7 +5164,7 @@
           <span class="wa-ad-perk"><i class="fa-solid fa-crown" style="color:var(--accent-4);"></i> VIP Tips</span>
           <span class="wa-ad-perk"><i class="fa-solid fa-shield-halved" style="color:var(--accent-3);"></i> Official</span>
         `,
-        ctaHref: 'https://whatsapp.com/channel/0029VbA3TUUCnA7tG8vdmP1n',
+        ctaHref: 'https://whatsapp.com/channel/0029Vb9sohmElaglKeqPrV05',
         ctaHtml: '<i class="fa-brands fa-whatsapp"></i> Join WhatsApp Channel'
       };
     }
@@ -4809,20 +5250,28 @@
       errorMsg.innerHTML = '';
       suggestionsBox.classList.remove('open');
 
-      let rawUrl = videoUrlInput.value.trim();
-      if (rawUrl && !rawUrl.startsWith('http://') && !rawUrl.startsWith('https://')) {
+      let rawUrl = unwrapRedirectUrl(videoUrlInput.value.trim());
+      if (rawUrl && !/^https?:\/\//i.test(rawUrl) && rawUrl.includes('.')) {
         rawUrl = 'https://' + rawUrl;
-        videoUrlInput.value = rawUrl;
       }
+      if (rawUrl) videoUrlInput.value = rawUrl;
 
       const platform = detectPlatform(rawUrl);
       if (!rawUrl || !platform) {
-        errorMsg.innerHTML = '<i class="fa-solid fa-circle-exclamation"></i> Please paste a valid TikTok, Facebook, Instagram, Snapchat, or YouTube link!';
+        errorMsg.innerHTML = '<i class="fa-solid fa-circle-exclamation"></i> Please paste a valid video URL (TikTok, Facebook, Instagram, Snapchat, YouTube, VidMate, or any website/movie URL)!';
         return;
       }
 
       highlightPlatformPill(platform);
-      const labelMap = { tiktok: 'TikTok', facebook: 'Facebook', instagram: 'Instagram', snapchat: 'Snapchat', youtube: 'YouTube' };
+      const labelMap = {
+        tiktok: 'TikTok',
+        facebook: 'Facebook',
+        instagram: 'Instagram',
+        snapchat: 'Snapchat',
+        youtube: 'YouTube',
+        vidmate: 'VidMate',
+        web: 'Website / Movie'
+      };
 
       let fetchFinished = false;
       let fetchData = null;
@@ -4842,7 +5291,7 @@
 
       if (!fetchFinished) {
         loadingText.textContent = `Fetching ${labelMap[platform]} HD video...`;
-        loadingSub.textContent = 'Running multi-mirror extraction & syncing audio...';
+        loadingSub.textContent = 'Running multi-mirror & universal web extraction...';
         setLoaderStep(2);
         loadingScreen.classList.add('active');
         await fetchPromise;
@@ -4924,7 +5373,8 @@
       batchProgressFill.style.width = '5%';
 
       batchResultsCache = lines.map((u) => {
-        const fixed = u.startsWith('http') ? u : `https://${u}`;
+        const clean = unwrapRedirectUrl(u);
+        const fixed = /^https?:\/\//i.test(clean) ? clean : `https://${clean}`;
         return { url: fixed, status: 'pending', message: 'Waiting in queue...', data: null };
       });
       renderBatchList();
@@ -4934,7 +5384,7 @@
         const plat = detectPlatform(item.url);
         if (!plat) {
           item.status = 'error';
-          item.message = 'Unsupported link';
+          item.message = 'Invalid URL';
           batchProgressFill.style.width = `${Math.round(((i + 1) / batchResultsCache.length) * 100)}%`;
           renderBatchList();
           continue;
@@ -4979,7 +5429,7 @@
         const sharedRaw = params.get('url') || params.get('text') || '';
         const match = sharedRaw.match(/https?:\/\/[^\s]+/i);
         if (match && detectPlatform(match[0])) {
-          videoUrlInput.value = match[0];
+          videoUrlInput.value = unwrapRedirectUrl(match[0]);
           updateInputState();
           history.replaceState({}, '', location.pathname);
           setTimeout(() => downloadForm.dispatchEvent(new Event('submit')), 250);
