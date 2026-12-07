@@ -283,6 +283,7 @@
       font-size: 0.88rem;
       font-weight: 600;
       transition: color 0.2s;
+      cursor: pointer;
     }
 
     .nav-link:hover { color: var(--text); }
@@ -935,10 +936,68 @@
     .feature-box p { font-size: 0.88rem; color: var(--muted); line-height: 1.5; }
 
     /* ==========================================
-       PERMANENT SAVED VAULT (VIDEOS & SONGS)
+       HOME LAUNCHER CARDS FOR VAULT & RECENT
+       (STYLED LIKE WHATSAPP CHANNEL & SUPPORT)
+       ========================================== */
+    .library-launcher-wrap {
+      margin-top: 34px;
+    }
+
+    .wa-card.vault-launch-card {
+      background:
+        radial-gradient(circle at 12% 15%, rgba(16, 245, 160, 0.2), transparent 55%),
+        radial-gradient(circle at 90% 90%, rgba(0, 245, 235, 0.22), transparent 55%),
+        linear-gradient(145deg, rgba(14, 28, 36, 0.94), rgba(10, 14, 24, 0.96));
+      border-color: rgba(16, 245, 160, 0.42);
+    }
+
+    .wa-card.recent-launch-card {
+      background:
+        radial-gradient(circle at 12% 15%, rgba(109, 106, 255, 0.24), transparent 55%),
+        radial-gradient(circle at 90% 90%, rgba(255, 184, 0, 0.18), transparent 55%),
+        linear-gradient(145deg, rgba(18, 18, 40, 0.94), rgba(11, 14, 26, 0.96));
+      border-color: rgba(109, 106, 255, 0.44);
+    }
+
+    .wa-icon-badge.vault-ico {
+      background: linear-gradient(135deg, var(--success), var(--accent-1), var(--accent-2));
+    }
+
+    .wa-icon-badge.recent-ico {
+      background: linear-gradient(135deg, var(--accent-2), var(--accent-4), var(--accent-3));
+    }
+
+    .vault-launch-card .wa-card-meta h4 {
+      background: linear-gradient(90deg, #ffffff, var(--success), var(--accent-1));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .recent-launch-card .wa-card-meta h4 {
+      background: linear-gradient(90deg, #ffffff, var(--accent-4), var(--accent-1));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .wa-action-btn.vault-launch-btn {
+      background: linear-gradient(135deg, var(--success), var(--accent-1));
+      color: #02140d;
+      box-shadow: 0 8px 24px rgba(16, 245, 160, 0.28);
+    }
+
+    .wa-action-btn.recent-launch-btn {
+      background: linear-gradient(135deg, var(--accent-2), var(--accent-3), var(--accent-4));
+      background-size: 180% 180%;
+      animation: hdrShimmer 5s ease infinite;
+      color: #fff;
+      box-shadow: 0 8px 26px rgba(109, 106, 255, 0.34);
+    }
+
+    /* ==========================================
+       DEDICATED SAVED VAULT & RECENT PAGES
        ========================================== */
     .vault-section {
-      margin-top: 38px;
+      margin-top: 0;
       background:
         radial-gradient(circle at 8% 12%, rgba(16, 245, 160, 0.12), transparent 50%),
         radial-gradient(circle at 92% 85%, rgba(0, 245, 235, 0.1), transparent 50%),
@@ -961,6 +1020,19 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
+    }
+
+    .vault-capacity-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid rgba(16, 245, 160, 0.35);
+      color: var(--success);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 800;
     }
 
     .vault-header-actions {
@@ -1012,11 +1084,11 @@
       background: rgba(5, 6, 11, 0.65);
       border: 1px dashed rgba(16, 245, 160, 0.28);
       border-radius: 14px;
-      padding: 22px 18px;
+      padding: 26px 18px;
       text-align: center;
       color: var(--muted);
-      font-size: 0.88rem;
-      line-height: 1.6;
+      font-size: 0.9rem;
+      line-height: 1.65;
     }
 
     .vault-grid {
@@ -1163,16 +1235,15 @@
     .vault-load-more-btn:hover { background: rgba(16, 245, 160, 0.15); }
 
     .history-section {
-      display: none;
-      margin-top: 32px;
+      display: block;
+      margin-top: 0;
       background: var(--surface);
       backdrop-filter: blur(22px) saturate(180%);
-      border: 1px solid var(--border);
+      border: 1px solid rgba(109, 106, 255, 0.35);
       border-radius: 20px;
       padding: 24px;
-      box-shadow: inset 0 1px 0 var(--specular);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45), inset 0 1px 0 var(--specular);
     }
-    .history-section.visible { display: block; }
 
     .history-header {
       display: flex;
@@ -1325,7 +1396,7 @@
     .save-vault-mini-btn.active { color: var(--success); }
 
     .about-section {
-      margin-top: 52px;
+      margin-top: 48px;
       background: var(--surface);
       backdrop-filter: blur(22px) saturate(180%);
       border: 1px solid var(--border);
@@ -1538,6 +1609,18 @@
       background: rgba(255, 37, 110, 0.15);
       border: 1px solid rgba(255, 37, 110, 0.45);
       color: #ff7aa8;
+    }
+
+    .wa-pill-tag.vault-tag {
+      background: rgba(16, 245, 160, 0.15);
+      border: 1px solid rgba(16, 245, 160, 0.45);
+      color: var(--success);
+    }
+
+    .wa-pill-tag.recent-tag {
+      background: rgba(109, 106, 255, 0.18);
+      border: 1px solid rgba(109, 106, 255, 0.48);
+      color: #c7d2fe;
     }
 
     .wa-live-dot {
@@ -2383,7 +2466,7 @@
       .media-box.vertical { width: min(100%, 270px); max-height: 460px; }
       .studio-bar { justify-content: center; }
       .about-section { padding: 22px 16px; margin-top: 36px; }
-      .vault-section { padding: 18px 14px; }
+      .vault-section, .history-section { padding: 18px 14px; }
       .pwa-download-box { padding: 16px; }
       .pwa-actions { width: 100%; align-items: stretch; }
       .pwa-btn-row { justify-content: stretch; }
@@ -2419,7 +2502,8 @@
         <span class="hdr-tag">v4.2 ULTRA HDR</span>
       </a>
       <div class="nav-right">
-        <a href="#vaultSection" class="nav-link" id="vaultNavLink">Offline Vault</a>
+        <a href="#vault" class="nav-link" id="vaultNavLink">Offline Vault</a>
+        <a href="#recent" class="nav-link" id="recentNavLink">Recent Downloads</a>
         <a href="#about-website" class="nav-link" id="aboutNavLink">About &amp; 25 FAQs</a>
         <div class="theme-picker" title="Switch HDR Theme">
           <button type="button" class="theme-dot active" data-t="cyber" aria-label="Cyber HDR"></button>
@@ -2441,7 +2525,7 @@
       <div class="hero">
         <div class="hero-pill">
           <i class="fa-solid fa-wand-magic-sparkles"></i>
-          <span>v4.2 Ultra • Offline Saved Vault • Sequential Play-All • Unlimited Items Ready</span>
+          <span>v4.2 Ultra • Offline Saved Vault (Max 750) • Sequential Play-All</span>
         </div>
         <h1>
           All-in-One HD Video Downloader <br />
@@ -2579,7 +2663,7 @@
           <div class="stat-card">
             <div class="stat-icon" style="color: var(--success);"><i class="fa-solid fa-vault"></i></div>
             <div>
-              <div class="stat-val" id="statVaultCount">0</div>
+              <div class="stat-val" id="statVaultCount">0 / 750</div>
               <div class="stat-lbl">Saved Forever</div>
             </div>
           </div>
@@ -2612,7 +2696,7 @@
               <i class="fa-solid fa-plane-circle-check"></i>
             </div>
             <h3>Offline Saved Vault Engine</h3>
-            <p>Only your <strong>Saved Videos &amp; Songs</strong> cache locally inside IndexedDB so you can watch &amp; listen completely offline—even with <strong> Unlimited saved items</strong> and zero browser crashes.</p>
+            <p>Only your <strong>Saved Videos &amp; Songs</strong> cache locally inside IndexedDB so you can watch &amp; listen completely offline—saving up to <strong>750 Videos &amp; Songs</strong> with zero browser crashes.</p>
           </div>
           <div class="feature-box">
             <div class="feature-icon">
@@ -2626,83 +2710,78 @@
               <i class="fa-solid fa-bolt"></i>
             </div>
             <h3>VidMate &amp; Live Web Decoder</h3>
-            <p>Automatically decodes VidMate <code>sharevideo1.com/v/...</code> links, MoviesMod, DriveSeed, Google Drive, X, Dailymotion &amp; Vimeo with paginated high-scale UI.</p>
+            <p>Automatically decodes VidMate <code>sharevideo1.com/v/...</code> links, MoviesMod, DriveSeed, Google Drive, X, Dailymotion &amp; Vimeo with dedicated pages for Vault &amp; Recent Downloads.</p>
           </div>
         </div>
       </div>
 
-      <!-- PERMANENT SAVED VAULT (VIDEOS & SONGS — NEVER RESETS & PLAYS OFFLINE) -->
-      <section id="vaultSection" class="vault-section">
-        <div class="history-header">
-          <div class="history-title-wrap">
-            <h3><i class="fa-solid fa-vault" style="color: var(--success);"></i> Saved Videos &amp; Songs Vault</h3>
-            <span class="permanent-badge">
-              <i class="fa-solid fa-shield-halved"></i> Permanent • Offline Playable • Scales Unlimited
-            </span>
-          </div>
-          <div class="vault-header-actions">
-            <button type="button" class="play-all-toggle-btn" id="vaultSequentialToggleBtn" title="When ON, playing a Song plays all Songs one-by-one; playing a Video plays all Videos one-by-one">
-              <i class="fa-solid fa-list-ol"></i> <span>Play-All Queue: OFF</span>
+      <!-- TWO WHATSAPP-STYLE LAUNCHER BUTTON CARDS: SAVED VAULT & RECENT DOWNLOADS -->
+      <section class="library-launcher-wrap" aria-label="Saved Vault and Recent Downloads">
+        <div class="wa-support-grid">
+          <!-- Saved Videos & Songs Vault Launcher Card -->
+          <div class="wa-card vault-launch-card">
+            <div class="wa-card-top">
+              <span class="wa-pill-tag vault-tag">
+                <span class="wa-live-dot"></span> Permanent Offline Vault
+              </span>
+              <span class="wa-chip" id="vaultCardCountChip">
+                <i class="fa-solid fa-vault" style="color:var(--success);"></i> 0 / 750 Saved
+              </span>
+            </div>
+
+            <div class="wa-card-left">
+              <div class="wa-icon-badge vault-ico">
+                <i class="fa-solid fa-vault"></i>
+              </div>
+              <div class="wa-card-meta">
+                <h4>Saved Videos &amp; Songs Vault</h4>
+                <p>Open your private Offline Vault page to play, search, filter &amp; queue up to <strong>750 saved Videos &amp; Songs</strong> anytime without internet.</p>
+              </div>
+            </div>
+
+            <div class="wa-feature-chips">
+              <span class="wa-chip" id="vaultCardOfflineChip"><i class="fa-solid fa-plane-circle-check" style="color:var(--accent-1);"></i> 0 Offline Ready</span>
+              <span class="wa-chip"><i class="fa-solid fa-shield-halved" style="color:var(--success);"></i> Max 750 Items</span>
+              <span class="wa-chip"><i class="fa-solid fa-list-ol" style="color:var(--accent-4);"></i> Play-All Queue</span>
+            </div>
+
+            <button type="button" class="wa-action-btn vault-launch-btn" id="openVaultPageBtn">
+              <i class="fa-solid fa-vault"></i> Open Saved Videos &amp; Songs Vault
             </button>
-            <button type="button" class="play-all-start-btn" id="vaultPlayAllStartBtn" title="Turn ON Play-All and start playing matching Songs or Videos sequentially">
-              <i class="fa-solid fa-play"></i> <span>Play All</span>
+          </div>
+
+          <!-- Recent Downloads Launcher Card -->
+          <div class="wa-card recent-launch-card">
+            <div class="wa-card-top">
+              <span class="wa-pill-tag recent-tag">
+                <i class="fa-solid fa-clock-rotate-left"></i> 48h Smart History
+              </span>
+              <span class="wa-chip" id="recentCardCountChip">
+                <i class="fa-solid fa-film" style="color:var(--accent-1);"></i> 0 Recent
+              </span>
+            </div>
+
+            <div class="wa-card-left">
+              <div class="wa-icon-badge recent-ico">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+              </div>
+              <div class="wa-card-meta">
+                <h4>Recent Downloads</h4>
+                <p>Open your dedicated Recent Downloads page to view fetched history, pin favorites, filter by platform, or save items forever into your Vault.</p>
+              </div>
+            </div>
+
+            <div class="wa-feature-chips">
+              <span class="wa-chip" id="recentCardTtlChip"><i class="fa-solid fa-hourglass-half" style="color:var(--accent-4);"></i> Resets in 48h</span>
+              <span class="wa-chip" id="recentCardPinnedChip"><i class="fa-solid fa-thumbtack" style="color:var(--accent-3);"></i> 0 Pinned</span>
+              <span class="wa-chip"><i class="fa-solid fa-bookmark" style="color:var(--success);"></i> Move to Vault</span>
+            </div>
+
+            <button type="button" class="wa-action-btn recent-launch-btn" id="openRecentPageBtn">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Recent Downloads
             </button>
-            <button type="button" class="clear-history-btn" id="clearVaultBtn" style="display:none;">
-              <i class="fa-solid fa-trash-can"></i> Clear All Saved
-            </button>
           </div>
         </div>
-
-        <div class="history-toolbar">
-          <div class="history-filters" id="vaultFilters">
-            <button type="button" class="h-filter active" data-vfilter="all">All Saved</button>
-            <button type="button" class="h-filter" data-vfilter="video"><i class="fa-solid fa-film"></i> Videos</button>
-            <button type="button" class="h-filter" data-vfilter="song"><i class="fa-solid fa-music"></i> Songs</button>
-            <button type="button" class="h-filter" data-vfilter="offline"><i class="fa-solid fa-plane-circle-check"></i> Offline Ready</button>
-          </div>
-          <input type="text" class="history-search" id="vaultSearchInput" placeholder="Search..." />
-        </div>
-
-        <div id="vaultGrid" class="vault-grid"></div>
-
-        <div id="vaultPaginationBar" class="vault-pagination-bar">
-          <span id="vaultShowingText" style="font-size:0.8rem; color:var(--muted);">Showing 0 of 0</span>
-          <button type="button" class="vault-load-more-btn" id="vaultLoadMoreBtn">
-            <i class="fa-solid fa-angles-down"></i> Load More Saved Items
-          </button>
-        </div>
-      </section>
-
-      <!-- RECENT DOWNLOADS HISTORY -->
-      <section id="historySection" class="history-section">
-        <div class="history-header">
-          <div class="history-title-wrap">
-            <h3><i class="fa-solid fa-clock-rotate-left"></i> Recent Downloads</h3>
-            <span class="ttl-badge" id="ttlBadge">
-              <i class="fa-solid fa-hourglass-half"></i> <span id="ttlText">Resets in 48h</span>
-            </span>
-          </div>
-          <button type="button" class="clear-history-btn" id="clearHistoryBtn">
-            <i class="fa-solid fa-trash-can"></i> Clear Unpinned
-          </button>
-        </div>
-
-        <div class="history-toolbar">
-          <div class="history-filters" id="historyFilters">
-            <button type="button" class="h-filter active" data-filter="all">All</button>
-            <button type="button" class="h-filter" data-filter="tiktok">TikTok</button>
-            <button type="button" class="h-filter" data-filter="facebook">Facebook</button>
-            <button type="button" class="h-filter" data-filter="instagram">Instagram</button>
-            <button type="button" class="h-filter" data-filter="snapchat">Snapchat</button>
-            <button type="button" class="h-filter" data-filter="youtube">YouTube</button>
-            <button type="button" class="h-filter" data-filter="vidmate">VidMate</button>
-            <button type="button" class="h-filter" data-filter="web">Web / Movies</button>
-            <button type="button" class="h-filter" data-filter="pinned"><i class="fa-solid fa-thumbtack"></i> Pinned</button>
-          </div>
-          <input type="text" class="history-search" id="historySearchInput" placeholder="Search history..." />
-        </div>
-
-        <div id="historyGrid" class="history-grid"></div>
       </section>
 
       <!-- ABOUT WEBSITE, 25 FAQS, COPYRIGHT, DIRECT PWA APP & CUSTOMER SERVICE SECTION -->
@@ -2715,20 +2794,20 @@
         </div>
 
         <p class="about-desc">
-          <strong>AllSnap Pro v4.2</strong> is an advanced, ultra-fast <strong>All-in-One &amp; Universal Web Video Downloader</strong> engineered for <strong>Mobile, Laptop, and Desktop Computers</strong>. Preview, batch-fetch, permanently save <strong>2,000+ Videos &amp; Songs</strong> in your <strong>IndexedDB Offline Saved Vault</strong>, play Songs or Videos sequentially with <strong>Play-All Queue</strong>, and download public videos, Reels, Stories, Shorts, <strong>VidMate share links (<code>sharevideo1.com</code>)</strong>, and public <strong>Website / Movie / Series URLs</strong> in HD quality.
+          <strong>AllSnap Pro v4.2</strong> is an advanced, ultra-fast <strong>All-in-One &amp; Universal Web Video Downloader</strong> engineered for <strong>Mobile, Laptop, and Desktop Computers</strong>. Preview, batch-fetch, permanently save up to <strong>750 Videos &amp; Songs</strong> in your dedicated <strong>IndexedDB Offline Saved Vault</strong> page, play Songs or Videos sequentially with <strong>Play-All Queue</strong>, manage history on your dedicated <strong>Recent Downloads</strong> page, and download public videos, Reels, Stories, Shorts, <strong>VidMate share links (<code>sharevideo1.com</code>)</strong>, and public <strong>Website / Movie / Series URLs</strong> in HD quality.
         </p>
 
         <div class="about-grid">
           <div class="about-card">
-            <h4><i class="fa-solid fa-vault"></i> Offline IndexedDB Vault</h4>
-            <p>Click "Save Forever" to store Videos &amp; Songs permanently and cache playable files offline inside IndexedDB. Only Saved Vault items play offline!</p>
+            <h4><i class="fa-solid fa-vault"></i> Offline IndexedDB Vault (Max 750)</h4>
+            <p>Click "Save Forever" to store up to 750 Videos &amp; Songs permanently and cache playable files offline inside IndexedDB. Only Saved Vault items play offline!</p>
           </div>
           <div class="about-card">
             <h4><i class="fa-solid fa-list-ol"></i> Sequential Play-All Queue</h4>
             <p>Turn ON Play-All Queue so choosing a Song plays every saved Song one after another, and choosing a Video plays every saved Video one after another.</p>
           </div>
           <div class="about-card">
-            <h4><i class="fa-solid fa-microchip"></i> All Users &amp; Unlimited Crash-Free</h4>
+            <h4><i class="fa-solid fa-microchip"></i> All Users &amp; Crash-Free Speed</h4>
             <p>Powered by per-device IndexedDB async storage, paginated chunk rendering (24 cards/batch), and automatic Blob URL cleanup so browsers never freeze or crash.</p>
           </div>
         </div>
@@ -2753,7 +2832,7 @@
               <i class="fa-solid fa-chevron-down"></i>
             </button>
             <div class="faq-a">
-              After fetching any video or song, click the <strong>"Save Forever"</strong> button at the top of the Studio page (or tap the bookmark icon on any Recent Download card). It is stored in your <strong>Saved Videos &amp; Songs Vault</strong>, which never resets after 48 hours.
+              After fetching any video or song, click the <strong>"Save Forever"</strong> button at the top of the Studio page (or tap the bookmark icon on any Recent Download card). It is stored in your dedicated <strong>Saved Videos &amp; Songs Vault</strong> page (up to 750 items), which never resets after 48 hours.
             </div>
           </div>
           <div class="faq-item">
@@ -2834,7 +2913,7 @@
               <i class="fa-solid fa-chevron-down"></i>
             </button>
             <div class="faq-a">
-              When you tap <strong>"Save Forever"</strong> on a video or song while online, AllSnap Pro automatically caches the media file inside your browser's <strong>IndexedDB Offline Vault</strong> (marked with an <strong>Offline Ready</strong> badge). Whenever your internet is off, simply open the item from the Saved Vault and it plays locally from your device!
+              When you tap <strong>"Save Forever"</strong> on a video or song while online, AllSnap Pro automatically caches the media file inside your browser's <strong>IndexedDB Offline Vault</strong> (marked with an <strong>Offline Ready</strong> badge). Whenever your internet is off, simply open the Saved Vault page and play it locally from your device!
             </div>
           </div>
           <div class="faq-item">
@@ -2852,25 +2931,25 @@
               <i class="fa-solid fa-chevron-down"></i>
             </button>
             <div class="faq-a">
-              In the Saved Vault (or Studio bar), turn ON <strong>"Play-All Queue"</strong> (or tap <strong>"Play All"</strong>). If you open a <strong>Song</strong>, all your saved Songs play one after another automatically. If you open a <strong>Video</strong>, all your saved Videos play one after another automatically!
+              On the Saved Vault page (or Studio bar), turn ON <strong>"Play-All Queue"</strong> (or tap <strong>"Play All"</strong>). If you open a <strong>Song</strong>, all your saved Songs play one after another automatically. If you open a <strong>Video</strong>, all your saved Videos play one after another automatically!
             </div>
           </div>
           <div class="faq-item">
             <button type="button" class="faq-q">
-              <span>14. Can AllSnap Pro handle 2,000+ saved videos and songs without crashing?</span>
+              <span>14. How many Videos and Songs can I save in the Saved Vault?</span>
               <i class="fa-solid fa-chevron-down"></i>
             </button>
             <div class="faq-a">
-              Yes! Unlike standard 5 MB <code>localStorage</code> apps that crash with large lists, AllSnap Pro v4.2 uses asynchronous <strong>IndexedDB</strong> storage, <strong>paginated rendering</strong> (24 cards loaded at a time with "Load More"), debounced search, and automatic <code>ObjectURL</code> memory cleanup so even 2,000+ saved items run smoothly.
+              You can save up to <strong>750 Videos &amp; Songs</strong> inside your Saved Vault. AllSnap Pro v4.2 uses asynchronous <strong>IndexedDB</strong> storage, <strong>paginated rendering</strong> (24 cards loaded at a time with "Load More"), debounced search, and automatic <code>ObjectURL</code> memory cleanup so all 750 items run smoothly without crashing.
             </div>
           </div>
           <div class="faq-item">
             <button type="button" class="faq-q">
-              <span>15. If 10,000+ users save 2,000+ videos/songs each, will the website crash?</span>
+              <span>15. If 10,000+ users save up to 750 videos/songs each, will the website crash?</span>
               <i class="fa-solid fa-chevron-down"></i>
             </button>
             <div class="faq-a">
-              No! Every user's Saved Vault and offline media cache runs locally inside their own device's isolated IndexedDB engine—there is zero shared database lock or server overload, so 10,000+ users can each store 2,000+ items simultaneously with zero slowdowns.
+              No! Every user's Saved Vault and offline media cache runs locally inside their own device's isolated IndexedDB engine—there is zero shared database lock or server overload, so 10,000+ users can each store up to 750 items simultaneously with zero slowdowns.
             </div>
           </div>
           <div class="faq-item">
@@ -2879,7 +2958,7 @@
               <i class="fa-solid fa-chevron-down"></i>
             </button>
             <div class="faq-a">
-              Certain third-party CDNs block direct cross-origin caching, or a file may exceed available browser storage quota (e.g. huge HD movies &gt;250 MB). You can tap the <strong>"Cache Offline"</strong> button on any card to retry caching, or download large movies directly to your phone/PC storage.
+              Certain third-party CDNs block direct cross-origin caching, or a file may exceed available browser storage quota (e.g. huge HD movies &gt;160 MB). You can tap the <strong>"Save Offline"</strong> button on any card to retry caching, or download large movies directly to your phone/PC storage.
             </div>
           </div>
           <div class="faq-item">
@@ -2888,7 +2967,7 @@
               <i class="fa-solid fa-chevron-down"></i>
             </button>
             <div class="faq-a">
-              On any card inside your Saved Vault, simply click the <strong>Video</strong> or <strong>Song</strong> tag badge in the top-right corner of the card title to switch its category anytime. This also updates which Sequential Play-All queue it belongs to.
+              On any card inside your Saved Vault page, simply click the <strong>Video</strong> or <strong>Song</strong> tag badge in the top-right corner of the card title to switch its category anytime. This also updates which Sequential Play-All queue it belongs to.
             </div>
           </div>
           <div class="faq-item">
@@ -2987,7 +3066,7 @@
                 </span>
               </div>
               <p>
-                Install AllSnap Pro directly on your Mobile, Laptop, or Desktop PC with zero storage bloat. Supports Android Share-Menu integration, Offline Saved Vault, and automatically updates with the website!
+                Install AllSnap Pro directly on your Mobile, Laptop, or Desktop PC with zero storage bloat. Supports Android Share-Menu integration, Offline Saved Vault (Max 750), and automatically updates with the website!
               </p>
             </div>
           </div>
@@ -3075,6 +3154,109 @@
       </section>
     </section>
 
+    <!-- DEDICATED PAGE: SAVED VIDEOS & SONGS VAULT (MAX 750) -->
+    <section id="vault-page" class="page">
+      <div class="result-topbar">
+        <button type="button" class="back-btn" id="vaultBackHomeBtn">
+          <i class="fa-solid fa-arrow-left"></i> Back to Home
+        </button>
+        <div class="quick-tools">
+          <span class="vault-capacity-pill" id="vaultCapacityPill">
+            <i class="fa-solid fa-database"></i> <span>0 / 750 Saved</span>
+          </span>
+          <button type="button" class="tool-btn" id="vaultGotoRecentBtn">
+            <i class="fa-solid fa-clock-rotate-left"></i> Recent Downloads
+          </button>
+        </div>
+      </div>
+
+      <section id="vaultSection" class="vault-section">
+        <div class="history-header">
+          <div class="history-title-wrap">
+            <h3><i class="fa-solid fa-vault" style="color: var(--success);"></i> Saved Videos &amp; Songs Vault</h3>
+            <span class="permanent-badge">
+              <i class="fa-solid fa-shield-halved"></i> Permanent • Offline Playable • Max 750 Items
+            </span>
+          </div>
+          <div class="vault-header-actions">
+            <button type="button" class="play-all-toggle-btn" id="vaultSequentialToggleBtn" title="When ON, playing a Song plays all Songs one-by-one; playing a Video plays all Videos one-by-one">
+              <i class="fa-solid fa-list-ol"></i> <span>Play-All Queue: OFF</span>
+            </button>
+            <button type="button" class="play-all-start-btn" id="vaultPlayAllStartBtn" title="Turn ON Play-All and start playing matching Songs or Videos sequentially">
+              <i class="fa-solid fa-play"></i> <span>Play All</span>
+            </button>
+            <button type="button" class="clear-history-btn" id="clearVaultBtn" style="display:none;">
+              <i class="fa-solid fa-trash-can"></i> Clear All Saved
+            </button>
+          </div>
+        </div>
+
+        <div class="history-toolbar">
+          <div class="history-filters" id="vaultFilters">
+            <button type="button" class="h-filter active" data-vfilter="all">All Saved</button>
+            <button type="button" class="h-filter" data-vfilter="video"><i class="fa-solid fa-film"></i> Videos</button>
+            <button type="button" class="h-filter" data-vfilter="song"><i class="fa-solid fa-music"></i> Songs</button>
+            <button type="button" class="h-filter" data-vfilter="offline"><i class="fa-solid fa-plane-circle-check"></i> Offline Ready</button>
+          </div>
+          <input type="text" class="history-search" id="vaultSearchInput" placeholder="Search saved vault..." />
+        </div>
+
+        <div id="vaultGrid" class="vault-grid"></div>
+
+        <div id="vaultPaginationBar" class="vault-pagination-bar">
+          <span id="vaultShowingText" style="font-size:0.8rem; color:var(--muted);">Showing 0 of 0</span>
+          <button type="button" class="vault-load-more-btn" id="vaultLoadMoreBtn">
+            <i class="fa-solid fa-angles-down"></i> Load More Saved Items
+          </button>
+        </div>
+      </section>
+    </section>
+
+    <!-- DEDICATED PAGE: RECENT DOWNLOADS HISTORY -->
+    <section id="history-page" class="page">
+      <div class="result-topbar">
+        <button type="button" class="back-btn" id="historyBackHomeBtn">
+          <i class="fa-solid fa-arrow-left"></i> Back to Home
+        </button>
+        <div class="quick-tools">
+          <button type="button" class="tool-btn" id="recentGotoVaultBtn">
+            <i class="fa-solid fa-vault"></i> Saved Vault (<span id="recentToVaultCount">0</span>/750)
+          </button>
+        </div>
+      </div>
+
+      <section id="historySection" class="history-section">
+        <div class="history-header">
+          <div class="history-title-wrap">
+            <h3><i class="fa-solid fa-clock-rotate-left"></i> Recent Downloads</h3>
+            <span class="ttl-badge" id="ttlBadge">
+              <i class="fa-solid fa-hourglass-half"></i> <span id="ttlText">Resets in 48h</span>
+            </span>
+          </div>
+          <button type="button" class="clear-history-btn" id="clearHistoryBtn">
+            <i class="fa-solid fa-trash-can"></i> Clear Unpinned
+          </button>
+        </div>
+
+        <div class="history-toolbar">
+          <div class="history-filters" id="historyFilters">
+            <button type="button" class="h-filter active" data-filter="all">All</button>
+            <button type="button" class="h-filter" data-filter="tiktok">TikTok</button>
+            <button type="button" class="h-filter" data-filter="facebook">Facebook</button>
+            <button type="button" class="h-filter" data-filter="instagram">Instagram</button>
+            <button type="button" class="h-filter" data-filter="snapchat">Snapchat</button>
+            <button type="button" class="h-filter" data-filter="youtube">YouTube</button>
+            <button type="button" class="h-filter" data-filter="vidmate">VidMate</button>
+            <button type="button" class="h-filter" data-filter="web">Web / Movies</button>
+            <button type="button" class="h-filter" data-filter="pinned"><i class="fa-solid fa-thumbtack"></i> Pinned</button>
+          </div>
+          <input type="text" class="history-search" id="historySearchInput" placeholder="Search history..." />
+        </div>
+
+        <div id="historyGrid" class="history-grid"></div>
+      </section>
+    </section>
+
     <!-- PAGE 2: NEXT PAGE (VIDEO & DOWNLOAD STUDIO) -->
     <section id="result-page" class="page">
       <div class="result-topbar">
@@ -3082,7 +3264,7 @@
           <i class="fa-solid fa-arrow-left"></i> Back to Home 
         </button>
         <div class="quick-tools">
-          <button type="button" class="tool-btn" id="saveToVaultBtn" title="Save permanently in Offline Vault (Never resets after 48h)">
+          <button type="button" class="tool-btn" id="saveToVaultBtn" title="Save permanently in Offline Vault (Max 750, Never resets after 48h)">
             <i class="fa-regular fa-bookmark"></i> <span>Save Forever</span>
           </button>
           <button type="button" class="tool-btn" id="qrTransferBtn">
@@ -3286,7 +3468,7 @@
       <i class="fa-solid fa-copyright"></i> 2026 AllSnap Pro v4.2. All Rights Reserved.
     </div>
     <div>
-      All-in-One Ultra HDR Video Downloader &amp; Offline Saved Vault (TikTok • Meta FB &amp; IG • Snapchat • YouTube • VidMate sharevideo1 • MoviesMod / DriveSeed / GDrive / X / Dailymotion / Any Live Website) — Scales for All Users &amp; Free unlimited Saved Items.
+      All-in-One Ultra HDR Video Downloader &amp; Offline Saved Vault (TikTok • Meta FB &amp; IG • Snapchat • YouTube • VidMate sharevideo1 • MoviesMod / DriveSeed / GDrive / X / Dailymotion / Any Live Website) — Max 750 Saved Items &amp; Crash-Free Offline Playback.
     </div>
   </footer>
 
@@ -3361,6 +3543,8 @@
     // DOM REFERENCES
     // ==========================================
     const homePage = document.getElementById('home-page');
+    const vaultPage = document.getElementById('vault-page');
+    const historyPage = document.getElementById('history-page');
     const resultPage = document.getElementById('result-page');
     const loadingScreen = document.getElementById('loading-screen');
     const loadingText = document.getElementById('loadingText');
@@ -3379,8 +3563,26 @@
     const backBtn = document.getElementById('backBtn');
     const logoBtn = document.getElementById('logoBtn');
     const vaultNavLink = document.getElementById('vaultNavLink');
+    const recentNavLink = document.getElementById('recentNavLink');
     const aboutNavLink = document.getElementById('aboutNavLink');
     const platformPills = document.querySelectorAll('.p-pill');
+
+    // Home Launcher Buttons & Live Chips
+    const openVaultPageBtn = document.getElementById('openVaultPageBtn');
+    const openRecentPageBtn = document.getElementById('openRecentPageBtn');
+    const vaultCardCountChip = document.getElementById('vaultCardCountChip');
+    const vaultCardOfflineChip = document.getElementById('vaultCardOfflineChip');
+    const recentCardCountChip = document.getElementById('recentCardCountChip');
+    const recentCardTtlChip = document.getElementById('recentCardTtlChip');
+    const recentCardPinnedChip = document.getElementById('recentCardPinnedChip');
+
+    // Dedicated Page Navigation Buttons
+    const vaultBackHomeBtn = document.getElementById('vaultBackHomeBtn');
+    const historyBackHomeBtn = document.getElementById('historyBackHomeBtn');
+    const vaultGotoRecentBtn = document.getElementById('vaultGotoRecentBtn');
+    const recentGotoVaultBtn = document.getElementById('recentGotoVaultBtn');
+    const vaultCapacityPill = document.getElementById('vaultCapacityPill');
+    const recentToVaultCount = document.getElementById('recentToVaultCount');
 
     const vaultSection = document.getElementById('vaultSection');
     const vaultGrid = document.getElementById('vaultGrid');
@@ -3499,6 +3701,8 @@
     let currentHistoryFilter = 'all';
     let currentVaultFilter = 'all';
     let batchResultsCache = [];
+    let currentActivePage = 'home';
+    let lastNonResultPage = 'home';
 
     function revokeActiveBlobUrl() {
       if (activeBlobObjectUrl) {
@@ -3814,8 +4018,9 @@
     }
 
     // ==========================================
-    // HIGH-SCALE INDEXEDDB VAULT ENGINE (2,000+ ITEMS PER USER, 10K+ USERS SAFE)
+    // HIGH-SCALE INDEXEDDB VAULT ENGINE (MAX 750 ITEMS)
     // ==========================================
+    const MAX_VAULT_ITEMS = 750;
     const LEGACY_VAULT_KEY = 'allsnap_permanent_vault_v1';
     const VAULT_PAGE_SIZE = 24;
     let vaultCacheList = [];
@@ -3981,11 +4186,36 @@
 
     function refreshStats() {
       const list = getHistory();
+      const vLen = vaultCacheList.length;
+      const offLen = vaultCacheList.filter((x) => x.hasOfflineBlob).length;
+      const pinnedLen = list.filter((x) => x.pinned).length;
+
       statTotalDownloads.textContent = getTotalCount();
-      statVaultCount.textContent = vaultCacheList.length.toLocaleString();
-      statOfflineReadyCount.textContent = vaultCacheList.filter((x) => x.hasOfflineBlob).length.toLocaleString();
-      statPinnedCount.textContent = list.filter((x) => x.pinned).length;
+      statVaultCount.textContent = `${vLen} / ${MAX_VAULT_ITEMS}`;
+      statOfflineReadyCount.textContent = offLen;
+      statPinnedCount.textContent = pinnedLen;
       statBatchReady.textContent = batchResultsCache.filter((x) => x.status === 'ready').length;
+
+      if (vaultCardCountChip) {
+        vaultCardCountChip.innerHTML = `<i class="fa-solid fa-vault" style="color:var(--success);"></i> ${vLen} / ${MAX_VAULT_ITEMS} Saved`;
+      }
+      if (vaultCardOfflineChip) {
+        vaultCardOfflineChip.innerHTML = `<i class="fa-solid fa-plane-circle-check" style="color:var(--accent-1);"></i> ${offLen} Offline Ready`;
+      }
+      if (vaultCapacityPill) {
+        vaultCapacityPill.innerHTML = `<i class="fa-solid fa-database"></i> <span>${vLen} / ${MAX_VAULT_ITEMS} Saved</span>`;
+        vaultCapacityPill.style.borderColor = vLen >= MAX_VAULT_ITEMS ? 'rgba(255, 37, 110, 0.55)' : 'rgba(16, 245, 160, 0.35)';
+        vaultCapacityPill.style.color = vLen >= MAX_VAULT_ITEMS ? '#ff7a99' : 'var(--success)';
+      }
+      if (recentToVaultCount) {
+        recentToVaultCount.textContent = vLen;
+      }
+      if (recentCardCountChip) {
+        recentCardCountChip.innerHTML = `<i class="fa-solid fa-film" style="color:var(--accent-1);"></i> ${list.length} Recent`;
+      }
+      if (recentCardPinnedChip) {
+        recentCardPinnedChip.innerHTML = `<i class="fa-solid fa-thumbtack" style="color:var(--accent-3);"></i> ${pinnedLen} Pinned`;
+      }
     }
 
     function isSavedInVault(sourceUrl) {
@@ -4128,6 +4358,11 @@
 
     async function saveItemToVault(sourceUrl, data, explicitKind = null) {
       const existing = vaultCacheList.find((x) => x.sourceUrl === sourceUrl);
+      if (!existing && vaultCacheList.length >= MAX_VAULT_ITEMS) {
+        showToast(`Saved Vault limit reached (Max ${MAX_VAULT_ITEMS} Videos & Songs). Remove an item first to save a new one.`, 'fa-solid fa-triangle-exclamation');
+        return false;
+      }
+
       const kind = explicitKind || existing?.mediaType || detectMediaKind(sourceUrl, data);
       const entry = {
         sourceUrl,
@@ -4154,6 +4389,7 @@
       if (!entry.hasOfflineBlob && navigator.onLine) {
         cacheMediaForOffline(sourceUrl, data, kind, false);
       }
+      return true;
     }
 
     async function removeFromVault(sourceUrl) {
@@ -4179,7 +4415,7 @@
       saveToVaultBtn.classList.toggle('saved', saved);
       saveToVaultBtn.innerHTML = saved
         ? '<i class="fa-solid fa-bookmark"></i> <span>Saved Forever</span>'
-        : '<i class="fa-regular fa-bookmark"></i> <span>Save Forever</span>';
+        : `<i class="fa-regular fa-bookmark"></i> <span>Save Forever (${vaultCacheList.length}/${MAX_VAULT_ITEMS})</span>`;
     }
 
     saveToVaultBtn.addEventListener('click', async () => {
@@ -4189,8 +4425,10 @@
         await removeFromVault(rawUrl);
         showToast('Removed from Permanent Saved Vault', 'fa-regular fa-bookmark');
       } else {
-        await saveItemToVault(rawUrl, data);
-        showToast('Saved Forever & caching for Offline playback!', 'fa-solid fa-vault');
+        const ok = await saveItemToVault(rawUrl, data);
+        if (ok) {
+          showToast(`Saved Forever (${vaultCacheList.length}/${MAX_VAULT_ITEMS}) & caching for Offline playback!`, 'fa-solid fa-vault');
+        }
       }
     });
 
@@ -4240,6 +4478,7 @@
           return;
         }
         if (batchPanel.classList.contains('active')) switchMode('single');
+        openPage('home');
         videoUrlInput.value = item.sourceUrl;
         updateInputState();
         downloadForm.dispatchEvent(new Event('submit'));
@@ -4265,9 +4504,9 @@
         vaultPaginationBar.classList.remove('visible');
         vaultGrid.innerHTML = `
           <div class="vault-empty" style="grid-column: 1 / -1;">
-            <i class="fa-solid fa-vault" style="font-size:1.4rem; color:var(--success); margin-bottom:6px; display:block;"></i>
-            <strong>Your Offline Saved Vault is empty.</strong><br />
-            Fetch any Video or Song and tap <strong>"Save Forever"</strong> (or click the <i class="fa-solid fa-bookmark"></i> icon on Recent Downloads) to keep it here permanently—it caches in IndexedDB for <strong>Offline Playback</strong> and scales to <strong>2,000+ items</strong>!
+            <i class="fa-solid fa-vault" style="font-size:1.5rem; color:var(--success); margin-bottom:8px; display:block;"></i>
+            <strong>Your Offline Saved Vault is empty (0 / ${MAX_VAULT_ITEMS}).</strong><br />
+            Fetch any Video or Song and tap <strong>"Save Forever"</strong> (or click the <i class="fa-solid fa-bookmark"></i> icon on Recent Downloads) to keep it here permanently—you can save up to <strong>${MAX_VAULT_ITEMS} Videos &amp; Songs</strong> with <strong>Offline Playback</strong>!
           </div>
         `;
         return;
@@ -4356,6 +4595,7 @@
               return;
             }
             if (batchPanel.classList.contains('active')) switchMode('single');
+            openPage('home');
             videoUrlInput.value = item.sourceUrl;
             updateInputState();
             downloadForm.dispatchEvent(new Event('submit'));
@@ -4429,7 +4669,6 @@
         }
         await VaultDB.open();
 
-        // One-time migration from legacy localStorage vault to IndexedDB
         let legacyItems = [];
         try {
           const rawLegacy = localStorage.getItem(LEGACY_VAULT_KEY);
@@ -4440,13 +4679,14 @@
         } catch {}
 
         if (legacyItems.length > 0 && VaultDB.db) {
-          for (const item of legacyItems) {
+          for (const item of legacyItems.slice(0, MAX_VAULT_ITEMS)) {
             if (item?.sourceUrl) await VaultDB.putMeta(item);
           }
           try { localStorage.removeItem(LEGACY_VAULT_KEY); } catch {}
         }
 
-        vaultCacheList = await VaultDB.getAllMeta();
+        const loaded = await VaultDB.getAllMeta();
+        vaultCacheList = loaded.slice(0, MAX_VAULT_ITEMS);
         renderVault();
         renderHistory();
         updateSequentialUI();
@@ -4509,7 +4749,7 @@
         const manifest = {
           name: 'AllSnap Pro — Universal Video Downloader & Offline Vault',
           short_name: 'AllSnap Pro',
-          description: 'Free All-in-One & Universal Web HD Video Downloader with Offline Saved Vault, Sequential Play-All & auto-updating PWA support.',
+          description: 'Free All-in-One & Universal Web HD Video Downloader with Offline Saved Vault (Max 750), Sequential Play-All & auto-updating PWA support.',
           start_url: startHref,
           scope: './',
           display: 'standalone',
@@ -4634,8 +4874,8 @@
       { key: 'youtube', icon: 'fa-brands fa-youtube', color: '#ff574f', label: 'https://youtube.com/shorts/... (or youtu.be/...)', meta: 'MP4 + MP3', hint: 'YouTube Video / Shorts', fill: 'https://youtube.com/shorts/' },
       { key: 'x twitter dailymotion vimeo reddit', icon: 'fa-solid fa-globe', color: '#10f5a0', label: 'https://x.com/... | dailymotion.com | vimeo.com | archive.org', meta: 'Universal', hint: 'Any Live Website URL', fill: 'https://' }
     ];
-    
-       function renderSuggestions() {
+
+    function renderSuggestions() {
       const val = videoUrlInput.value.trim();
       const lower = val.toLowerCase();
       const rows = [];
@@ -4787,27 +5027,39 @@
 
     function updateResetCountdown(list) {
       const unpinned = (list || []).filter((i) => !i.pinned);
-      if (unpinned.length === 0) {
-        ttlText.textContent = 'Pinned only';
-        return;
+      let label = 'Resets in 48h';
+      if ((list || []).length > 0 && unpinned.length === 0) {
+        label = 'Pinned only';
+      } else if (unpinned.length > 0) {
+        const oldestSaved = Math.min(...unpinned.map((i) => i.savedAt));
+        const remainingMs = Math.max(0, (oldestSaved + FORTY_EIGHT_HOURS_MS) - Date.now());
+        const hrs = Math.floor(remainingMs / (1000 * 60 * 60));
+        const mins = Math.floor((remainingMs % (1000 * 60 * 60)) / (1000 * 60));
+        label = `Resets in ${hrs}h ${mins}m`;
       }
-      const oldestSaved = Math.min(...unpinned.map((i) => i.savedAt));
-      const remainingMs = Math.max(0, (oldestSaved + FORTY_EIGHT_HOURS_MS) - Date.now());
-      const hrs = Math.floor(remainingMs / (1000 * 60 * 60));
-      const mins = Math.floor((remainingMs % (1000 * 60 * 60)) / (1000 * 60));
-      ttlText.textContent = `Resets in ${hrs}h ${mins}m`;
+      ttlText.textContent = label;
+      if (recentCardTtlChip) {
+        recentCardTtlChip.innerHTML = `<i class="fa-solid fa-hourglass-half" style="color:var(--accent-4);"></i> ${label}`;
+      }
     }
 
     function renderHistory() {
       const list = getHistory();
       refreshStats();
+      updateResetCountdown(list);
+      clearHistoryBtn.style.display = list.length > 0 ? 'inline-flex' : 'none';
+
+      historyGrid.innerHTML = '';
       if (list.length === 0) {
-        historySection.classList.remove('visible');
-        historyGrid.innerHTML = '';
+        historyGrid.innerHTML = `
+          <div class="vault-empty" style="grid-column: 1 / -1; border-color: rgba(109, 106, 255, 0.35);">
+            <i class="fa-solid fa-clock-rotate-left" style="font-size:1.5rem; color:var(--accent-1); margin-bottom:8px; display:block;"></i>
+            <strong>No Recent Downloads yet.</strong><br />
+            Fetch any video link from the Home page and it will appear here for 48 hours. You can <strong>Pin</strong> favorites or move them into your <strong>Saved Vault (Max ${MAX_VAULT_ITEMS})</strong>!
+          </div>
+        `;
         return;
       }
-      historySection.classList.add('visible');
-      updateResetCountdown(list);
 
       const q = (historySearchInput.value || '').trim().toLowerCase();
       const filtered = list.filter((item) => {
@@ -4820,7 +5072,6 @@
         return platMatch && searchMatch;
       });
 
-      historyGrid.innerHTML = '';
       if (filtered.length === 0) {
         historyGrid.innerHTML = '<div style="color:var(--muted); font-size:0.86rem; grid-column:1/-1; text-align:center; padding:12px;">No matching history items found.</div>';
         return;
@@ -4839,7 +5090,7 @@
             <div class="history-title">${item.title}</div>
             <div class="history-author">${item.author}</div>
           </div>
-          <button type="button" class="save-vault-mini-btn ${inVault ? 'active' : ''}" title="${inVault ? 'Saved Forever in Vault' : 'Save Forever (Offline + No 48h Reset)'}">
+          <button type="button" class="save-vault-mini-btn ${inVault ? 'active' : ''}" title="${inVault ? 'Saved Forever in Vault' : `Save Forever (Max ${MAX_VAULT_ITEMS} • Offline + No 48h Reset)`}">
             <i class="${inVault ? 'fa-solid' : 'fa-regular'} fa-bookmark"></i>
           </button>
           <button type="button" class="pin-btn ${item.pinned ? 'active' : ''}" title="${item.pinned ? 'Unpin' : 'Pin Favorite (Never Expires)'}">
@@ -4853,8 +5104,10 @@
               await removeFromVault(item.sourceUrl);
               showToast('Removed from Saved Vault', 'fa-regular fa-bookmark');
             } else {
-              await saveItemToVault(item.sourceUrl, item.fullData || item);
-              showToast('Saved Forever & caching for Offline playback!', 'fa-solid fa-vault');
+              const ok = await saveItemToVault(item.sourceUrl, item.fullData || item);
+              if (ok) {
+                showToast(`Saved Forever (${vaultCacheList.length}/${MAX_VAULT_ITEMS}) & caching for Offline playback!`, 'fa-solid fa-vault');
+              }
             }
             return;
           }
@@ -4875,7 +5128,14 @@
             return;
           }
 
+          if (item.fullData && Array.isArray(item.fullData.buttons) && item.fullData.buttons.length > 0) {
+            revokeActiveBlobUrl();
+            renderResultData(item.sourceUrl, item.fullData);
+            return;
+          }
+
           if (batchPanel.classList.contains('active')) switchMode('single');
+          openPage('home');
           videoUrlInput.value = item.sourceUrl;
           updateInputState();
           downloadForm.dispatchEvent(new Event('submit'));
@@ -5149,7 +5409,7 @@
     });
 
     // ==========================================
-    // PAGE NAVIGATION & STUDIO CONTROLS
+    // PAGE NAVIGATION (HOME, VAULT, RECENT, STUDIO)
     // ==========================================
     function cleanupHls() {
       if (activeHlsInstance) {
@@ -5172,48 +5432,97 @@
       revokeActiveBlobUrl();
     }
 
-    function openPage(pageName) {
-      if (pageName === 'result') {
-        homePage.classList.remove('active');
-        resultPage.classList.add('active');
-        if (location.hash !== '#video') history.pushState({ page: 'result' }, '', '#video');
+    function updateStudioBackButtonLabel() {
+      if (lastNonResultPage === 'vault') {
+        backBtn.innerHTML = '<i class="fa-solid fa-arrow-left"></i> Back to Saved Vault';
+      } else if (lastNonResultPage === 'history') {
+        backBtn.innerHTML = '<i class="fa-solid fa-arrow-left"></i> Back to Recent Downloads';
       } else {
+        backBtn.innerHTML = '<i class="fa-solid fa-arrow-left"></i> Back to Home';
+      }
+    }
+
+    function openPage(pageName, skipHistoryPush = false) {
+      if (currentActivePage === 'result' && pageName !== 'result') {
         stopAllMediaPlayers();
-        resultPage.classList.remove('active');
+      }
+      if (pageName === 'result' && currentActivePage !== 'result') {
+        lastNonResultPage = currentActivePage || 'home';
+      }
+      if (pageName !== 'result') {
+        lastNonResultPage = pageName;
+      }
+
+      homePage.classList.remove('active');
+      vaultPage.classList.remove('active');
+      historyPage.classList.remove('active');
+      resultPage.classList.remove('active');
+
+      let targetHash = '#home';
+      if (pageName === 'vault') {
+        vaultPage.classList.add('active');
+        renderVault();
+        targetHash = '#vault';
+      } else if (pageName === 'history') {
+        historyPage.classList.add('active');
+        renderHistory();
+        targetHash = '#recent';
+      } else if (pageName === 'result') {
+        resultPage.classList.add('active');
+        updateStudioBackButtonLabel();
+        targetHash = '#video';
+      } else {
         homePage.classList.add('active');
-        if (location.hash === '#video') history.pushState({ page: 'home' }, '', '#home');
+        pageName = 'home';
+        targetHash = '#home';
+      }
+
+      currentActivePage = pageName;
+
+      if (!skipHistoryPush && location.hash !== targetHash) {
+        history.pushState({ page: pageName }, '', targetHash);
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    backBtn.addEventListener('click', () => openPage('home'));
+    // Home Launcher Buttons & Dedicated Page Navigation
+    openVaultPageBtn.addEventListener('click', () => openPage('vault'));
+    openRecentPageBtn.addEventListener('click', () => openPage('history'));
+    vaultBackHomeBtn.addEventListener('click', () => openPage('home'));
+    historyBackHomeBtn.addEventListener('click', () => openPage('home'));
+    vaultGotoRecentBtn.addEventListener('click', () => openPage('history'));
+    recentGotoVaultBtn.addEventListener('click', () => openPage('vault'));
+
+    backBtn.addEventListener('click', () => openPage(lastNonResultPage || 'home'));
     logoBtn.addEventListener('click', (e) => {
       e.preventDefault();
       openPage('home');
     });
     vaultNavLink.addEventListener('click', (e) => {
-      if (resultPage.classList.contains('active')) {
-        e.preventDefault();
-        openPage('home');
-        setTimeout(() => vaultSection.scrollIntoView({ behavior: 'smooth' }), 120);
-      }
+      e.preventDefault();
+      openPage('vault');
+    });
+    recentNavLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      openPage('history');
     });
     aboutNavLink.addEventListener('click', (e) => {
-      if (resultPage.classList.contains('active')) {
+      if (currentActivePage !== 'home') {
         e.preventDefault();
         openPage('home');
-        setTimeout(() => document.getElementById('about-website').scrollIntoView({ behavior: 'smooth' }), 120);
+        setTimeout(() => document.getElementById('about-website').scrollIntoView({ behavior: 'smooth' }), 140);
       }
     });
 
     window.addEventListener('popstate', () => {
       if (location.hash === '#video' && hasLoadedMedia) {
-        homePage.classList.remove('active');
-        resultPage.classList.add('active');
+        openPage('result', true);
+      } else if (location.hash === '#vault') {
+        openPage('vault', true);
+      } else if (location.hash === '#recent') {
+        openPage('history', true);
       } else {
-        stopAllMediaPlayers();
-        resultPage.classList.remove('active');
-        homePage.classList.add('active');
+        openPage('home', true);
       }
     });
 
@@ -6957,8 +7266,15 @@
       });
 
       hasLoadedMedia = true;
+      if (currentActivePage !== 'result') {
+        lastNonResultPage = currentActivePage || 'home';
+      }
       homePage.classList.remove('active');
+      vaultPage.classList.remove('active');
+      historyPage.classList.remove('active');
       resultPage.classList.add('active');
+      currentActivePage = 'result';
+      updateStudioBackButtonLabel();
       if (location.hash !== '#video') history.pushState({ page: 'result' }, '', '#video');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -7089,8 +7405,8 @@
       suggestionsBox.classList.remove('open');
 
       if (!navigator.onLine) {
-        errorMsg.innerHTML = '<i class="fa-solid fa-wifi"></i> You are offline! Fetching new links requires internet. Only your <strong>Offline-Ready Saved Vault</strong> videos &amp; songs can play offline below.';
-        showToast('Offline Mode: Open a Saved Vault video or song below!', 'fa-solid fa-plane-circle-check');
+        errorMsg.innerHTML = '<i class="fa-solid fa-wifi"></i> You are offline! Fetching new links requires internet. Only your <strong>Offline-Ready Saved Vault</strong> videos &amp; songs can play offline.';
+        showToast('Offline Mode: Open your Saved Vault page to play offline items!', 'fa-solid fa-plane-circle-check');
         return;
       }
 
@@ -7277,9 +7593,15 @@
     });
 
     // ==========================================
-    // PWA SHARE TARGET & ?url= AUTO-LOADER + VAULT BOOT
+    // PWA SHARE TARGET, INITIAL HASH ROUTE & VAULT BOOT
     // ==========================================
     initVaultSystem();
+
+    if (location.hash === '#vault') {
+      openPage('vault', true);
+    } else if (location.hash === '#recent') {
+      openPage('history', true);
+    }
 
     (function handleIncomingSharedUrl() {
       try {
