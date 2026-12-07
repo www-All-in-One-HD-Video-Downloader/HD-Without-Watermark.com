@@ -105,7 +105,7 @@
     }
 
     img, video, a {
-      -webkit-user-drag: none; 
+      -webkit-user-drag: none;
     }
 
     html {
@@ -933,9 +933,133 @@
     .feature-box h3 { font-size: 1.05rem; margin-bottom: 6px; }
     .feature-box p { font-size: 0.88rem; color: var(--muted); line-height: 1.5; }
 
+    /* ==========================================
+       PERMANENT SAVED VAULT (VIDEOS & SONGS)
+       ========================================== */
+    .vault-section {
+      margin-top: 38px;
+      background:
+        radial-gradient(circle at 8% 12%, rgba(16, 245, 160, 0.12), transparent 50%),
+        radial-gradient(circle at 92% 85%, rgba(0, 245, 235, 0.1), transparent 50%),
+        var(--surface);
+      backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid rgba(16, 245, 160, 0.34);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45), inset 0 1px 0 var(--specular);
+    }
+
+    .permanent-badge {
+      font-size: 0.76rem;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(16, 245, 160, 0.14);
+      border: 1px solid rgba(16, 245, 160, 0.42);
+      color: var(--success);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .vault-empty {
+      background: rgba(5, 6, 11, 0.65);
+      border: 1px dashed rgba(16, 245, 160, 0.28);
+      border-radius: 14px;
+      padding: 22px 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+
+    .vault-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 14px;
+    }
+
+    .vault-item {
+      background: rgba(5, 6, 11, 0.84);
+      border: 1px solid rgba(16, 245, 160, 0.24);
+      border-radius: 15px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      transition: transform 0.16s, border-color 0.2s;
+      min-width: 0;
+    }
+    .vault-item:hover {
+      transform: translateY(-2px);
+      border-color: var(--success);
+    }
+
+    .vault-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    .vault-type-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+
+    .vault-type-badge {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border: 1px solid rgba(0, 245, 235, 0.35);
+      background: rgba(0, 245, 235, 0.12);
+      color: var(--accent-1);
+    }
+    .vault-type-badge.song {
+      border-color: rgba(255, 184, 0, 0.45);
+      background: rgba(255, 184, 0, 0.14);
+      color: var(--accent-4);
+    }
+
+    .vault-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .vault-actions .mini-btn {
+      flex: 1 1 auto;
+      justify-content: center;
+      padding: 6px 9px;
+      font-size: 0.75rem;
+    }
+
+    .vault-del-btn {
+      background: rgba(255, 37, 110, 0.14);
+      border: 1px solid rgba(255, 37, 110, 0.32);
+      color: #ff7a99;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .vault-del-btn:hover { background: rgba(255, 37, 110, 0.28); color: #fff; }
+
     .history-section {
       display: none;
-      margin-top: 42px;
+      margin-top: 32px;
       background: var(--surface);
       backdrop-filter: blur(22px) saturate(180%);
       border: 1px solid var(--border);
@@ -1080,7 +1204,7 @@
     .history-title { font-size: 0.86rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #e5e7eb; }
     .history-author { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
 
-    .pin-btn {
+    .pin-btn, .save-vault-mini-btn {
       background: transparent;
       border: none;
       color: var(--muted);
@@ -1092,6 +1216,8 @@
     }
     .pin-btn:hover { color: var(--accent-4); background: rgba(255, 255, 255, 0.05); }
     .pin-btn.active { color: var(--accent-4); }
+    .save-vault-mini-btn:hover { color: var(--success); background: rgba(16, 245, 160, 0.1); }
+    .save-vault-mini-btn.active { color: var(--success); }
 
     .about-section {
       margin-top: 52px;
@@ -1502,6 +1628,11 @@
       font-size: 0.83rem; font-weight: 600; cursor: pointer; transition: 0.2s;
     }
     .tool-btn:hover { background: var(--surface-light); border-color: var(--accent-1); color: var(--accent-1); }
+    .tool-btn.saved {
+      background: rgba(16, 245, 160, 0.14);
+      border-color: var(--success);
+      color: var(--success);
+    }
 
     .result-grid {
       width: 100%;
@@ -1566,6 +1697,49 @@
     }
     .media-box.vertical video { object-fit: cover; }
     .media-box img, .media-box iframe { display: none; }
+
+    /* 5-Second Auto-Restart Countdown Overlay */
+    .replay-overlay {
+      display: none;
+      position: absolute;
+      inset: 0;
+      background: rgba(5, 6, 11, 0.82);
+      backdrop-filter: blur(8px);
+      z-index: 15;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 16px;
+      text-align: center;
+    }
+    .replay-overlay.visible { display: flex; }
+
+    .replay-badge {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      color: #000;
+      font-size: 1.5rem;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 26px rgba(0, 245, 235, 0.45);
+    }
+
+    .replay-text {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .replay-btns {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
 
     .studio-bar {
       width: 100%;
@@ -2059,6 +2233,7 @@
       .media-box.vertical { width: min(100%, 270px); max-height: 460px; }
       .studio-bar { justify-content: center; }
       .about-section { padding: 22px 16px; margin-top: 36px; }
+      .vault-section { padding: 18px 14px; }
       .pwa-download-box { padding: 16px; }
       .pwa-actions { width: 100%; align-items: stretch; }
       .pwa-btn-row { justify-content: stretch; }
@@ -2094,6 +2269,7 @@
         <span class="hdr-tag">v4.1 HDR</span>
       </a>
       <div class="nav-right">
+        <a href="#vaultSection" class="nav-link" id="vaultNavLink">Saved Vault</a>
         <a href="#about-website" class="nav-link" id="aboutNavLink">About &amp; App</a>
         <div class="theme-picker" title="Switch HDR Theme">
           <button type="button" class="theme-dot active" data-t="cyber" aria-label="Cyber HDR"></button>
@@ -2115,7 +2291,7 @@
       <div class="hero">
         <div class="hero-pill">
           <i class="fa-solid fa-wand-magic-sparkles"></i>
-          <span>v4.1 Ultra • VidMate (sharevideo1) • MoviesMod / DriveSeed • X, Dailymotion &amp; Live Web</span>
+          <span>v4.1 Ultra • Permanent Saved Vault • Auto-Restart 5s • VidMate &amp; Live Web</span>
         </div>
         <h1>
           All-in-One HD Video Downloader <br />
@@ -2251,10 +2427,17 @@
             </div>
           </div>
           <div class="stat-card">
+            <div class="stat-icon" style="color: var(--success);"><i class="fa-solid fa-vault"></i></div>
+            <div>
+              <div class="stat-val" id="statVaultCount">0</div>
+              <div class="stat-lbl">Saved Forever</div>
+            </div>
+          </div>
+          <div class="stat-card">
             <div class="stat-icon" style="color: var(--accent-4);"><i class="fa-solid fa-thumbtack"></i></div>
             <div>
               <div class="stat-val" id="statPinnedCount">0</div>
-              <div class="stat-lbl">Pinned Favorites</div>
+              <div class="stat-lbl">Pinned History</div>
             </div>
           </div>
           <div class="stat-card">
@@ -2262,13 +2445,6 @@
             <div>
               <div class="stat-val" id="statBatchReady">0</div>
               <div class="stat-lbl">Batch Queue Ready</div>
-            </div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-icon" style="color: var(--success);"><i class="fa-solid fa-globe"></i></div>
-            <div>
-              <div class="stat-val">Universal Web</div>
-              <div class="stat-lbl">VidMate + Movies + Sites</div>
             </div>
           </div>
         </div>
@@ -2283,10 +2459,10 @@
           </div>
           <div class="feature-box">
             <div class="feature-icon">
-              <i class="fa-solid fa-qrcode"></i>
+              <i class="fa-solid fa-vault"></i>
             </div>
-            <h3>Pro Video Studio &amp; QR</h3>
-            <p>Loop playback, adjust speed, capture PNG frames, or scan a QR code to save directly on your phone.</p>
+            <h3>Permanent Saved Vault</h3>
+            <p>Save your favorite Videos &amp; Songs permanently so they <strong>never reset after 48 hours</strong>. Open &amp; watch anytime with 5s Auto-Restart.</p>
           </div>
           <div class="feature-box">
             <div class="feature-icon">
@@ -2297,6 +2473,32 @@
           </div>
         </div>
       </div>
+
+      <!-- PERMANENT SAVED VAULT (VIDEOS & SONGS — NEVER RESETS) -->
+      <section id="vaultSection" class="vault-section">
+        <div class="history-header">
+          <div class="history-title-wrap">
+            <h3><i class="fa-solid fa-vault" style="color: var(--success);"></i> Saved Videos &amp; Songs Vault</h3>
+            <span class="permanent-badge">
+              <i class="fa-solid fa-shield-halved"></i> Permanent • Never Resets (No 48h Limit)
+            </span>
+          </div>
+          <button type="button" class="clear-history-btn" id="clearVaultBtn" style="display:none;">
+            <i class="fa-solid fa-trash-can"></i> Clear All Saved
+          </button>
+        </div>
+
+        <div class="history-toolbar">
+          <div class="history-filters" id="vaultFilters">
+            <button type="button" class="h-filter active" data-vfilter="all">All Saved</button>
+            <button type="button" class="h-filter" data-vfilter="video"><i class="fa-solid fa-film"></i> Videos</button>
+            <button type="button" class="h-filter" data-vfilter="song"><i class="fa-solid fa-music"></i> Songs</button>
+          </div>
+          <input type="text" class="history-search" id="vaultSearchInput" placeholder="Search saved videos or songs..." />
+        </div>
+
+        <div id="vaultGrid" class="vault-grid"></div>
+      </section>
 
       <!-- RECENT DOWNLOADS HISTORY -->
       <section id="historySection" class="history-section">
@@ -2340,21 +2542,21 @@
         </div>
 
         <p class="about-desc">
-          <strong>AllSnap Pro v4.1</strong> is an advanced, ultra-fast <strong>All-in-One &amp; Universal Web Video Downloader</strong> engineered for <strong>Mobile, Laptop, and Desktop Computers</strong>. Preview, batch-fetch, and save public videos, Reels, Stories, Shorts, <strong>VidMate share links (<code>sharevideo1.com</code>)</strong>, and public <strong>Website / Movie / Series URLs</strong> (MoviesMod, DriveSeed, Google Drive, X/Twitter, Dailymotion, Vimeo, Archive.org, Pixeldrain) in HD quality.
+          <strong>AllSnap Pro v4.1</strong> is an advanced, ultra-fast <strong>All-in-One &amp; Universal Web Video Downloader</strong> engineered for <strong>Mobile, Laptop, and Desktop Computers</strong>. Preview, batch-fetch, permanently save your favorite videos &amp; songs in the <strong>Saved Vault</strong>, and download public videos, Reels, Stories, Shorts, <strong>VidMate share links (<code>sharevideo1.com</code>)</strong>, and public <strong>Website / Movie / Series URLs</strong> (MoviesMod, DriveSeed, Google Drive, X/Twitter, Dailymotion, Vimeo, Archive.org, Pixeldrain) in HD quality.
         </p>
 
         <div class="about-grid">
           <div class="about-card">
-            <h4><i class="fa-solid fa-list-check"></i> Smart Share-Text Parser</h4>
-            <p>Paste a direct link or an entire WhatsApp/VidMate message with emojis &amp; titles—AllSnap automatically isolates the true video link and ignores app promo links.</p>
+            <h4><i class="fa-solid fa-vault"></i> Permanent Saved Vault</h4>
+            <p>Click "Save Forever" on any fetched video or song to keep it in your Permanent Vault—it never expires or resets after 48 hours unless you delete it yourself.</p>
           </div>
           <div class="about-card">
-            <h4><i class="fa-solid fa-lock-open"></i> 100% Free &amp; Smart Privacy</h4>
-            <p>No signup or login required. Unpinned Recent Downloads auto-reset after 48 hours, while pinned favorites remain saved locally.</p>
+            <h4><i class="fa-solid fa-clock-rotate-left"></i> 5s Auto-Restart Player</h4>
+            <p>When a video finishes watching completely, AllSnap automatically restarts playback after a 5-second countdown (enabled by default; toggleable next to PiP).</p>
           </div>
           <div class="about-card">
             <h4><i class="fa-solid fa-sliders"></i> Built-in Video Studio</h4>
-            <p>Toggle video Loop, Mute/Unmute, adjust playback speed, enable Picture-in-Picture, capture HD PNG frames, or scan QR for mobile.</p>
+            <p>Toggle video Loop, Auto-Restart 5s, Mute/Unmute, adjust playback speed, enable Picture-in-Picture, capture HD PNG frames, or scan QR for mobile.</p>
           </div>
         </div>
 
@@ -2374,7 +2576,25 @@
           </div>
           <div class="faq-item">
             <button type="button" class="faq-q">
-              <span>2. How do VidMate (sharevideo1.com) links work?</span>
+              <span>2. How do I save Videos or Songs permanently so they don't reset after 48 hours?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-a">
+              After fetching any video or song, click the <strong>"Save Forever"</strong> button at the top of the Studio page (or tap the bookmark icon on any Recent Download card). It is stored in your <strong>Saved Videos &amp; Songs Vault</strong>, which never resets after 48 hours.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>3. How does the 5-second Auto-Restart feature work?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-a">
+              Next to the PiP button below the video player, <strong>Auto-Restart 5s</strong> is ON by default for every user. Once you finish watching the entire video, a 5-second countdown begins and automatically restarts the video. You can turn it OFF anytime with one click.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>4. How do VidMate (sharevideo1.com) links work?</span>
               <i class="fa-solid fa-chevron-down"></i>
             </button>
             <div class="faq-a">
@@ -2383,7 +2603,7 @@
           </div>
           <div class="faq-item">
             <button type="button" class="faq-q">
-              <span>3. How do MoviesMod, DriveSeed, Google Drive &amp; live Movie websites work?</span>
+              <span>5. How do MoviesMod, DriveSeed, Google Drive &amp; live Movie websites work?</span>
               <i class="fa-solid fa-chevron-down"></i>
             </button>
             <div class="faq-a">
@@ -2392,16 +2612,16 @@
           </div>
           <div class="faq-item">
             <button type="button" class="faq-q">
-              <span>4. When do Recent Downloads reset automatically?</span>
+              <span>6. When do Recent Downloads reset automatically?</span>
               <i class="fa-solid fa-chevron-down"></i>
             </button>
             <div class="faq-a">
-              Your Recent Downloads list automatically resets and clears unpinned items after 48 hours. Any item you Pin (<i class="fa-solid fa-thumbtack"></i>) stays saved until you unpin it.
+              Your Recent Downloads list automatically resets and clears unpinned items after 48 hours. Any item you Pin (<i class="fa-solid fa-thumbtack"></i>) or save into the <strong>Saved Vault</strong> stays saved permanently.
             </div>
           </div>
           <div class="faq-item">
             <button type="button" class="faq-q">
-              <span>5. Which platforms, websites, and video formats are supported?</span>
+              <span>7. Which platforms, websites, and video formats are supported?</span>
               <i class="fa-solid fa-chevron-down"></i>
             </button>
             <div class="faq-a">
@@ -2410,29 +2630,11 @@
           </div>
           <div class="faq-item">
             <button type="button" class="faq-q">
-              <span>6. Can I extract and download audio only?</span>
+              <span>8. Can I extract and download audio only?</span>
               <i class="fa-solid fa-chevron-down"></i>
             </button>
             <div class="faq-a">
               Yes! After pasting a TikTok, Facebook, YouTube, VidMate, or direct audio link, the studio page provides a dedicated Audio button to save the soundtrack in MP3 or M4A format.
-            </div>
-          </div>
-          <div class="faq-item">
-            <button type="button" class="faq-q">
-              <span>7. How do Batch Queue and QR Phone Transfer work?</span>
-              <i class="fa-solid fa-chevron-down"></i>
-            </button>
-            <div class="faq-a">
-              Switch to Batch Queue to paste multiple links (one per line) and fetch them all automatically. On any video preview page, click "QR Code" to scan from your phone camera and open the direct download link instantly on mobile.
-            </div>
-          </div>
-          <div class="faq-item">
-            <button type="button" class="faq-q">
-              <span>8. Why cannot private or DRM-protected videos be downloaded?</span>
-              <i class="fa-solid fa-chevron-down"></i>
-            </button>
-            <div class="faq-a">
-              Only publicly accessible videos, Reels, Spotlight links, and open HTML5/MP4/HLS/cloud streams can be fetched. Private posts or DRM-encrypted paid streaming platforms (like Netflix/Prime) block direct extraction.
             </div>
           </div>
           <div class="faq-item">
@@ -2553,7 +2755,7 @@
             </div>
 
             <a
-              href="https://whatsapp.com/channel/0029Vb9sohmElaglKeqPrV05"
+              href="https://whatsapp.com/channel/0029Vb9Qx7RBKfhxvVhMBC3p"
               target="_blank"
               rel="noopener noreferrer"
               class="wa-action-btn channel-btn"
@@ -2572,6 +2774,9 @@
           <i class="fa-solid fa-arrow-left"></i> Download Another Video
         </button>
         <div class="quick-tools">
+          <button type="button" class="tool-btn" id="saveToVaultBtn" title="Save permanently in Vault (Never resets after 48h)">
+            <i class="fa-solid fa-bookmark"></i> <span>Save Forever</span>
+          </button>
           <button type="button" class="tool-btn" id="qrTransferBtn">
             <i class="fa-solid fa-qrcode"></i> QR Code
           </button>
@@ -2588,6 +2793,20 @@
             <img id="imagePreview" src="" alt="Media Preview" />
             <iframe id="ytIframeFallback" allow="autoplay; encrypted-media" allowfullscreen></iframe>
             <audio id="audioSync" preload="metadata"></audio>
+
+            <!-- 5-Second Auto-Restart Countdown Overlay -->
+            <div class="replay-overlay" id="replayOverlay">
+              <div class="replay-badge" id="replayCountNum">5</div>
+              <div class="replay-text">Video completed! Auto-restarting in <span id="replayCountText">5</span>s...</div>
+              <div class="replay-btns">
+                <button type="button" class="mini-btn primary" id="replayNowBtn">
+                  <i class="fa-solid fa-rotate-right"></i> Restart Now
+                </button>
+                <button type="button" class="mini-btn" id="cancelReplayBtn">
+                  <i class="fa-solid fa-xmark"></i> Cancel
+                </button>
+              </div>
+            </div>
           </div>
 
           <div class="studio-bar" id="studioBar">
@@ -2600,7 +2819,7 @@
               <button type="button" class="speed-btn" data-rate="2">2x</button>
             </div>
             <div class="studio-actions">
-              <button type="button" class="mini-btn" id="loopToggleBtn" title="Toggle Loop Playback">
+              <button type="button" class="mini-btn" id="loopToggleBtn" title="Toggle Instant Loop Playback">
                 <i class="fa-solid fa-repeat"></i> Loop
               </button>
               <button type="button" class="mini-btn" id="muteToggleBtn" title="Mute / Unmute">
@@ -2611,6 +2830,9 @@
               </button>
               <button type="button" class="mini-btn" id="pipBtn" title="Picture-in-Picture mode">
                 <i class="fa-solid fa-up-right-from-square"></i> PiP
+              </button>
+              <button type="button" class="mini-btn active" id="autoRestartBtn" title="Auto-restart video 5s after completion">
+                <i class="fa-solid fa-clock-rotate-left"></i> Auto-Restart 5s: ON
               </button>
             </div>
           </div>
@@ -2698,7 +2920,7 @@
 
       <div class="wa-ad-actions">
         <a
-          href="https://whatsapp.com/channel/0029Vb9sohmElaglKeqPrV05"
+          href="https://whatsapp.com/channel/0029Vb9Qx7RBKfhxvVhMBC3p"
           target="_blank"
           rel="noopener noreferrer"
           class="wa-ad-join-btn"
@@ -2829,13 +3051,22 @@
     const errorMsg = document.getElementById('errorMsg');
     const backBtn = document.getElementById('backBtn');
     const logoBtn = document.getElementById('logoBtn');
+    const vaultNavLink = document.getElementById('vaultNavLink');
     const aboutNavLink = document.getElementById('aboutNavLink');
     const platformPills = document.querySelectorAll('.p-pill');
+
+    const vaultSection = document.getElementById('vaultSection');
+    const vaultGrid = document.getElementById('vaultGrid');
+    const clearVaultBtn = document.getElementById('clearVaultBtn');
+    const vaultSearchInput = document.getElementById('vaultSearchInput');
+    const vaultFilterBtns = document.querySelectorAll('[data-vfilter]');
+    const saveToVaultBtn = document.getElementById('saveToVaultBtn');
+
     const historySection = document.getElementById('historySection');
     const historyGrid = document.getElementById('historyGrid');
     const clearHistoryBtn = document.getElementById('clearHistoryBtn');
     const historySearchInput = document.getElementById('historySearchInput');
-    const historyFilterBtns = document.querySelectorAll('.h-filter');
+    const historyFilterBtns = document.querySelectorAll('.h-filter[data-filter]');
     const ttlText = document.getElementById('ttlText');
     const scrollTopBtn = document.getElementById('scrollTopBtn');
     const toastContainer = document.getElementById('toastContainer');
@@ -2878,6 +3109,7 @@
     const netLabel = document.getElementById('netLabel');
 
     const statTotalDownloads = document.getElementById('statTotalDownloads');
+    const statVaultCount = document.getElementById('statVaultCount');
     const statPinnedCount = document.getElementById('statPinnedCount');
     const statBatchReady = document.getElementById('statBatchReady');
 
@@ -2886,12 +3118,20 @@
     const imagePreview = document.getElementById('imagePreview');
     const ytIframeFallback = document.getElementById('ytIframeFallback');
     const audioSync = document.getElementById('audioSync');
+    const replayOverlay = document.getElementById('replayOverlay');
+    const replayCountNum = document.getElementById('replayCountNum');
+    const replayCountText = document.getElementById('replayCountText');
+    const replayNowBtn = document.getElementById('replayNowBtn');
+    const cancelReplayBtn = document.getElementById('cancelReplayBtn');
+
     const studioBar = document.getElementById('studioBar');
     const speedBtns = document.querySelectorAll('.speed-btn');
     const loopToggleBtn = document.getElementById('loopToggleBtn');
     const muteToggleBtn = document.getElementById('muteToggleBtn');
     const captureFrameBtn = document.getElementById('captureFrameBtn');
     const pipBtn = document.getElementById('pipBtn');
+    const autoRestartBtn = document.getElementById('autoRestartBtn');
+
     const detectedPlatformBadge = document.getElementById('detectedPlatformBadge');
     const durationBadge = document.getElementById('durationBadge');
     const videoDuration = document.getElementById('videoDuration');
@@ -2912,7 +3152,9 @@
     let activeYouTubeId = '';
     let activeHlsInstance = null;
     let activeShareData = { title: 'AllSnap Video', url: '', directUrl: '' };
+    let currentResultPayload = null;
     let currentHistoryFilter = 'all';
+    let currentVaultFilter = 'all';
     let batchResultsCache = [];
 
     function showToast(msg, icon = 'fa-solid fa-check') {
@@ -2962,6 +3204,83 @@
       showToast(autoFetchToggle.checked ? 'Auto-Fetch on Paste Enabled!' : 'Auto-Fetch Disabled', 'fa-solid fa-bolt');
     });
 
+    // ==========================================
+    // 5-SECOND AUTO-RESTART CONTROLLER (ON BY DEFAULT)
+    // ==========================================
+    const AUTO_RESTART_KEY = 'allsnap_auto_restart_5s_v1';
+    let autoRestartEnabled = true;
+    let autoRestartTimer = null;
+
+    try {
+      const savedAR = localStorage.getItem(AUTO_RESTART_KEY);
+      if (savedAR === '0') autoRestartEnabled = false;
+    } catch {}
+
+    function updateAutoRestartUI() {
+      autoRestartBtn.classList.toggle('active', autoRestartEnabled);
+      autoRestartBtn.innerHTML = autoRestartEnabled
+        ? '<i class="fa-solid fa-clock-rotate-left"></i> Auto-Restart 5s: ON'
+        : '<i class="fa-solid fa-clock-rotate-left"></i> Auto-Restart 5s: OFF';
+    }
+    updateAutoRestartUI();
+
+    function cancelAutoRestartCountdown() {
+      if (autoRestartTimer) {
+        clearInterval(autoRestartTimer);
+        autoRestartTimer = null;
+      }
+      replayOverlay.classList.remove('visible');
+    }
+
+    function restartVideoNow() {
+      cancelAutoRestartCountdown();
+      videoPreview.currentTime = 0;
+      if (needsAudioSync && audioSync.src) {
+        audioSync.currentTime = 0;
+      }
+      videoPreview.play().catch(() => {});
+    }
+
+    autoRestartBtn.addEventListener('click', () => {
+      autoRestartEnabled = !autoRestartEnabled;
+      try { localStorage.setItem(AUTO_RESTART_KEY, autoRestartEnabled ? '1' : '0'); } catch {}
+      updateAutoRestartUI();
+      if (!autoRestartEnabled) {
+        cancelAutoRestartCountdown();
+      }
+      showToast(
+        autoRestartEnabled ? 'Auto-Restart after 5s is ON' : 'Auto-Restart after 5s is OFF',
+        'fa-solid fa-clock-rotate-left'
+      );
+    });
+
+    replayNowBtn.addEventListener('click', restartVideoNow);
+    cancelReplayBtn.addEventListener('click', () => {
+      cancelAutoRestartCountdown();
+      showToast('Auto-restart cancelled for this playback', 'fa-solid fa-ban');
+    });
+
+    videoPreview.addEventListener('ended', () => {
+      if (!autoRestartEnabled || videoPreview.loop) return;
+      cancelAutoRestartCountdown();
+      let left = 5;
+      replayCountNum.textContent = left;
+      replayCountText.textContent = left;
+      replayOverlay.classList.add('visible');
+
+      autoRestartTimer = setInterval(() => {
+        left -= 1;
+        if (left <= 0) {
+          restartVideoNow();
+        } else {
+          replayCountNum.textContent = left;
+          replayCountText.textContent = left;
+        }
+      }, 1000);
+    });
+
+    videoPreview.addEventListener('seeking', cancelAutoRestartCountdown);
+
     document.querySelectorAll('.faq-q').forEach((btn) => {
       btn.addEventListener('click', () => btn.parentElement.classList.toggle('open'));
     });
@@ -2995,7 +3314,9 @@
     }
     function refreshStats() {
       const list = getHistory();
+      const vault = getVault();
       statTotalDownloads.textContent = getTotalCount();
+      statVaultCount.textContent = vault.length;
       statPinnedCount.textContent = list.filter((x) => x.pinned).length;
       statBatchReady.textContent = batchResultsCache.filter((x) => x.status === 'ready').length;
     }
@@ -3053,7 +3374,7 @@
         const manifest = {
           name: 'AllSnap Pro — Universal Video Downloader',
           short_name: 'AllSnap Pro',
-          description: 'Free All-in-One & Universal Web HD Video Downloader with Batch Queue & auto-updating PWA support.',
+          description: 'Free All-in-One & Universal Web HD Video Downloader with Batch Queue, Saved Vault & auto-updating PWA support.',
           start_url: startHref,
           scope: './',
           display: 'standalone',
@@ -3291,6 +3612,220 @@
     batchModeBtn.addEventListener('click', () => switchMode('batch'));
 
     // ==========================================
+    // PERMANENT SAVED VAULT (VIDEOS & SONGS — NEVER RESETS)
+    // ==========================================
+    const VAULT_KEY = 'allsnap_permanent_vault_v1';
+
+    function getVault() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(VAULT_KEY) || '[]');
+        return Array.isArray(raw) ? raw : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function setVault(list) {
+      try {
+        localStorage.setItem(VAULT_KEY, JSON.stringify(list));
+      } catch {}
+    }
+
+    function isSavedInVault(sourceUrl) {
+      return getVault().some((x) => x.sourceUrl === sourceUrl);
+    }
+
+    function detectMediaKind(sourceUrl, data) {
+      const u = (sourceUrl || '').toLowerCase();
+      const t = (data?.title || '').toLowerCase();
+      if (/\.(mp3|m4a|aac|ogg|wav)(\?|$)/i.test(u) || (!data?.previewVideoUrl && !data?.youtubeId && (t.includes('song') || t.includes('audio') || t.includes('mp3')))) {
+        return 'song';
+      }
+      if (/\b(song|music|naat|nasheed|lyrics|audio|mp3)\b/i.test(t) && (data?.platformKey === 'youtube' || data?.platformKey === 'vidmate')) {
+        return 'song';
+      }
+      return 'video';
+    }
+
+    function saveItemToVault(sourceUrl, data, explicitKind = null) {
+      const list = getVault();
+      const existing = list.find((x) => x.sourceUrl === sourceUrl);
+      const kind = explicitKind || existing?.mediaType || detectMediaKind(sourceUrl, data);
+      const entry = {
+        sourceUrl,
+        mediaType: kind,
+        platformKey: data.platformKey || detectPlatform(sourceUrl) || 'web',
+        platformLabel: data.platformLabel || 'Video',
+        platformIcon: data.platformIcon || 'fa-solid fa-video',
+        title: data.title || 'Saved Media',
+        author: data.author || 'Creator',
+        poster: data.poster || data.previewImageUrl || '',
+        data: data,
+        savedAt: existing?.savedAt || Date.now()
+      };
+      const updated = [entry, ...list.filter((x) => x.sourceUrl !== sourceUrl)];
+      setVault(updated);
+      renderVault();
+      renderHistory();
+      updateSaveToVaultButtonState();
+    }
+
+    function removeFromVault(sourceUrl) {
+      const updated = getVault().filter((x) => x.sourceUrl !== sourceUrl);
+      setVault(updated);
+      renderVault();
+      renderHistory();
+      updateSaveToVaultButtonState();
+    }
+
+    function toggleVaultItemType(sourceUrl) {
+      const updated = getVault().map((x) => {
+        if (x.sourceUrl !== sourceUrl) return x;
+        return { ...x, mediaType: x.mediaType === 'song' ? 'video' : 'song' };
+      });
+      setVault(updated);
+      renderVault();
+    }
+
+    function updateSaveToVaultButtonState() {
+      if (!currentResultPayload) return;
+      const saved = isSavedInVault(currentResultPayload.rawUrl);
+      saveToVaultBtn.classList.toggle('saved', saved);
+      saveToVaultBtn.innerHTML = saved
+        ? '<i class="fa-solid fa-bookmark"></i> <span>Saved Forever</span>'
+        : '<i class="fa-regular fa-bookmark"></i> <span>Save Forever</span>';
+    }
+
+    saveToVaultBtn.addEventListener('click', () => {
+      if (!currentResultPayload) return;
+      const { rawUrl, data } = currentResultPayload;
+      if (isSavedInVault(rawUrl)) {
+        removeFromVault(rawUrl);
+        showToast('Removed from Permanent Saved Vault', 'fa-regular fa-bookmark');
+      } else {
+        saveItemToVault(rawUrl, data);
+        showToast('Saved Forever! This will never reset after 48h.', 'fa-solid fa-vault');
+      }
+    });
+
+    function renderVault() {
+      const list = getVault();
+      refreshStats();
+      clearVaultBtn.style.display = list.length > 0 ? 'inline-flex' : 'none';
+
+      const q = (vaultSearchInput.value || '').trim().toLowerCase();
+      const filtered = list.filter((item) => {
+        const typeMatch = currentVaultFilter === 'all' || item.mediaType === currentVaultFilter;
+        const searchMatch = !q || (item.title || '').toLowerCase().includes(q) || (item.author || '').toLowerCase().includes(q);
+        return typeMatch && searchMatch;
+      });
+
+      vaultGrid.innerHTML = '';
+      if (list.length === 0) {
+        vaultGrid.innerHTML = `
+          <div class="vault-empty" style="grid-column: 1 / -1;">
+            <i class="fa-solid fa-vault" style="font-size:1.4rem; color:var(--success); margin-bottom:6px; display:block;"></i>
+            <strong>Your Permanent Vault is empty.</strong><br />
+            Fetch any Video or Song and tap <strong>"Save Forever"</strong> (or click the <i class="fa-solid fa-bookmark"></i> icon on Recent Downloads) to keep it here permanently—it will <strong>never reset after 48 hours</strong>!
+          </div>
+        `;
+        return;
+      }
+
+      if (filtered.length === 0) {
+        vaultGrid.innerHTML = '<div style="color:var(--muted); font-size:0.86rem; grid-column:1/-1; text-align:center; padding:12px;">No matching saved videos or songs found.</div>';
+        return;
+      }
+
+      filtered.forEach((item) => {
+        const isSong = item.mediaType === 'song';
+        const card = document.createElement('div');
+        card.className = 'vault-item';
+        card.innerHTML = `
+          <div class="vault-top">
+            <div class="history-thumb">
+              ${item.poster ? `<img src="${item.poster}" alt="thumb" onerror="this.remove()" />` : `<i class="${isSong ? 'fa-solid fa-music' : item.platformIcon}"></i>`}
+            </div>
+            <div class="history-meta">
+              <div class="vault-type-row">
+                <div class="history-plat"><i class="${item.platformIcon}"></i> ${item.platformLabel}</div>
+                <button type="button" class="vault-type-badge ${isSong ? 'song' : ''}" title="Click to switch between Video and Song">
+                  <i class="${isSong ? 'fa-solid fa-music' : 'fa-solid fa-film'}"></i> ${isSong ? 'Song' : 'Video'}
+                </button>
+              </div>
+              <div class="history-title">${item.title}</div>
+              <div class="history-author">${item.author}</div>
+            </div>
+          </div>
+          <div class="vault-actions">
+            <button type="button" class="mini-btn primary vault-open-btn">
+              <i class="fa-solid fa-play"></i> Open
+            </button>
+            <button type="button" class="mini-btn vault-refetch-btn" title="Re-fetch fresh HD link">
+              <i class="fa-solid fa-rotate"></i> Re-Fetch
+            </button>
+            <button type="button" class="vault-del-btn" title="Remove from Saved Vault">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </div>
+        `;
+
+        const openSaved = () => {
+          if (item.data && item.data.buttons && item.data.buttons.length > 0) {
+            renderResultData(item.sourceUrl, item.data);
+          } else {
+            if (batchPanel.classList.contains('active')) switchMode('single');
+            videoUrlInput.value = item.sourceUrl;
+            updateInputState();
+            downloadForm.dispatchEvent(new Event('submit'));
+          }
+        };
+
+        card.querySelector('.vault-top').addEventListener('click', (e) => {
+          if (e.target.closest('.vault-type-badge')) return;
+          openSaved();
+        });
+        card.querySelector('.vault-open-btn').addEventListener('click', openSaved);
+        card.querySelector('.vault-type-badge').addEventListener('click', (e) => {
+          e.stopPropagation();
+          toggleVaultItemType(item.sourceUrl);
+          showToast(`Tagged as ${isSong ? 'Video' : 'Song'}`, 'fa-solid fa-tag');
+        });
+        card.querySelector('.vault-refetch-btn').addEventListener('click', () => {
+          if (batchPanel.classList.contains('active')) switchMode('single');
+          videoUrlInput.value = item.sourceUrl;
+          updateInputState();
+          downloadForm.dispatchEvent(new Event('submit'));
+        });
+        card.querySelector('.vault-del-btn').addEventListener('click', () => {
+          removeFromVault(item.sourceUrl);
+          showToast('Removed from Permanent Vault', 'fa-solid fa-trash');
+        });
+
+        vaultGrid.appendChild(card);
+      });
+    }
+
+    vaultFilterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        vaultFilterBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentVaultFilter = btn.dataset.vfilter;
+        renderVault();
+      });
+    });
+
+    vaultSearchInput.addEventListener('input', renderVault);
+
+    clearVaultBtn.addEventListener('click', () => {
+      setVault([]);
+      renderVault();
+      renderHistory();
+      updateSaveToVaultButtonState();
+      showToast('All items removed from Permanent Vault', 'fa-solid fa-trash-can');
+    });
+
+    // ==========================================
     // RECENT DOWNLOADS HISTORY (48H AUTO-RESET + PIN)
     // ==========================================
     const HISTORY_KEY = 'allsnap_pro_history_48h_v1';
@@ -3371,6 +3906,7 @@
       }
 
       filtered.forEach((item) => {
+        const inVault = isSavedInVault(item.sourceUrl);
         const card = document.createElement('div');
         card.className = `history-item ${item.pinned ? 'pinned' : ''}`;
         card.innerHTML = `
@@ -3382,11 +3918,25 @@
             <div class="history-title">${item.title}</div>
             <div class="history-author">${item.author}</div>
           </div>
+          <button type="button" class="save-vault-mini-btn ${inVault ? 'active' : ''}" title="${inVault ? 'Saved Forever in Vault' : 'Save Forever (No 48h Reset)'}">
+            <i class="${inVault ? 'fa-solid' : 'fa-regular'} fa-bookmark"></i>
+          </button>
           <button type="button" class="pin-btn ${item.pinned ? 'active' : ''}" title="${item.pinned ? 'Unpin' : 'Pin Favorite (Never Expires)'}">
             <i class="fa-solid fa-thumbtack"></i>
           </button>
         `;
         card.addEventListener('click', (e) => {
+          if (e.target.closest('.save-vault-mini-btn')) {
+            e.stopPropagation();
+            if (inVault) {
+              removeFromVault(item.sourceUrl);
+              showToast('Removed from Saved Vault', 'fa-regular fa-bookmark');
+            } else {
+              saveItemToVault(item.sourceUrl, item.fullData || item);
+              showToast('Saved Forever to Vault! (Never resets after 48h)', 'fa-solid fa-vault');
+            }
+            return;
+          }
           if (e.target.closest('.pin-btn')) {
             e.stopPropagation();
             togglePinHistory(item.sourceUrl);
@@ -3422,6 +3972,7 @@
       showToast('Unpinned recent history cleared!', 'fa-solid fa-trash-can');
     });
 
+    renderVault();
     renderHistory();
     setInterval(renderHistory, 60000);
 
@@ -3444,7 +3995,6 @@
         const host = u.hostname.toLowerCase();
         if (!/(sharevideo|vidmate|vmate)/i.test(host)) return null;
 
-        // Pattern: http://sharevideo1.com/v/dmc3NjVGRWJhTXc=?t=ytb&f=sy
         const pathMatch = u.pathname.match(/\/(?:v|s|video|share)\/([A-Za-z0-9+/_=%-]+)/i);
         const typeParam = (u.searchParams.get('t') || '').toLowerCase();
         const directParam = u.searchParams.get('url') || u.searchParams.get('link') || u.searchParams.get('target') || u.searchParams.get('u');
@@ -3484,11 +4034,9 @@
       const text = (rawInput || '').trim();
       if (!text) return '';
 
-      // Grab all HTTP/HTTPS URLs from pasted WhatsApp / Share messages
       const urls = text.match(/https?:\/\/[^\s<>"'`]+/gi) || [];
       if (urls.length > 0) {
         const cleanedUrls = urls.map((u) => u.replace(/[),.;!?]+$/, ''));
-        // Prefer actual video/share URLs over VidMate app-download promo links
         const preferred =
           cleanedUrls.find((u) => /sharevideo\d*\./i.test(u)) ||
           cleanedUrls.find((u) => !/vidmateapp\.com\/?\?subpub/i.test(u) && !/^https?:\/\/(www\.)?vidmateapp\.com\/?$/i.test(u)) ||
@@ -3496,7 +4044,6 @@
         return preferred;
       }
 
-      // Single domain without protocol
       if (!/\s/.test(text) && text.includes('.')) {
         return `https://${text}`;
       }
@@ -3512,12 +4059,10 @@
       try {
         const u = new URL(current);
         const host = u.hostname.toLowerCase();
-        // Unwrap Google search / redirect links
         if (host.includes('google.') && (u.pathname === '/url' || u.pathname.startsWith('/imgres'))) {
           const target = u.searchParams.get('q') || u.searchParams.get('url') || u.searchParams.get('imgrefurl');
           if (target && /^https?:\/\//i.test(target)) return target;
         }
-        // Unwrap VidMate query wrapper
         if (host.includes('vidmate') || host.includes('vmate') || host.includes('sharevideo')) {
           const wrapped = u.searchParams.get('url') || u.searchParams.get('link') || u.searchParams.get('target') || u.searchParams.get('u');
           if (wrapped && /^https?:\/\//i.test(wrapped)) return wrapped;
@@ -3688,6 +4233,7 @@
         resultPage.classList.add('active');
         if (location.hash !== '#video') history.pushState({ page: 'result' }, '', '#video');
       } else {
+        cancelAutoRestartCountdown();
         cleanupHls();
         videoPreview.pause();
         audioSync.pause();
@@ -3707,6 +4253,13 @@
       e.preventDefault();
       openPage('home');
     });
+    vaultNavLink.addEventListener('click', (e) => {
+      if (resultPage.classList.contains('active')) {
+        e.preventDefault();
+        openPage('home');
+        setTimeout(() => vaultSection.scrollIntoView({ behavior: 'smooth' }), 120);
+      }
+    });
     aboutNavLink.addEventListener('click', (e) => {
       if (resultPage.classList.contains('active')) {
         e.preventDefault();
@@ -3720,6 +4273,7 @@
         homePage.classList.remove('active');
         resultPage.classList.add('active');
       } else {
+        cancelAutoRestartCountdown();
         cleanupHls();
         videoPreview.pause();
         audioSync.pause();
@@ -3744,7 +4298,8 @@
       videoPreview.loop = !videoPreview.loop;
       if (needsAudioSync) audioSync.loop = videoPreview.loop;
       loopToggleBtn.classList.toggle('active', videoPreview.loop);
-      showToast(videoPreview.loop ? 'Loop Mode Enabled' : 'Loop Mode Disabled', 'fa-solid fa-repeat');
+      if (videoPreview.loop) cancelAutoRestartCountdown();
+      showToast(videoPreview.loop ? 'Instant Loop Mode Enabled' : 'Instant Loop Mode Disabled', 'fa-solid fa-repeat');
     });
 
     muteToggleBtn.addEventListener('click', () => {
@@ -3792,6 +4347,7 @@
     });
 
     videoPreview.addEventListener('play', () => {
+      cancelAutoRestartCountdown();
       if (needsAudioSync && audioSync.src) {
         audioSync.currentTime = videoPreview.currentTime;
         audioSync.muted = videoPreview.muted;
@@ -4302,7 +4858,7 @@
               platformKey: 'instagram', platformLabel: 'Instagram', platformIcon: 'fa-brands fa-instagram',
               author: username ? (username.startsWith('@') ? username : '@' + username) : 'Instagram Creator',
               handle: 'Instagram Reel / Video', avatar: '', title: caption || 'Instagram Video Ready',
-              duration: '', poster: cleanEscapedUrl(imgSrc), previewVideoUrl: videoUrl, audioSyncUrl: '', isVertical: true, buttons
+              duration: '', poster: cleanEscapedUrl(imgSrc), previewVideoUrl: videoUrl, audioSyncUrl: '', isVertical
             };
           } else if (imgSrc && !imgSrc.includes('profile_pic')) {
             const cleanImg = cleanEscapedUrl(imgSrc);
@@ -4541,7 +5097,7 @@
     }
 
     // ==========================================
-    // 6 & 7. VIDMATE (SHAREVIDEO1) + ALL LIVE GOOGLE WEBSITES & MOVIE PORTALS
+    // 6 & 7. VIDMATE (SHAREVIDEO1) + ALL LIVE WEBSITES & MOVIE PORTALS
     // ==========================================
     function findJsonLdMedia(obj, out = { videos: [], thumbs: [], title: '', author: '', duration: '' }) {
       if (!obj || typeof obj !== 'object') return out;
@@ -4603,7 +5159,6 @@
         });
       });
 
-      // Cloud / Movie portal mirror buttons (DriveSeed, HubCloud, GDFlix, Pixeldrain, GoFile, etc.)
       mirrors.slice(0, 5).forEach((m, idx) => {
         buttons.push({
           label: m.label || `Open Movie Mirror #${idx + 1}`,
@@ -4625,7 +5180,7 @@
           icon: 'fa-solid fa-music'
         });
       });
-      
+
       if (poster) {
         buttons.push({
           label: 'Download Poster / Thumbnail JPG',
@@ -4655,7 +5210,6 @@
       };
     }
 
-    // Dedicated Extractors for Major Live Google Video & Movie Sites
     async function fetchTwitterX(url) {
       const m = url.match(/(?:x\.com|twitter\.com)\/([^/]+)\/status\/(\d+)/i);
       if (!m) return null;
@@ -4891,7 +5445,6 @@
       let host = 'Website';
       try { host = new URL(url).hostname.replace(/^www\./, ''); } catch {}
 
-      // 0A. VidMate Share Link Decoder (e.g., http://sharevideo1.com/v/dmc3NjVGRWJhTXc=?t=ytb&f=sy)
       if (isVidMate || /(sharevideo|vidmate|vmate)/i.test(host)) {
         const vm = decodeVidMateShareUrl(url);
         if (vm && vm.sourceType === 'youtube' && vm.youtubeId) {
@@ -4917,7 +5470,6 @@
       const platformLabel = isVidMate ? 'VidMate' : `Web • ${host}`;
       const platformIcon = isVidMate ? 'fa-solid fa-clapperboard' : 'fa-solid fa-globe';
 
-      // 0B. Route major social platforms if unwrapped
       if (depth === 0) {
         const innerPlatform = detectPlatform(url);
         if (innerPlatform && innerPlatform !== 'web' && innerPlatform !== 'vidmate') {
@@ -4925,7 +5477,6 @@
         }
       }
 
-      // 1. Direct Media File URL (.mp4, .mkv, .webm, .mov, .m4v, .m3u8, .mp3, .m4a)
       if (/\.(mp4|webm|mov|m4v|mkv|m3u8)(\?|#|$)/i.test(url)) {
         const nameFromPath = decodeURIComponent(url.split('/').pop().split('?')[0] || '') || `${host} Video`;
         return buildUniversalResult({
@@ -4941,7 +5492,6 @@
         });
       }
 
-      // 2. Specialized Live Website Handlers (X/Twitter, Dailymotion, Vimeo, Reddit, Google Drive, Pixeldrain, Archive.org)
       const specializedHandlers = [
         () => fetchTwitterX(url),
         () => fetchDailymotion(url),
@@ -4964,7 +5514,6 @@
         } catch {}
       }
 
-      // 3. Universal Multi-Mirror APIs
       const universalApis = [
         `https://bandaheali-apis.vercel.app/api/downloader/universal?url=${encodeURIComponent(url)}`,
         `https://api.ryzumi.net/api/downloader/all-in-one?url=${encodeURIComponent(url)}`
@@ -4986,7 +5535,6 @@
         }
       }
 
-      // 4. FDown yt-dlp Universal Backend
       const fdownJson = await fetchJsonSafe('https://fdown.isuru.eu.org/download', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -5010,7 +5558,6 @@
         }
       }
 
-      // 5. Microlink OpenGraph / HTML5 Video Extractor
       const ml = await fetchViaMicrolink(url);
       if (ml?.videoUrl) {
         return buildUniversalResult({
@@ -5023,7 +5570,6 @@
         });
       }
 
-      // 6. SaveNow Universal Job
       const sn = await fetchSaveNowJob(url, '720');
       if (sn?.url) {
         return buildUniversalResult({
@@ -5036,7 +5582,6 @@
         });
       }
 
-      // 7. Deep HTML DOM + Movie Mirror Scanner (MoviesMod, DriveSeed, HubCloud, GDFlix, HTML5 <video>, JSON-LD, Regex, Iframes)
       const html = await fetchTextViaSafeProxies(url);
       if (html) {
         const doc = new DOMParser().parseFromString(html, 'text/html');
@@ -5077,7 +5622,6 @@
           }
         });
 
-        // Scan <a href="..."> download & movie cloud host links (MoviesMod, DriveSeed, HubCloud, GDFlix, GDrive, Pixeldrain, GoFile)
         doc.querySelectorAll('a[href]').forEach((aEl) => {
           const href = resolveUrlSafe(aEl.getAttribute('href'), url);
           if (!href) return;
@@ -5098,7 +5642,6 @@
           }
         });
 
-        // JSON-LD VideoObject / Movie / TVEpisode
         doc.querySelectorAll('script[type="application/ld+json"]').forEach((sc) => {
           try {
             const parsedLd = findJsonLdMedia(JSON.parse(sc.textContent));
@@ -5118,7 +5661,6 @@
           } catch {}
         });
 
-        // Regex scan for direct MP4 / MKV / WebM / M3U8 streams inside HTML/JS
         const mediaRegex = /(?:https?:|\\\/\\\/|\/)[^"'\s<>`\\]+?\.(?:mp4|mkv|webm|mov|m4v|m3u8)(?:\?[^"'\s<>`\\]*)?/gi;
         const matches = html.match(mediaRegex) || [];
         matches.forEach((rawMatch) => {
@@ -5135,7 +5677,6 @@
           if (resolved) audios.push(resolved);
         });
 
-        // Auto-follow 1 hop if a movie page points directly to DriveSeed / Google Drive / Pixeldrain / Archive
         if (depth === 0 && videos.length === 0 && mirrors.length > 0) {
           const directHostMirror = mirrors.find((m) => /(drive\.google|pixeldrain|archive\.org|driveseed)/i.test(m.url));
           if (directHostMirror) {
@@ -5170,7 +5711,6 @@
           });
         }
 
-        // Check embedded video iframes
         if (depth === 0) {
           const iframes = [...doc.querySelectorAll('iframe')]
             .map((f) => resolveUrlSafe(f.getAttribute('src') || f.getAttribute('data-src'), url))
@@ -5218,7 +5758,6 @@
       const content = btn.querySelector('.dl-btn-content');
       const originalHTML = content.innerHTML;
 
-      // Cloud Mirrors, HLS .m3u8, or MKV movie links hand off cleanly to browser download/tab
       if (openOnly || /\.m3u8(\?|$)/i.test(url) || /\.mkv(\?|$)/i.test(filename || url)) {
         window.open(url, '_blank', 'noopener,noreferrer');
         showToast('Opened direct movie/stream download in new tab!', 'fa-solid fa-film');
@@ -5234,7 +5773,6 @@
         if (!res.ok) throw new Error('Network error');
         const contentLength = Number(res.headers.get('content-length')) || 0;
 
-        // Prevent Mobile/PC RAM overload for large Movie files (>60 MB)
         if (contentLength > 60 * 1024 * 1024) {
           res.body?.cancel?.().catch(() => {});
           window.open(url, '_blank', 'noopener,noreferrer');
@@ -5257,7 +5795,6 @@
             chunks.push(value);
             received += value.length;
 
-            // Safety check if size unknown via headers exceeds 75MB
             if (received > 75 * 1024 * 1024) {
               reader.cancel().catch(() => {});
               window.open(url, '_blank', 'noopener,noreferrer');
@@ -5316,6 +5853,7 @@
     // RENDER RESULT PAGE HELPER
     // ==========================================
     function renderResultData(rawUrl, data) {
+      cancelAutoRestartCountdown();
       cleanupHls();
       needsAudioSync = Boolean(data.audioSyncUrl);
       activeYouTubeId = data.youtubeId || '';
@@ -5392,6 +5930,9 @@
         directUrl: data.previewVideoUrl || data.buttons[0]?.url || data.previewImageUrl || ''
       };
 
+      currentResultPayload = { rawUrl, data };
+      updateSaveToVaultButtonState();
+
       saveHistoryItem({
         sourceUrl: rawUrl,
         platformKey: data.platformKey || detectPlatform(rawUrl) || 'web',
@@ -5399,7 +5940,8 @@
         platformIcon: data.platformIcon,
         title: data.title,
         author: data.author,
-        poster: data.poster || data.previewImageUrl || ''
+        poster: data.poster || data.previewImageUrl || '',
+        fullData: data
       });
 
       downloadActions.innerHTML = '';
@@ -5457,7 +5999,7 @@
           <span class="wa-ad-perk"><i class="fa-solid fa-crown" style="color:var(--accent-4);"></i> VIP Tips</span>
           <span class="wa-ad-perk"><i class="fa-solid fa-shield-halved" style="color:var(--accent-3);"></i> Official</span>
         `,
-        ctaHref: 'https://whatsapp.com/channel/0029Vb9sohmElaglKeqPrV05',
+        ctaHref: 'https://whatsapp.com/channel/0029Vb9Qx7RBKfhxvVhMBC3p',
         ctaHtml: '<i class="fa-brands fa-whatsapp"></i> Join WhatsApp Channel'
       };
     }
@@ -5701,7 +6243,8 @@
             platformIcon: data.platformIcon,
             title: data.title,
             author: data.author,
-            poster: data.poster || data.previewImageUrl || ''
+            poster: data.poster || data.previewImageUrl || '',
+            fullData: data
           });
         } catch (err) {
           item.status = 'error';
