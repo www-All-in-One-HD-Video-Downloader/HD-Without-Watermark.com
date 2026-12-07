@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>AllSnap Pro v4.1 — Ultra HDR Universal Video &amp; Movie Downloader</title>
+  <title>AllSnap Pro v4.2 — Ultra HDR Universal Video &amp; Offline Vault</title>
 
   <!-- SEO, PWA & Meta Suggestions -->
-  <meta name="description" content="AllSnap Pro v4.1 is a free ultra-fast HD Video Downloader for TikTok, Meta (Facebook & Instagram), Snapchat, YouTube, VidMate (sharevideo1.com), MoviesMod, DriveSeed, X/Twitter, Dailymotion, Google Drive, and Any Website / Movie / Series URL." />
-  <meta name="keywords" content="TikTok video downloader, Meta video downloader, Facebook reels downloader, Instagram reels downloader, Snapchat spotlight downloader, YouTube video downloader, VidMate sharevideo1 downloader, MoviesMod DriveSeed downloader, universal website video downloader, movie series video downloader, batch video downloader, HD video download, AllSnap Pro" />
+  <meta name="description" content="AllSnap Pro v4.2 is a free ultra-fast HD Video Downloader & Offline Saved Vault for TikTok, Meta (Facebook & Instagram), Snapchat, YouTube, VidMate (sharevideo1.com), MoviesMod, DriveSeed, X/Twitter, Dailymotion, Google Drive, and Any Website / Movie / Series URL." />
+  <meta name="keywords" content="TikTok video downloader, Meta video downloader, Facebook reels downloader, Instagram reels downloader, Snapchat spotlight downloader, YouTube video downloader, VidMate sharevideo1 downloader, MoviesMod DriveSeed downloader, offline video vault, sequential music player, batch video downloader, HD video download, AllSnap Pro" />
   <meta name="author" content="AllSnap Pro" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="theme-color" content="#05060b" />
@@ -20,15 +20,15 @@
 
   <!-- Open Graph / Meta Tags -->
   <meta property="og:locale" content="en_US" />
-  <meta property="og:title" content="AllSnap Pro v4.1 — All-in-One & Universal Web HD Video Downloader" />
-  <meta property="og:description" content="Download TikTok, Meta (Facebook & Instagram), Snapchat, YouTube, VidMate sharevideo1.com, MoviesMod & any public Website/Movie/Series videos in HD quality." />
+  <meta property="og:title" content="AllSnap Pro v4.2 — All-in-One & Offline Saved Vault Downloader" />
+  <meta property="og:description" content="Download TikTok, Meta (Facebook & Instagram), Snapchat, YouTube, VidMate sharevideo1.com, MoviesMod & play your Saved Videos & Songs offline anytime." />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="AllSnap Pro" />
 
   <!-- Twitter Card Meta Tags -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="AllSnap Pro v4.1 — All-in-One & Universal Web HD Video Downloader" />
-  <meta name="twitter:description" content="Fast, free & Ultra HDR Universal video downloader. Installable PWA App with auto-updates." />
+  <meta name="twitter:title" content="AllSnap Pro v4.2 — All-in-One & Offline Saved Vault Downloader" />
+  <meta name="twitter:description" content="Fast, free & Ultra HDR Universal video downloader with Offline Saved Vault & Play-All Queue." />
 
   <!-- Dynamic PWA Manifest Placeholder -->
   <link rel="manifest" id="pwaManifestLink" />
@@ -192,10 +192,10 @@
 
     .offline-banner {
       display: none;
-      background: rgba(255, 37, 110, 0.92);
+      background: linear-gradient(90deg, rgba(255, 37, 110, 0.94), rgba(109, 106, 255, 0.94));
       color: #fff;
       text-align: center;
-      padding: 8px 16px;
+      padding: 9px 16px;
       font-size: 0.84rem;
       font-weight: 700;
       z-index: 120;
@@ -748,6 +748,7 @@
     .mini-btn:hover { border-color: var(--accent-1); color: var(--accent-1); }
     .mini-btn.active { border-color: var(--accent-1); color: var(--accent-1); background: rgba(0, 245, 235, 0.12); }
     .mini-btn.primary { background: linear-gradient(135deg, var(--accent-1), #00b4d8); color: #000; border: none; }
+    .mini-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
     .suggestions-box {
       display: none;
@@ -962,6 +963,51 @@
       gap: 6px;
     }
 
+    .vault-header-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .play-all-toggle-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: #e5e7eb;
+      padding: 7px 13px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: 0.2s;
+    }
+    .play-all-toggle-btn:hover { border-color: var(--accent-1); color: var(--accent-1); }
+    .play-all-toggle-btn.active {
+      background: linear-gradient(135deg, rgba(16, 245, 160, 0.2), rgba(0, 245, 235, 0.2));
+      border-color: var(--success);
+      color: var(--success);
+      box-shadow: 0 0 18px rgba(16, 245, 160, 0.22);
+    }
+
+    .play-all-start-btn {
+      background: linear-gradient(135deg, var(--accent-1), #00b4d8);
+      color: #000;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.16s;
+    }
+    .play-all-start-btn:hover { transform: translateY(-1px); }
+
     .vault-empty {
       background: rgba(5, 6, 11, 0.65);
       border: 1px dashed rgba(16, 245, 160, 0.28);
@@ -1007,8 +1053,9 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
       margin-bottom: 3px;
+      flex-wrap: wrap;
     }
 
     .vault-type-badge {
@@ -1028,6 +1075,38 @@
       border-color: rgba(255, 184, 0, 0.45);
       background: rgba(255, 184, 0, 0.14);
       color: var(--accent-4);
+    }
+
+    .offline-status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.72rem;
+    }
+
+    .offline-ready-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(16, 245, 160, 0.14);
+      border: 1px solid rgba(16, 245, 160, 0.42);
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    .offline-online-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 184, 0, 0.12);
+      border: 1px solid rgba(255, 184, 0, 0.32);
+      color: var(--accent-4);
+      font-weight: 700;
     }
 
     .vault-actions {
@@ -1056,6 +1135,32 @@
       transition: 0.15s;
     }
     .vault-del-btn:hover { background: rgba(255, 37, 110, 0.28); color: #fff; }
+
+    .vault-pagination-bar {
+      display: none;
+      margin-top: 16px;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .vault-pagination-bar.visible { display: flex; }
+
+    .vault-load-more-btn {
+      background: var(--surface-light);
+      border: 1px solid rgba(16, 245, 160, 0.4);
+      color: var(--success);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.2s;
+    }
+    .vault-load-more-btn:hover { background: rgba(16, 245, 160, 0.15); }
 
     .history-section {
       display: none;
@@ -1277,7 +1382,7 @@
       max-height: 0; overflow: hidden; transition: max-height 0.28s ease;
       padding: 0 16px; color: var(--muted); font-size: 0.86rem; line-height: 1.6;
     }
-    .faq-item.open .faq-a { max-height: 280px; padding-bottom: 14px; }
+    .faq-item.open .faq-a { max-height: 340px; padding-bottom: 14px; }
 
     .copyright-box {
       background: linear-gradient(135deg, rgba(109, 106, 255, 0.1), rgba(255, 37, 110, 0.08));
@@ -1698,6 +1803,29 @@
     .media-box.vertical video { object-fit: cover; }
     .media-box img, .media-box iframe { display: none; }
 
+    .song-audio-player {
+      display: none;
+      position: absolute;
+      bottom: 14px;
+      left: 4%;
+      width: 92%;
+      z-index: 12;
+      border-radius: 999px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7);
+    }
+
+    .song-fallback-visual {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: var(--accent-4);
+      padding-bottom: 48px;
+    }
+    .song-fallback-visual i { font-size: 3.4rem; }
+    .song-fallback-visual span { font-size: 0.9rem; color: #e5e7eb; font-weight: 700; }
+
     /* 5-Second Auto-Restart Countdown Overlay */
     .replay-overlay {
       display: none;
@@ -1754,6 +1882,28 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 8px 12px;
+    }
+
+    .queue-bar {
+      display: none;
+      width: 100%;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: rgba(16, 245, 160, 0.08);
+      border: 1px solid rgba(16, 245, 160, 0.34);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+    }
+    .queue-bar.visible { display: flex; }
+    .queue-status-pill {
+      color: var(--success);
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .speed-group { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
@@ -2248,7 +2398,7 @@
 
   <!-- Offline Alert -->
   <div class="offline-banner" id="offlineBanner">
-    <i class="fa-solid fa-wifi"></i> You are currently offline. Connect to the internet to fetch new videos.
+    <i class="fa-solid fa-wifi"></i> Offline Mode: Only your Offline-Ready Saved Vault Videos &amp; Songs can play offline!
   </div>
 
   <!-- HDR Ambient Layers -->
@@ -2266,11 +2416,11 @@
           <i class="fa-solid fa-cloud-arrow-down"></i>
         </div>
         <span>AllSnap</span>
-        <span class="hdr-tag">v4.1 HDR</span>
+        <span class="hdr-tag">v4.2 ULTRA HDR</span>
       </a>
       <div class="nav-right">
-        <a href="#vaultSection" class="nav-link" id="vaultNavLink">Saved Vault</a>
-        <a href="#about-website" class="nav-link" id="aboutNavLink">About &amp; App</a>
+        <a href="#vaultSection" class="nav-link" id="vaultNavLink">Offline Vault</a>
+        <a href="#about-website" class="nav-link" id="aboutNavLink">About &amp; 25 FAQs</a>
         <div class="theme-picker" title="Switch HDR Theme">
           <button type="button" class="theme-dot active" data-t="cyber" aria-label="Cyber HDR"></button>
           <button type="button" class="theme-dot" data-t="emerald" aria-label="Emerald Neon"></button>
@@ -2291,11 +2441,11 @@
       <div class="hero">
         <div class="hero-pill">
           <i class="fa-solid fa-wand-magic-sparkles"></i>
-          <span>v4.1 Ultra • Permanent Saved Vault • Auto-Restart 5s • VidMate &amp; Live Web</span>
+          <span>v4.2 Ultra • Offline Saved Vault • Sequential Play-All • Unlimited Items Ready</span>
         </div>
         <h1>
           All-in-One HD Video Downloader <br />
-          <span class="highlight">Fast, Clean &amp; Ultra HDR</span>
+          <span class="highlight">Fast, Clean &amp; Offline Vault</span>
         </h1>
         <p>
           Paste single links or full WhatsApp share text from TikTok, Meta (Facebook &amp; Instagram), Snapchat, YouTube, VidMate (<code>sharevideo1.com</code>), MoviesMod, DriveSeed, Google Drive, X/Twitter, Dailymotion, Vimeo, or any live Website / Movie URL.
@@ -2355,7 +2505,7 @@
               <input
                 type="text"
                 id="videoUrl"
-                placeholder="Paste link or full VidMate / MoviesMod / Social share text..."
+                placeholder="Paste link..."
                 required
                 autocomplete="off"
               />
@@ -2434,6 +2584,13 @@
             </div>
           </div>
           <div class="stat-card">
+            <div class="stat-icon" style="color: var(--accent-1);"><i class="fa-solid fa-plane-circle-check"></i></div>
+            <div>
+              <div class="stat-val" id="statOfflineReadyCount">0</div>
+              <div class="stat-lbl">Offline Ready</div>
+            </div>
+          </div>
+          <div class="stat-card">
             <div class="stat-icon" style="color: var(--accent-4);"><i class="fa-solid fa-thumbtack"></i></div>
             <div>
               <div class="stat-val" id="statPinnedCount">0</div>
@@ -2452,40 +2609,48 @@
         <div class="features">
           <div class="feature-box">
             <div class="feature-icon">
+              <i class="fa-solid fa-plane-circle-check"></i>
+            </div>
+            <h3>Offline Saved Vault Engine</h3>
+            <p>Only your <strong>Saved Videos &amp; Songs</strong> cache locally inside IndexedDB so you can watch &amp; listen completely offline—even with <strong> Unlimited saved items</strong> and zero browser crashes.</p>
+          </div>
+          <div class="feature-box">
+            <div class="feature-icon">
+              <i class="fa-solid fa-list-ol"></i>
+            </div>
+            <h3>Sequential Play-All Queue</h3>
+            <p>Turn ON <strong>Play-All</strong> to play all saved <strong>Songs</strong> one-by-one when a Song is selected, or all saved <strong>Videos</strong> one-by-one when a Video is selected.</p>
+          </div>
+          <div class="feature-box">
+            <div class="feature-icon">
               <i class="fa-solid fa-bolt"></i>
             </div>
             <h3>VidMate &amp; Live Web Decoder</h3>
-            <p>Automatically extracts &amp; decodes VidMate <code>sharevideo1.com/v/...</code> links (even from full WhatsApp share text), plus MoviesMod, DriveSeed, Google Drive, X, Dailymotion &amp; Vimeo.</p>
-          </div>
-          <div class="feature-box">
-            <div class="feature-icon">
-              <i class="fa-solid fa-vault"></i>
-            </div>
-            <h3>Permanent Saved Vault</h3>
-            <p>Save your favorite Videos &amp; Songs permanently so they <strong>never reset after 48 hours</strong>. Open &amp; watch anytime with 5s Auto-Restart.</p>
-          </div>
-          <div class="feature-box">
-            <div class="feature-icon">
-              <i class="fa-solid fa-rotate"></i>
-            </div>
-            <h3>Auto-Sync Cross-Device App</h3>
-            <p>Smart large-movie download handoff (.mkv / &gt;60MB) prevents browser memory crashes across Mobile, Laptop &amp; PC.</p>
+            <p>Automatically decodes VidMate <code>sharevideo1.com/v/...</code> links, MoviesMod, DriveSeed, Google Drive, X, Dailymotion &amp; Vimeo with paginated high-scale UI.</p>
           </div>
         </div>
       </div>
 
-      <!-- PERMANENT SAVED VAULT (VIDEOS & SONGS — NEVER RESETS) -->
+      <!-- PERMANENT SAVED VAULT (VIDEOS & SONGS — NEVER RESETS & PLAYS OFFLINE) -->
       <section id="vaultSection" class="vault-section">
         <div class="history-header">
           <div class="history-title-wrap">
             <h3><i class="fa-solid fa-vault" style="color: var(--success);"></i> Saved Videos &amp; Songs Vault</h3>
             <span class="permanent-badge">
-              <i class="fa-solid fa-shield-halved"></i> Permanent • Never Resets (No 48h Limit)
+              <i class="fa-solid fa-shield-halved"></i> Permanent • Offline Playable • Scales Unlimited
             </span>
           </div>
-          <button type="button" class="clear-history-btn" id="clearVaultBtn" style="display:none;">
-            <i class="fa-solid fa-trash-can"></i> Clear All Saved
-          </button>
+          <div class="vault-header-actions">
+            <button type="button" class="play-all-toggle-btn" id="vaultSequentialToggleBtn" title="When ON, playing a Song plays all Songs one-by-one; playing a Video plays all Videos one-by-one">
+              <i class="fa-solid fa-list-ol"></i> <span>Play-All Queue: OFF</span>
+            </button>
+            <button type="button" class="play-all-start-btn" id="vaultPlayAllStartBtn" title="Turn ON Play-All and start playing matching Songs or Videos sequentially">
+              <i class="fa-solid fa-play"></i> <span>Play All</span>
+            </button>
+            <button type="button" class="clear-history-btn" id="clearVaultBtn" style="display:none;">
+              <i class="fa-solid fa-trash-can"></i> Clear All Saved
+            </button>
+          </div>
         </div>
 
         <div class="history-toolbar">
@@ -2493,11 +2658,19 @@
             <button type="button" class="h-filter active" data-vfilter="all">All Saved</button>
             <button type="button" class="h-filter" data-vfilter="video"><i class="fa-solid fa-film"></i> Videos</button>
             <button type="button" class="h-filter" data-vfilter="song"><i class="fa-solid fa-music"></i> Songs</button>
+            <button type="button" class="h-filter" data-vfilter="offline"><i class="fa-solid fa-plane-circle-check"></i> Offline Ready</button>
           </div>
-          <input type="text" class="history-search" id="vaultSearchInput" placeholder="Search saved videos or songs..." />
+          <input type="text" class="history-search" id="vaultSearchInput" placeholder="Search..." />
         </div>
 
         <div id="vaultGrid" class="vault-grid"></div>
+
+        <div id="vaultPaginationBar" class="vault-pagination-bar">
+          <span id="vaultShowingText" style="font-size:0.8rem; color:var(--muted);">Showing 0 of 0</span>
+          <button type="button" class="vault-load-more-btn" id="vaultLoadMoreBtn">
+            <i class="fa-solid fa-angles-down"></i> Load More Saved Items
+          </button>
+        </div>
       </section>
 
       <!-- RECENT DOWNLOADS HISTORY -->
@@ -2532,37 +2705,37 @@
         <div id="historyGrid" class="history-grid"></div>
       </section>
 
-      <!-- ABOUT WEBSITE, FAQ, COPYRIGHT, DIRECT PWA APP & CUSTOMER SERVICE SECTION -->
+      <!-- ABOUT WEBSITE, 25 FAQS, COPYRIGHT, DIRECT PWA APP & CUSTOMER SERVICE SECTION -->
       <section id="about-website" class="about-section">
         <div class="about-header">
           <div class="about-header-icon">
             <i class="fa-solid fa-circle-info"></i>
           </div>
-          <h2>About AllSnap Pro v4.1 — Ultra HDR Universal Downloader</h2>
+          <h2>About AllSnap Pro v4.2 — Ultra HDR Universal &amp; Offline Vault</h2>
         </div>
 
         <p class="about-desc">
-          <strong>AllSnap Pro v4.1</strong> is an advanced, ultra-fast <strong>All-in-One &amp; Universal Web Video Downloader</strong> engineered for <strong>Mobile, Laptop, and Desktop Computers</strong>. Preview, batch-fetch, permanently save your favorite videos &amp; songs in the <strong>Saved Vault</strong>, and download public videos, Reels, Stories, Shorts, <strong>VidMate share links (<code>sharevideo1.com</code>)</strong>, and public <strong>Website / Movie / Series URLs</strong> (MoviesMod, DriveSeed, Google Drive, X/Twitter, Dailymotion, Vimeo, Archive.org, Pixeldrain) in HD quality.
+          <strong>AllSnap Pro v4.2</strong> is an advanced, ultra-fast <strong>All-in-One &amp; Universal Web Video Downloader</strong> engineered for <strong>Mobile, Laptop, and Desktop Computers</strong>. Preview, batch-fetch, permanently save <strong>2,000+ Videos &amp; Songs</strong> in your <strong>IndexedDB Offline Saved Vault</strong>, play Songs or Videos sequentially with <strong>Play-All Queue</strong>, and download public videos, Reels, Stories, Shorts, <strong>VidMate share links (<code>sharevideo1.com</code>)</strong>, and public <strong>Website / Movie / Series URLs</strong> in HD quality.
         </p>
 
         <div class="about-grid">
           <div class="about-card">
-            <h4><i class="fa-solid fa-vault"></i> Permanent Saved Vault</h4>
-            <p>Click "Save Forever" on any fetched video or song to keep it in your Permanent Vault—it never expires or resets after 48 hours unless you delete it yourself.</p>
+            <h4><i class="fa-solid fa-vault"></i> Offline IndexedDB Vault</h4>
+            <p>Click "Save Forever" to store Videos &amp; Songs permanently and cache playable files offline inside IndexedDB. Only Saved Vault items play offline!</p>
           </div>
           <div class="about-card">
-            <h4><i class="fa-solid fa-clock-rotate-left"></i> 5s Auto-Restart Player</h4>
-            <p>When a video finishes watching completely, AllSnap automatically restarts playback after a 5-second countdown (enabled by default; toggleable next to PiP).</p>
+            <h4><i class="fa-solid fa-list-ol"></i> Sequential Play-All Queue</h4>
+            <p>Turn ON Play-All Queue so choosing a Song plays every saved Song one after another, and choosing a Video plays every saved Video one after another.</p>
           </div>
           <div class="about-card">
-            <h4><i class="fa-solid fa-sliders"></i> Built-in Video Studio</h4>
-            <p>Toggle video Loop, Auto-Restart 5s, Mute/Unmute, adjust playback speed, enable Picture-in-Picture, capture HD PNG frames, or scan QR for mobile.</p>
+            <h4><i class="fa-solid fa-microchip"></i> All Users &amp; Unlimited Crash-Free</h4>
+            <p>Powered by per-device IndexedDB async storage, paginated chunk rendering (24 cards/batch), and automatic Blob URL cleanup so browsers never freeze or crash.</p>
           </div>
         </div>
 
-        <!-- FAQ Accordion -->
+        <!-- 25 FAQ Accordion -->
         <div class="faq-title">
-          <i class="fa-solid fa-circle-question"></i> Frequently Asked Questions
+          <i class="fa-solid fa-circle-question"></i> Frequently Asked Questions 
         </div>
         <div class="faq-list">
           <div class="faq-item">
@@ -2571,7 +2744,7 @@
               <i class="fa-solid fa-chevron-down"></i>
             </button>
             <div class="faq-a">
-              Yes! AllSnap Pro v4.1 uses upgraded multi-mirror extractors to fetch the highest quality clean HD MP4/MKV streams available from each platform or website.
+              Yes! AllSnap Pro v4.2 uses upgraded multi-mirror extractors to fetch the highest quality clean HD MP4/MKV streams available from each platform or website.
             </div>
           </div>
           <div class="faq-item">
@@ -2589,7 +2762,7 @@
               <i class="fa-solid fa-chevron-down"></i>
             </button>
             <div class="faq-a">
-              Next to the PiP button below the video player, <strong>Auto-Restart 5s</strong> is ON by default for every user. Once you finish watching the entire video, a 5-second countdown begins and automatically restarts the video. You can turn it OFF anytime with one click.
+              Next to the PiP button below the video player, <strong>Auto-Restart 5s</strong> is ON by default. When Play-All Queue is OFF and your video finishes playing, a 5-second countdown begins and automatically restarts the video. You can turn it OFF anytime with one click.
             </div>
           </div>
           <div class="faq-item">
@@ -2655,6 +2828,141 @@
               Never. AllSnap Pro works completely without accounts, logins, or passwords—just paste any public video link and download immediately.
             </div>
           </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>11. How can I play my Saved Videos and Songs offline without internet?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-a">
+              When you tap <strong>"Save Forever"</strong> on a video or song while online, AllSnap Pro automatically caches the media file inside your browser's <strong>IndexedDB Offline Vault</strong> (marked with an <strong>Offline Ready</strong> badge). Whenever your internet is off, simply open the item from the Saved Vault and it plays locally from your device!
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>12. Can regular Recent Downloads or new links work offline?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-a">
+              No. By design, <strong>only Saved Vault Videos &amp; Songs</strong> with cached offline data can play offline. Fetching new URLs or opening un-cached Recent Downloads requires an active internet connection.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>13. How does the Sequential "Play-All" (Bari-Bari Playback) button work?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-a">
+              In the Saved Vault (or Studio bar), turn ON <strong>"Play-All Queue"</strong> (or tap <strong>"Play All"</strong>). If you open a <strong>Song</strong>, all your saved Songs play one after another automatically. If you open a <strong>Video</strong>, all your saved Videos play one after another automatically!
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>14. Can AllSnap Pro handle 2,000+ saved videos and songs without crashing?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-a">
+              Yes! Unlike standard 5 MB <code>localStorage</code> apps that crash with large lists, AllSnap Pro v4.2 uses asynchronous <strong>IndexedDB</strong> storage, <strong>paginated rendering</strong> (24 cards loaded at a time with "Load More"), debounced search, and automatic <code>ObjectURL</code> memory cleanup so even 2,000+ saved items run smoothly.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>15. If 10,000+ users save 2,000+ videos/songs each, will the website crash?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-a">
+              No! Every user's Saved Vault and offline media cache runs locally inside their own device's isolated IndexedDB engine—there is zero shared database lock or server overload, so 10,000+ users can each store 2,000+ items simultaneously with zero slowdowns.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>16. Why do some saved videos say "Online Only" instead of "Offline Ready"?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-a">
+              Certain third-party CDNs block direct cross-origin caching, or a file may exceed available browser storage quota (e.g. huge HD movies &gt;250 MB). You can tap the <strong>"Cache Offline"</strong> button on any card to retry caching, or download large movies directly to your phone/PC storage.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>17. How do I switch a saved item between "Video" and "Song"?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-a">
+              On any card inside your Saved Vault, simply click the <strong>Video</strong> or <strong>Song</strong> tag badge in the top-right corner of the card title to switch its category anytime. This also updates which Sequential Play-All queue it belongs to.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>18. How does the Batch Queue mode work for multiple links?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-a">
+              Switch from <strong>Single Link</strong> to <strong>Batch Queue</strong> above the input box, paste up to 8 public video URLs (one per line), and click <strong>Fetch All Links</strong>. AllSnap Pro processes them in order and lets you open any ready video in the Studio.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>19. How does "Auto-Fetch on Paste" save time?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-a">
+              When you turn ON the <strong>Auto-Fetch on Paste</strong> toggle above the search box and click the <strong>Paste</strong> button, AllSnap Pro automatically detects the link and starts fetching without requiring an extra click on Download.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>20. How do I transfer a fetched video directly to my phone using QR Code?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-a">
+              On the Studio page, tap the <strong>QR Code</strong> button at the top right. Scan the generated QR code with your mobile camera to open the direct HD media link immediately on your phone.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>21. How can I capture an HD screenshot frame from a video?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-a">
+              Pause or play the video at the exact moment you want in the Studio player, then click the <strong>Frame</strong> button in the Studio bar below the video to download that frame as a crisp PNG image.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>22. What is Picture-in-Picture (PiP) mode and how do I use it?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-a">
+              Click the <strong>PiP</strong> button in the Studio bar below the video preview to pop the video out into a floating mini-window so you can keep watching while browsing other tabs or apps.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>23. How do I install AllSnap Pro as an app and keep it updated?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-a">
+              Scroll to the <strong>Direct Download — AllSnap Pro App</strong> card below and tap <strong>Install App</strong> (or use your browser menu → Add to Home Screen). When hosted via HTTPS with <code>sw.js</code>, the app syncs updates automatically with the website.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>24. How do I Pin a video in Recent Downloads so it doesn't reset after 48 hours?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-a">
+              Click the thumbtack (<i class="fa-solid fa-thumbtack"></i>) icon on any Recent Downloads card to Pin it, or click the bookmark (<i class="fa-solid fa-bookmark"></i>) icon to move it into your permanent Offline Saved Vault.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>25. How can I contact Customer Service or join the Official WhatsApp Channel?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-a">
+              Scroll just below the App Install section to find our <strong>24/7 WhatsApp Customer Service</strong> button for direct help and our <strong>Official WhatsApp Channel</strong> button for instant updates and feature announcements.
+            </div>
+          </div>
         </div>
 
         <!-- Copyright Notice -->
@@ -2673,13 +2981,13 @@
             </div>
             <div>
               <div class="pwa-title-row">
-                <h4>Direct Download — AllSnap Pro App v4.1</h4>
+                <h4>Direct Download — AllSnap Pro App v4.2</h4>
                 <span class="pwa-sync-badge">
                   <i class="fa-solid fa-rotate"></i> Auto-Updates with Website
                 </span>
               </div>
               <p>
-                Install AllSnap Pro directly on your Mobile, Laptop, or Desktop PC with zero storage bloat. Supports Android Share-Menu integration and automatically updates with the website!
+                Install AllSnap Pro directly on your Mobile, Laptop, or Desktop PC with zero storage bloat. Supports Android Share-Menu integration, Offline Saved Vault, and automatically updates with the website!
               </p>
             </div>
           </div>
@@ -2771,11 +3079,11 @@
     <section id="result-page" class="page">
       <div class="result-topbar">
         <button class="back-btn" id="backBtn">
-          <i class="fa-solid fa-arrow-left"></i> Download Another Video
+          <i class="fa-solid fa-arrow-left"></i> Back to Home 
         </button>
         <div class="quick-tools">
-          <button type="button" class="tool-btn" id="saveToVaultBtn" title="Save permanently in Vault (Never resets after 48h)">
-            <i class="fa-solid fa-bookmark"></i> <span>Save Forever</span>
+          <button type="button" class="tool-btn" id="saveToVaultBtn" title="Save permanently in Offline Vault (Never resets after 48h)">
+            <i class="fa-regular fa-bookmark"></i> <span>Save Forever</span>
           </button>
           <button type="button" class="tool-btn" id="qrTransferBtn">
             <i class="fa-solid fa-qrcode"></i> QR Code
@@ -2791,6 +3099,11 @@
           <div class="media-box" id="mediaBox">
             <video id="videoPreview" controls playsinline preload="metadata" crossorigin="anonymous"></video>
             <img id="imagePreview" src="" alt="Media Preview" />
+            <div class="song-fallback-visual" id="songFallbackVisual">
+              <i class="fa-solid fa-music"></i>
+              <span>Offline / Saved Audio Track</span>
+            </div>
+            <audio id="songAudioPlayer" class="song-audio-player" controls preload="metadata"></audio>
             <iframe id="ytIframeFallback" allow="autoplay; encrypted-media" allowfullscreen></iframe>
             <audio id="audioSync" preload="metadata"></audio>
 
@@ -2806,6 +3119,20 @@
                   <i class="fa-solid fa-xmark"></i> Cancel
                 </button>
               </div>
+            </div>
+          </div>
+
+          <!-- Sequential Play-All Queue Bar (Visible when playing Vault Songs/Videos) -->
+          <div class="queue-bar" id="studioQueueBar">
+            <span class="queue-status-pill" id="queueStatusPill">
+              <i class="fa-solid fa-list-ol"></i> <span>Queue: Ready</span>
+            </span>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="mini-btn" id="queuePrevBtn"><i class="fa-solid fa-backward-step"></i> Prev</button>
+              <button type="button" class="mini-btn primary" id="queueNextBtn">Next <i class="fa-solid fa-forward-step"></i></button>
+              <button type="button" class="mini-btn" id="studioSequentialToggleBtn">
+                <i class="fa-solid fa-list-ol"></i> Play-All: OFF
+              </button>
             </div>
           </div>
 
@@ -2859,7 +3186,7 @@
             </div>
           </div>
 
-          <div class="clean-tag">
+          <div class="clean-tag" id="studioCleanTag">
             <i class="fa-solid fa-circle-check"></i> Clean HD Stream • Original Audio Ready
           </div>
 
@@ -2902,7 +3229,7 @@
 
       <h3 class="wa-ad-title" id="waAdTitle">Join Our Official WhatsApp Channel!</h3>
       <p id="waAdDesc">
-        Unlock instant update alerts, pro downloading tips, and early access to new AllSnap Pro v4.1 features.
+        Unlock instant update alerts, pro downloading tips, and early access to new AllSnap Pro v4.2 features.
       </p>
 
       <div class="wa-ad-perks" id="waAdPerks">
@@ -2956,10 +3283,10 @@
   <!-- Footer -->
   <footer>
     <div class="footer-copy">
-      <i class="fa-solid fa-copyright"></i> 2026 AllSnap Pro v4.1. All Rights Reserved.
+      <i class="fa-solid fa-copyright"></i> 2026 AllSnap Pro v4.2. All Rights Reserved.
     </div>
     <div>
-      All-in-One Ultra HDR Video Downloader (TikTok • Meta FB &amp; IG • Snapchat • YouTube • VidMate sharevideo1 • MoviesMod / DriveSeed / GDrive / X / Dailymotion / Any Live Website) — Protected &amp; Optimized for Mobile, Laptop &amp; Computer.
+      All-in-One Ultra HDR Video Downloader &amp; Offline Saved Vault (TikTok • Meta FB &amp; IG • Snapchat • YouTube • VidMate sharevideo1 • MoviesMod / DriveSeed / GDrive / X / Dailymotion / Any Live Website) — Scales for All Users &amp; Free unlimited Saved Items.
     </div>
   </footer>
 
@@ -3061,6 +3388,11 @@
     const vaultSearchInput = document.getElementById('vaultSearchInput');
     const vaultFilterBtns = document.querySelectorAll('[data-vfilter]');
     const saveToVaultBtn = document.getElementById('saveToVaultBtn');
+    const vaultSequentialToggleBtn = document.getElementById('vaultSequentialToggleBtn');
+    const vaultPlayAllStartBtn = document.getElementById('vaultPlayAllStartBtn');
+    const vaultPaginationBar = document.getElementById('vaultPaginationBar');
+    const vaultShowingText = document.getElementById('vaultShowingText');
+    const vaultLoadMoreBtn = document.getElementById('vaultLoadMoreBtn');
 
     const historySection = document.getElementById('historySection');
     const historyGrid = document.getElementById('historyGrid');
@@ -3110,12 +3442,15 @@
 
     const statTotalDownloads = document.getElementById('statTotalDownloads');
     const statVaultCount = document.getElementById('statVaultCount');
+    const statOfflineReadyCount = document.getElementById('statOfflineReadyCount');
     const statPinnedCount = document.getElementById('statPinnedCount');
     const statBatchReady = document.getElementById('statBatchReady');
 
     const mediaBox = document.getElementById('mediaBox');
     const videoPreview = document.getElementById('videoPreview');
     const imagePreview = document.getElementById('imagePreview');
+    const songFallbackVisual = document.getElementById('songFallbackVisual');
+    const songAudioPlayer = document.getElementById('songAudioPlayer');
     const ytIframeFallback = document.getElementById('ytIframeFallback');
     const audioSync = document.getElementById('audioSync');
     const replayOverlay = document.getElementById('replayOverlay');
@@ -3123,6 +3458,12 @@
     const replayCountText = document.getElementById('replayCountText');
     const replayNowBtn = document.getElementById('replayNowBtn');
     const cancelReplayBtn = document.getElementById('cancelReplayBtn');
+
+    const studioQueueBar = document.getElementById('studioQueueBar');
+    const queueStatusPill = document.getElementById('queueStatusPill');
+    const queuePrevBtn = document.getElementById('queuePrevBtn');
+    const queueNextBtn = document.getElementById('queueNextBtn');
+    const studioSequentialToggleBtn = document.getElementById('studioSequentialToggleBtn');
 
     const studioBar = document.getElementById('studioBar');
     const speedBtns = document.querySelectorAll('.speed-btn');
@@ -3139,6 +3480,7 @@
     const authorFallbackIcon = document.getElementById('authorFallbackIcon');
     const authorName = document.getElementById('authorName');
     const authorHandle = document.getElementById('authorHandle');
+    const studioCleanTag = document.getElementById('studioCleanTag');
     const videoTitle = document.getElementById('videoTitle');
     const downloadActions = document.getElementById('downloadActions');
     const qrTransferBtn = document.getElementById('qrTransferBtn');
@@ -3151,11 +3493,19 @@
     let needsAudioSync = false;
     let activeYouTubeId = '';
     let activeHlsInstance = null;
+    let activeBlobObjectUrl = '';
     let activeShareData = { title: 'AllSnap Video', url: '', directUrl: '' };
     let currentResultPayload = null;
     let currentHistoryFilter = 'all';
     let currentVaultFilter = 'all';
     let batchResultsCache = [];
+
+    function revokeActiveBlobUrl() {
+      if (activeBlobObjectUrl) {
+        try { URL.revokeObjectURL(activeBlobObjectUrl); } catch {}
+        activeBlobObjectUrl = '';
+      }
+    }
 
     function showToast(msg, icon = 'fa-solid fa-check') {
       const toast = document.createElement('div');
@@ -3190,8 +3540,8 @@
     function updateNetworkState() {
       const online = navigator.onLine;
       offlineBanner.classList.toggle('visible', !online);
-      netLabel.textContent = online ? 'Online' : 'Offline';
-      netPill.style.color = online ? 'var(--success)' : '#ff6b81';
+      netLabel.textContent = online ? 'Online' : 'Offline Vault Only';
+      netPill.style.color = online ? 'var(--success)' : 'var(--accent-4)';
     }
     window.addEventListener('online', updateNetworkState);
     window.addEventListener('offline', updateNetworkState);
@@ -3202,6 +3552,133 @@
     autoFetchToggle.addEventListener('change', () => {
       try { localStorage.setItem(AUTOFETCH_KEY, autoFetchToggle.checked ? '1' : '0'); } catch {}
       showToast(autoFetchToggle.checked ? 'Auto-Fetch on Paste Enabled!' : 'Auto-Fetch Disabled', 'fa-solid fa-bolt');
+    });
+
+    // ==========================================
+    // SEQUENTIAL PLAY-ALL QUEUE CONTROLLER
+    // ==========================================
+    const SEQUENTIAL_KEY = 'allsnap_sequential_playall_v1';
+    let sequentialPlayAllEnabled = false;
+    try {
+      sequentialPlayAllEnabled = localStorage.getItem(SEQUENTIAL_KEY) === '1';
+    } catch {}
+
+    function updateSequentialUI() {
+      vaultSequentialToggleBtn.classList.toggle('active', sequentialPlayAllEnabled);
+      vaultSequentialToggleBtn.innerHTML = sequentialPlayAllEnabled
+        ? '<i class="fa-solid fa-list-ol"></i> <span>Play-All Queue: ON</span>'
+        : '<i class="fa-solid fa-list-ol"></i> <span>Play-All Queue: OFF</span>';
+
+      studioSequentialToggleBtn.classList.toggle('active', sequentialPlayAllEnabled);
+      studioSequentialToggleBtn.innerHTML = sequentialPlayAllEnabled
+        ? '<i class="fa-solid fa-list-ol"></i> Play-All: ON'
+        : '<i class="fa-solid fa-list-ol"></i> Play-All: OFF';
+
+      updateStudioQueueBar();
+    }
+
+    function getMatchingVaultQueue(mediaType) {
+      const offline = !navigator.onLine;
+      const targetType = mediaType === 'song' ? 'song' : 'video';
+      return vaultCacheList.filter((item) => {
+        if (item.mediaType !== targetType) return false;
+        if (offline && !item.hasOfflineBlob) return false;
+        return true;
+      });
+    }
+
+    function updateStudioQueueBar() {
+      if (!currentResultPayload) {
+        studioQueueBar.classList.remove('visible');
+        return;
+      }
+      const inVaultItem = vaultCacheList.find((x) => x.sourceUrl === currentResultPayload.rawUrl);
+      const currentType = inVaultItem?.mediaType || detectMediaKind(currentResultPayload.rawUrl, currentResultPayload.data);
+      const queue = getMatchingVaultQueue(currentType);
+
+      if (!inVaultItem && !sequentialPlayAllEnabled) {
+        studioQueueBar.classList.remove('visible');
+        return;
+      }
+
+      studioQueueBar.classList.add('visible');
+      const idx = queue.findIndex((x) => x.sourceUrl === currentResultPayload.rawUrl);
+      const label = currentType === 'song' ? 'Songs' : 'Videos';
+      if (queue.length > 0 && idx >= 0) {
+        queueStatusPill.innerHTML = `<i class="fa-solid ${currentType === 'song' ? 'fa-music' : 'fa-film'}"></i> <span>${sequentialPlayAllEnabled ? 'Auto-Next' : 'Vault'} ${label}: ${idx + 1} / ${queue.length}</span>`;
+      } else {
+        queueStatusPill.innerHTML = `<i class="fa-solid fa-list-ol"></i> <span>${label} Queue (${queue.length} ready)</span>`;
+      }
+      queuePrevBtn.disabled = queue.length <= 1;
+      queueNextBtn.disabled = queue.length <= 1;
+    }
+
+    async function playVaultQueueStep(direction = 1, autoPlay = true) {
+      if (!currentResultPayload) return false;
+      const inVaultItem = vaultCacheList.find((x) => x.sourceUrl === currentResultPayload.rawUrl);
+      const currentType = inVaultItem?.mediaType || detectMediaKind(currentResultPayload.rawUrl, currentResultPayload.data);
+      const queue = getMatchingVaultQueue(currentType);
+      if (queue.length === 0) return false;
+
+      const idx = queue.findIndex((x) => x.sourceUrl === currentResultPayload.rawUrl);
+      let nextIdx = 0;
+      if (idx >= 0) {
+        nextIdx = (idx + direction + queue.length) % queue.length;
+      }
+      const nextItem = queue[nextIdx];
+      if (!nextItem) return false;
+
+      await openVaultItem(nextItem, autoPlay);
+      showToast(
+        `Playing ${nextItem.mediaType === 'song' ? 'Song' : 'Video'} ${nextIdx + 1}/${queue.length}: ${nextItem.title}`,
+        nextItem.mediaType === 'song' ? 'fa-solid fa-music' : 'fa-solid fa-film'
+      );
+      return true;
+    }
+
+    function toggleSequentialPlayAll() {
+      sequentialPlayAllEnabled = !sequentialPlayAllEnabled;
+      try { localStorage.setItem(SEQUENTIAL_KEY, sequentialPlayAllEnabled ? '1' : '0'); } catch {}
+      updateSequentialUI();
+      showToast(
+        sequentialPlayAllEnabled
+          ? 'Play-All Queue ON: Songs play all Songs & Videos play all Videos one-by-one!'
+          : 'Play-All Queue OFF',
+        'fa-solid fa-list-ol'
+      );
+    }
+
+    vaultSequentialToggleBtn.addEventListener('click', toggleSequentialPlayAll);
+    studioSequentialToggleBtn.addEventListener('click', toggleSequentialPlayAll);
+    queuePrevBtn.addEventListener('click', () => playVaultQueueStep(-1, true));
+    queueNextBtn.addEventListener('click', () => playVaultQueueStep(1, true));
+
+    vaultPlayAllStartBtn.addEventListener('click', async () => {
+      if (vaultCacheList.length === 0) {
+        showToast('Save at least 1 Video or Song to Vault first!', 'fa-solid fa-circle-info');
+        return;
+      }
+      sequentialPlayAllEnabled = true;
+      try { localStorage.setItem(SEQUENTIAL_KEY, '1'); } catch {}
+      updateSequentialUI();
+
+      let targetType = currentVaultFilter === 'song' ? 'song' : currentVaultFilter === 'video' ? 'video' : null;
+      let pool = targetType ? getMatchingVaultQueue(targetType) : vaultCacheList.filter((x) => navigator.onLine || x.hasOfflineBlob);
+      if (pool.length === 0 && targetType) {
+        pool = vaultCacheList.filter((x) => navigator.onLine || x.hasOfflineBlob);
+      }
+      if (pool.length === 0) {
+        showToast('No offline-ready saved videos or songs available right now.', 'fa-solid fa-plane-circle-exclamation');
+        return;
+      }
+
+      const first = pool[0];
+      const typeQueue = getMatchingVaultQueue(first.mediaType);
+      await openVaultItem(first, true);
+      showToast(
+        `Play-All Started: ${first.mediaType === 'song' ? 'Songs' : 'Videos'} (${typeQueue.length} items)`,
+        'fa-solid fa-play'
+      );
     });
 
     // ==========================================
@@ -3224,6 +3701,10 @@
     }
     updateAutoRestartUI();
 
+    function getActivePlayerElement() {
+      return songAudioPlayer.style.display === 'block' ? songAudioPlayer : videoPreview;
+    }
+
     function cancelAutoRestartCountdown() {
       if (autoRestartTimer) {
         clearInterval(autoRestartTimer);
@@ -3234,20 +3715,19 @@
 
     function restartVideoNow() {
       cancelAutoRestartCountdown();
-      videoPreview.currentTime = 0;
+      const player = getActivePlayerElement();
+      player.currentTime = 0;
       if (needsAudioSync && audioSync.src) {
         audioSync.currentTime = 0;
       }
-      videoPreview.play().catch(() => {});
+      player.play().catch(() => {});
     }
 
     autoRestartBtn.addEventListener('click', () => {
       autoRestartEnabled = !autoRestartEnabled;
       try { localStorage.setItem(AUTO_RESTART_KEY, autoRestartEnabled ? '1' : '0'); } catch {}
       updateAutoRestartUI();
-      if (!autoRestartEnabled) {
-        cancelAutoRestartCountdown();
-      }
+      if (!autoRestartEnabled) cancelAutoRestartCountdown();
       showToast(
         autoRestartEnabled ? 'Auto-Restart after 5s is ON' : 'Auto-Restart after 5s is OFF',
         'fa-solid fa-clock-rotate-left'
@@ -3260,8 +3740,25 @@
       showToast('Auto-restart cancelled for this playback', 'fa-solid fa-ban');
     });
 
-    videoPreview.addEventListener('ended', () => {
-      if (!autoRestartEnabled || videoPreview.loop) return;
+    async function handleMediaEnded(playerEl) {
+      if (playerEl.loop) return;
+
+      if (sequentialPlayAllEnabled && currentResultPayload) {
+        const inVaultItem = vaultCacheList.find((x) => x.sourceUrl === currentResultPayload.rawUrl);
+        if (inVaultItem) {
+          const currentType = inVaultItem.mediaType;
+          const queue = getMatchingVaultQueue(currentType);
+          if (queue.length > 1) {
+            await playVaultQueueStep(1, true);
+            return;
+          } else if (queue.length === 1) {
+            restartVideoNow();
+            return;
+          }
+        }
+      }
+
+      if (!autoRestartEnabled) return;
       cancelAutoRestartCountdown();
       let left = 5;
       replayCountNum.textContent = left;
@@ -3277,9 +3774,12 @@
           replayCountText.textContent = left;
         }
       }, 1000);
-    });
+    }
 
+    videoPreview.addEventListener('ended', () => handleMediaEnded(videoPreview));
+    songAudioPlayer.addEventListener('ended', () => handleMediaEnded(songAudioPlayer));
     videoPreview.addEventListener('seeking', cancelAutoRestartCountdown);
+    songAudioPlayer.addEventListener('seeking', cancelAutoRestartCountdown);
 
     document.querySelectorAll('.faq-q').forEach((btn) => {
       btn.addEventListener('click', () => btn.parentElement.classList.toggle('open'));
@@ -3312,13 +3812,648 @@
         refreshStats();
       } catch {}
     }
+
+    // ==========================================
+    // HIGH-SCALE INDEXEDDB VAULT ENGINE (2,000+ ITEMS PER USER, 10K+ USERS SAFE)
+    // ==========================================
+    const LEGACY_VAULT_KEY = 'allsnap_permanent_vault_v1';
+    const VAULT_PAGE_SIZE = 24;
+    let vaultCacheList = [];
+    let vaultVisibleLimit = VAULT_PAGE_SIZE;
+    const cachingInProgress = new Set();
+
+    const VaultDB = {
+      db: null,
+      initPromise: null,
+      open() {
+        if (this.initPromise) return this.initPromise;
+        this.initPromise = new Promise((resolve) => {
+          if (!('indexedDB' in window)) {
+            resolve(null);
+            return;
+          }
+          try {
+            const req = indexedDB.open('AllSnapVaultDB', 1);
+            req.onupgradeneeded = (e) => {
+              const db = e.target.result;
+              if (!db.objectStoreNames.contains('vaultMeta')) {
+                const metaStore = db.createObjectStore('vaultMeta', { keyPath: 'sourceUrl' });
+                metaStore.createIndex('savedAt', 'savedAt', { unique: false });
+                metaStore.createIndex('mediaType', 'mediaType', { unique: false });
+              }
+              if (!db.objectStoreNames.contains('offlineBlobs')) {
+                db.createObjectStore('offlineBlobs', { keyPath: 'sourceUrl' });
+              }
+            };
+            req.onsuccess = (e) => {
+              this.db = e.target.result;
+              resolve(this.db);
+            };
+            req.onerror = () => resolve(null);
+          } catch {
+            resolve(null);
+          }
+        });
+        return this.initPromise;
+      },
+      async getAllMeta() {
+        const db = await this.open();
+        if (!db) {
+          try {
+            return JSON.parse(localStorage.getItem(LEGACY_VAULT_KEY) || '[]');
+          } catch {
+            return [];
+          }
+        }
+        return new Promise((resolve) => {
+          try {
+            const tx = db.transaction('vaultMeta', 'readonly');
+            const store = tx.objectStore('vaultMeta');
+            const req = store.getAll();
+            req.onsuccess = () => {
+              const items = Array.isArray(req.result) ? req.result : [];
+              items.sort((a, b) => (b.savedAt || 0) - (a.savedAt || 0));
+              resolve(items);
+            };
+            req.onerror = () => resolve([]);
+          } catch {
+            resolve([]);
+          }
+        });
+      },
+      async putMeta(entry) {
+        const db = await this.open();
+        if (!db) {
+          const list = vaultCacheList.filter((x) => x.sourceUrl !== entry.sourceUrl);
+          list.unshift(entry);
+          try { localStorage.setItem(LEGACY_VAULT_KEY, JSON.stringify(list)); } catch {}
+          return true;
+        }
+        return new Promise((resolve) => {
+          try {
+            const tx = db.transaction('vaultMeta', 'readwrite');
+            tx.objectStore('vaultMeta').put(entry);
+            tx.oncomplete = () => resolve(true);
+            tx.onerror = () => resolve(false);
+          } catch {
+            resolve(false);
+          }
+        });
+      },
+      async deleteItem(sourceUrl) {
+        const db = await this.open();
+        if (!db) {
+          const list = vaultCacheList.filter((x) => x.sourceUrl !== sourceUrl);
+          try { localStorage.setItem(LEGACY_VAULT_KEY, JSON.stringify(list)); } catch {}
+          return;
+        }
+        return new Promise((resolve) => {
+          try {
+            const tx = db.transaction(['vaultMeta', 'offlineBlobs'], 'readwrite');
+            tx.objectStore('vaultMeta').delete(sourceUrl);
+            tx.objectStore('offlineBlobs').delete(sourceUrl);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => resolve();
+          } catch {
+            resolve();
+          }
+        });
+      },
+      async clearAll() {
+        const db = await this.open();
+        if (!db) {
+          try { localStorage.removeItem(LEGACY_VAULT_KEY); } catch {}
+          return;
+        }
+        return new Promise((resolve) => {
+          try {
+            const tx = db.transaction(['vaultMeta', 'offlineBlobs'], 'readwrite');
+            tx.objectStore('vaultMeta').clear();
+            tx.objectStore('offlineBlobs').clear();
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => resolve();
+          } catch {
+            resolve();
+          }
+        });
+      },
+      async putBlob(sourceUrl, blob) {
+        const db = await this.open();
+        if (!db) return false;
+        return new Promise((resolve) => {
+          try {
+            const tx = db.transaction('offlineBlobs', 'readwrite');
+            tx.objectStore('offlineBlobs').put({
+              sourceUrl,
+              blob,
+              mimeType: blob.type || '',
+              size: blob.size || 0,
+              cachedAt: Date.now()
+            });
+            tx.oncomplete = () => resolve(true);
+            tx.onerror = () => resolve(false);
+          } catch {
+            resolve(false);
+          }
+        });
+      },
+      async getBlob(sourceUrl) {
+        const db = await this.open();
+        if (!db) return null;
+        return new Promise((resolve) => {
+          try {
+            const tx = db.transaction('offlineBlobs', 'readonly');
+            const req = tx.objectStore('offlineBlobs').get(sourceUrl);
+            req.onsuccess = () => resolve(req.result || null);
+            req.onerror = () => resolve(null);
+          } catch {
+            resolve(null);
+          }
+        });
+      }
+    };
+
+    function formatBytesMB(bytes) {
+      if (!bytes || bytes <= 0) return '';
+      const mb = bytes / (1024 * 1024);
+      return mb >= 1 ? `${mb.toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`;
+    }
+
     function refreshStats() {
       const list = getHistory();
-      const vault = getVault();
       statTotalDownloads.textContent = getTotalCount();
-      statVaultCount.textContent = vault.length;
+      statVaultCount.textContent = vaultCacheList.length.toLocaleString();
+      statOfflineReadyCount.textContent = vaultCacheList.filter((x) => x.hasOfflineBlob).length.toLocaleString();
       statPinnedCount.textContent = list.filter((x) => x.pinned).length;
       statBatchReady.textContent = batchResultsCache.filter((x) => x.status === 'ready').length;
+    }
+
+    function isSavedInVault(sourceUrl) {
+      return vaultCacheList.some((x) => x.sourceUrl === sourceUrl);
+    }
+
+    function detectMediaKind(sourceUrl, data) {
+      const u = (sourceUrl || '').toLowerCase();
+      const t = (data?.title || '').toLowerCase();
+      if (/\.(mp3|m4a|aac|ogg|wav)(\?|$)/i.test(u) || (!data?.previewVideoUrl && !data?.youtubeId && (t.includes('song') || t.includes('audio') || t.includes('mp3')))) {
+        return 'song';
+      }
+      if (/\b(song|music|naat|nasheed|lyrics|audio|mp3)\b/i.test(t) && (data?.platformKey === 'youtube' || data?.platformKey === 'vidmate')) {
+        return 'song';
+      }
+      return 'video';
+    }
+
+    function pickOfflineCacheUrl(data, mediaType) {
+      const buttons = Array.isArray(data?.buttons) ? data.buttons : [];
+      if (mediaType === 'song') {
+        const audioBtn = buttons.find((b) =>
+          !b.openOnly &&
+          b.url &&
+          (/\.(mp3|m4a|aac|ogg|wav)(\?|$)/i.test(b.filename || b.url) || (b.label || '').toLowerCase().includes('audio'))
+        );
+        if (audioBtn) return audioBtn.url;
+        if (data?.audioSyncUrl) return data.audioSyncUrl;
+      }
+
+      if (data?.previewVideoUrl && !/\.m3u8(\?|$)/i.test(data.previewVideoUrl)) {
+        return data.previewVideoUrl;
+      }
+
+      const vidBtn = buttons.find((b) =>
+        !b.openOnly &&
+        b.url &&
+        !/\.m3u8(\?|$)/i.test(b.url) &&
+        (/\.(mp4|webm|mov|m4v)(\?|$)/i.test(b.filename || b.url) || (b.label || '').toLowerCase().includes('mp4'))
+      );
+      if (vidBtn) return vidBtn.url;
+
+      const anyPlayableBtn = buttons.find((b) =>
+        !b.openOnly &&
+        b.url &&
+        !/\.(jpg|jpeg|png|webp|m3u8)(\?|$)/i.test(b.filename || b.url) &&
+        !(b.label || '').toLowerCase().includes('thumb') &&
+        !(b.label || '').toLowerCase().includes('cover') &&
+        !(b.label || '').toLowerCase().includes('poster')
+      );
+      return anyPlayableBtn?.url || '';
+    }
+
+    async function cacheMediaForOffline(sourceUrl, data, mediaType, manualTrigger = false) {
+      if (!navigator.onLine) {
+        if (manualTrigger) showToast('Connect to internet to cache this file for offline playback.', 'fa-solid fa-wifi');
+        return false;
+      }
+      if (cachingInProgress.has(sourceUrl)) return false;
+
+      const targetUrl = pickOfflineCacheUrl(data, mediaType);
+      if (!targetUrl) {
+        if (manualTrigger) showToast('No direct cacheable MP4/MP3 stream found for offline save.', 'fa-solid fa-triangle-exclamation');
+        return false;
+      }
+
+      cachingInProgress.add(sourceUrl);
+      renderVault();
+
+      try {
+        if (navigator.storage?.estimate) {
+          const est = await navigator.storage.estimate().catch(() => null);
+          if (est && est.quota && est.usage && (est.quota - est.usage) < 25 * 1024 * 1024) {
+            if (manualTrigger) showToast('Browser storage almost full. Clear unused offline items.', 'fa-solid fa-hard-drive');
+            return false;
+          }
+        }
+
+        const tryFetchBlob = async (fetchUrl, maxBytes) => {
+          const ctrl = new AbortController();
+          const timer = setTimeout(() => ctrl.abort(), 35000);
+          try {
+            const res = await fetch(fetchUrl, { signal: ctrl.signal });
+            clearTimeout(timer);
+            if (!res.ok) return null;
+            const len = Number(res.headers.get('content-length')) || 0;
+            if (len > maxBytes) {
+              res.body?.cancel?.().catch(() => {});
+              return { tooLarge: true };
+            }
+            const blob = await res.blob();
+            if (!blob || blob.size < 2048 || blob.size > maxBytes) return null;
+            if ((blob.type || '').includes('text/html')) return null;
+            return { blob };
+          } catch {
+            clearTimeout(timer);
+            return null;
+          }
+        };
+
+        let result = await tryFetchBlob(targetUrl, 160 * 1024 * 1024);
+        if (!result) {
+          result = await tryFetchBlob(`https://corsproxy.io/?${encodeURIComponent(targetUrl)}`, 45 * 1024 * 1024);
+        }
+
+        if (result?.tooLarge) {
+          if (manualTrigger) showToast('File exceeds 160MB offline cache limit — use Download button for device storage.', 'fa-solid fa-circle-info');
+          return false;
+        }
+
+        if (!result?.blob) {
+          if (manualTrigger) showToast('CDN blocked offline browser caching; item remains playable online.', 'fa-solid fa-triangle-exclamation');
+          return false;
+        }
+
+        const stored = await VaultDB.putBlob(sourceUrl, result.blob);
+        if (!stored) {
+          if (manualTrigger) showToast('Storage quota reached — could not cache offline.', 'fa-solid fa-hard-drive');
+          return false;
+        }
+
+        const existing = vaultCacheList.find((x) => x.sourceUrl === sourceUrl);
+        if (existing) {
+          existing.hasOfflineBlob = true;
+          existing.offlineSize = result.blob.size;
+          existing.offlineMime = result.blob.type || '';
+          await VaultDB.putMeta(existing);
+        }
+
+        if (manualTrigger) {
+          showToast(`Cached Offline (${formatBytesMB(result.blob.size)})! Ready without internet.`, 'fa-solid fa-plane-circle-check');
+        }
+        return true;
+      } finally {
+        cachingInProgress.delete(sourceUrl);
+        refreshStats();
+        renderVault();
+      }
+    }
+
+    async function saveItemToVault(sourceUrl, data, explicitKind = null) {
+      const existing = vaultCacheList.find((x) => x.sourceUrl === sourceUrl);
+      const kind = explicitKind || existing?.mediaType || detectMediaKind(sourceUrl, data);
+      const entry = {
+        sourceUrl,
+        mediaType: kind,
+        platformKey: data.platformKey || detectPlatform(sourceUrl) || 'web',
+        platformLabel: data.platformLabel || 'Video',
+        platformIcon: data.platformIcon || 'fa-solid fa-video',
+        title: data.title || 'Saved Media',
+        author: data.author || 'Creator',
+        poster: data.poster || data.previewImageUrl || '',
+        data: data,
+        savedAt: existing?.savedAt || Date.now(),
+        hasOfflineBlob: Boolean(existing?.hasOfflineBlob),
+        offlineSize: existing?.offlineSize || 0,
+        offlineMime: existing?.offlineMime || ''
+      };
+
+      vaultCacheList = [entry, ...vaultCacheList.filter((x) => x.sourceUrl !== sourceUrl)];
+      await VaultDB.putMeta(entry);
+      renderVault();
+      renderHistory();
+      updateSaveToVaultButtonState();
+
+      if (!entry.hasOfflineBlob && navigator.onLine) {
+        cacheMediaForOffline(sourceUrl, data, kind, false);
+      }
+    }
+
+    async function removeFromVault(sourceUrl) {
+      vaultCacheList = vaultCacheList.filter((x) => x.sourceUrl !== sourceUrl);
+      await VaultDB.deleteItem(sourceUrl);
+      renderVault();
+      renderHistory();
+      updateSaveToVaultButtonState();
+    }
+
+    async function toggleVaultItemType(sourceUrl) {
+      const target = vaultCacheList.find((x) => x.sourceUrl === sourceUrl);
+      if (!target) return;
+      target.mediaType = target.mediaType === 'song' ? 'video' : 'song';
+      await VaultDB.putMeta(target);
+      renderVault();
+      updateStudioQueueBar();
+    }
+
+    function updateSaveToVaultButtonState() {
+      if (!currentResultPayload) return;
+      const saved = isSavedInVault(currentResultPayload.rawUrl);
+      saveToVaultBtn.classList.toggle('saved', saved);
+      saveToVaultBtn.innerHTML = saved
+        ? '<i class="fa-solid fa-bookmark"></i> <span>Saved Forever</span>'
+        : '<i class="fa-regular fa-bookmark"></i> <span>Save Forever</span>';
+    }
+
+    saveToVaultBtn.addEventListener('click', async () => {
+      if (!currentResultPayload) return;
+      const { rawUrl, data } = currentResultPayload;
+      if (isSavedInVault(rawUrl)) {
+        await removeFromVault(rawUrl);
+        showToast('Removed from Permanent Saved Vault', 'fa-regular fa-bookmark');
+      } else {
+        await saveItemToVault(rawUrl, data);
+        showToast('Saved Forever & caching for Offline playback!', 'fa-solid fa-vault');
+      }
+    });
+
+    async function openVaultItem(item, autoPlay = false) {
+      const cached = await VaultDB.getBlob(item.sourceUrl);
+      if (!navigator.onLine) {
+        if (!cached?.blob) {
+          showToast('Offline Mode: This saved item was not cached offline yet. Connect to internet to cache it.', 'fa-solid fa-wifi');
+          return;
+        }
+      }
+
+      if (cached?.blob) {
+        revokeActiveBlobUrl();
+        activeBlobObjectUrl = URL.createObjectURL(cached.blob);
+        const clonedData = {
+          ...(item.data || {}),
+          platformKey: item.platformKey,
+          platformLabel: item.platformLabel,
+          platformIcon: item.platformIcon,
+          title: item.title,
+          author: item.author,
+          poster: item.poster,
+          buttons: Array.isArray(item.data?.buttons) ? item.data.buttons : []
+        };
+
+        const isAudioBlob = item.mediaType === 'song' || (cached.mimeType || cached.blob.type || '').startsWith('audio/');
+        if (isAudioBlob) {
+          clonedData.previewVideoUrl = '';
+          clonedData.previewAudioUrl = activeBlobObjectUrl;
+          clonedData.audioSyncUrl = '';
+        } else {
+          clonedData.previewVideoUrl = activeBlobObjectUrl;
+          clonedData.previewAudioUrl = '';
+          clonedData.audioSyncUrl = '';
+        }
+        clonedData._isOfflinePlayback = true;
+        renderResultData(item.sourceUrl, clonedData, autoPlay);
+        return;
+      }
+
+      if (item.data && Array.isArray(item.data.buttons) && item.data.buttons.length > 0) {
+        renderResultData(item.sourceUrl, item.data, autoPlay);
+      } else {
+        if (!navigator.onLine) {
+          showToast('Offline Mode: Only cached Saved Vault items can play offline.', 'fa-solid fa-wifi');
+          return;
+        }
+        if (batchPanel.classList.contains('active')) switchMode('single');
+        videoUrlInput.value = item.sourceUrl;
+        updateInputState();
+        downloadForm.dispatchEvent(new Event('submit'));
+      }
+    }
+
+    function renderVault() {
+      const list = vaultCacheList;
+      refreshStats();
+      clearVaultBtn.style.display = list.length > 0 ? 'inline-flex' : 'none';
+
+      const q = (vaultSearchInput.value || '').trim().toLowerCase();
+      const filtered = list.filter((item) => {
+        const typeMatch =
+          currentVaultFilter === 'all' ||
+          (currentVaultFilter === 'offline' ? Boolean(item.hasOfflineBlob) : item.mediaType === currentVaultFilter);
+        const searchMatch = !q || (item.title || '').toLowerCase().includes(q) || (item.author || '').toLowerCase().includes(q);
+        return typeMatch && searchMatch;
+      });
+
+      vaultGrid.innerHTML = '';
+      if (list.length === 0) {
+        vaultPaginationBar.classList.remove('visible');
+        vaultGrid.innerHTML = `
+          <div class="vault-empty" style="grid-column: 1 / -1;">
+            <i class="fa-solid fa-vault" style="font-size:1.4rem; color:var(--success); margin-bottom:6px; display:block;"></i>
+            <strong>Your Offline Saved Vault is empty.</strong><br />
+            Fetch any Video or Song and tap <strong>"Save Forever"</strong> (or click the <i class="fa-solid fa-bookmark"></i> icon on Recent Downloads) to keep it here permanently—it caches in IndexedDB for <strong>Offline Playback</strong> and scales to <strong>2,000+ items</strong>!
+          </div>
+        `;
+        return;
+      }
+
+      if (filtered.length === 0) {
+        vaultPaginationBar.classList.remove('visible');
+        vaultGrid.innerHTML = '<div style="color:var(--muted); font-size:0.86rem; grid-column:1/-1; text-align:center; padding:12px;">No matching saved videos or songs found.</div>';
+        return;
+      }
+
+      const visibleSlice = filtered.slice(0, vaultVisibleLimit);
+      const frag = document.createDocumentFragment();
+
+      visibleSlice.forEach((item) => {
+        const isSong = item.mediaType === 'song';
+        const isCaching = cachingInProgress.has(item.sourceUrl);
+        const card = document.createElement('div');
+        card.className = 'vault-item';
+
+        const offlineBadgeHtml = item.hasOfflineBlob
+          ? `<span class="offline-ready-badge"><i class="fa-solid fa-plane-circle-check"></i> Offline Ready${item.offlineSize ? ` • ${formatBytesMB(item.offlineSize)}` : ''}</span>`
+          : isCaching
+            ? `<span class="offline-online-badge"><i class="fa-solid fa-spinner fa-spin"></i> Caching Offline...</span>`
+            : `<span class="offline-online-badge"><i class="fa-solid fa-wifi"></i> Online Stream</span>`;
+
+        card.innerHTML = `
+          <div class="vault-top">
+            <div class="history-thumb">
+              ${item.poster ? `<img src="${item.poster}" loading="lazy" decoding="async" alt="thumb" onerror="this.remove()" />` : `<i class="${isSong ? 'fa-solid fa-music' : item.platformIcon}"></i>`}
+            </div>
+            <div class="history-meta">
+              <div class="vault-type-row">
+                <div class="history-plat"><i class="${item.platformIcon}"></i> ${item.platformLabel}</div>
+                <button type="button" class="vault-type-badge ${isSong ? 'song' : ''}" title="Click to switch between Video and Song">
+                  <i class="${isSong ? 'fa-solid fa-music' : 'fa-solid fa-film'}"></i> ${isSong ? 'Song' : 'Video'}
+                </button>
+              </div>
+              <div class="history-title">${item.title}</div>
+              <div class="history-author">${item.author}</div>
+            </div>
+          </div>
+          <div class="offline-status-row">
+            ${offlineBadgeHtml}
+          </div>
+          <div class="vault-actions">
+            <button type="button" class="mini-btn primary vault-open-btn">
+              <i class="fa-solid fa-play"></i> Play
+            </button>
+            ${!item.hasOfflineBlob ? `
+              <button type="button" class="mini-btn vault-cache-btn" ${isCaching ? 'disabled' : ''} title="Download into Offline Vault so it plays without internet">
+                <i class="fa-solid ${isCaching ? 'fa-spinner fa-spin' : 'fa-cloud-arrow-down'}"></i> ${isCaching ? 'Saving...' : 'Save Offline'}
+              </button>
+            ` : `
+              <button type="button" class="mini-btn vault-refetch-btn" title="Refresh link online">
+                <i class="fa-solid fa-rotate"></i> Refresh
+              </button>
+            `}
+            <button type="button" class="vault-del-btn" title="Remove from Saved Vault">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </div>
+        `;
+
+        card.querySelector('.vault-top').addEventListener('click', (e) => {
+          if (e.target.closest('.vault-type-badge')) return;
+          openVaultItem(item, sequentialPlayAllEnabled);
+        });
+        card.querySelector('.vault-open-btn').addEventListener('click', () => openVaultItem(item, true));
+        card.querySelector('.vault-type-badge').addEventListener('click', (e) => {
+          e.stopPropagation();
+          toggleVaultItemType(item.sourceUrl);
+          showToast(`Tagged as ${isSong ? 'Video' : 'Song'}`, 'fa-solid fa-tag');
+        });
+
+        const cacheBtn = card.querySelector('.vault-cache-btn');
+        if (cacheBtn) {
+          cacheBtn.addEventListener('click', () => cacheMediaForOffline(item.sourceUrl, item.data, item.mediaType, true));
+        }
+
+        const refetchBtn = card.querySelector('.vault-refetch-btn');
+        if (refetchBtn) {
+          refetchBtn.addEventListener('click', () => {
+            if (!navigator.onLine) {
+              showToast('Connect to internet to refresh link.', 'fa-solid fa-wifi');
+              return;
+            }
+            if (batchPanel.classList.contains('active')) switchMode('single');
+            videoUrlInput.value = item.sourceUrl;
+            updateInputState();
+            downloadForm.dispatchEvent(new Event('submit'));
+          });
+        }
+
+        card.querySelector('.vault-del-btn').addEventListener('click', () => {
+          removeFromVault(item.sourceUrl);
+          showToast('Removed from Permanent Vault', 'fa-solid fa-trash');
+        });
+
+        frag.appendChild(card);
+      });
+
+      vaultGrid.appendChild(frag);
+
+      if (filtered.length > visibleSlice.length) {
+        vaultPaginationBar.classList.add('visible');
+        vaultShowingText.textContent = `Showing ${visibleSlice.length.toLocaleString()} of ${filtered.length.toLocaleString()} saved items`;
+      } else if (filtered.length > VAULT_PAGE_SIZE) {
+        vaultPaginationBar.classList.add('visible');
+        vaultShowingText.textContent = `Showing all ${filtered.length.toLocaleString()} saved items`;
+        vaultLoadMoreBtn.style.display = 'none';
+      } else {
+        vaultPaginationBar.classList.remove('visible');
+      }
+      if (filtered.length > visibleSlice.length) {
+        vaultLoadMoreBtn.style.display = 'inline-flex';
+      }
+      updateStudioQueueBar();
+    }
+
+    vaultLoadMoreBtn.addEventListener('click', () => {
+      vaultVisibleLimit += VAULT_PAGE_SIZE;
+      renderVault();
+    });
+
+    vaultFilterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        vaultFilterBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentVaultFilter = btn.dataset.vfilter;
+        vaultVisibleLimit = VAULT_PAGE_SIZE;
+        renderVault();
+      });
+    });
+
+    let vaultSearchTimer = null;
+    vaultSearchInput.addEventListener('input', () => {
+      clearTimeout(vaultSearchTimer);
+      vaultSearchTimer = setTimeout(() => {
+        vaultVisibleLimit = VAULT_PAGE_SIZE;
+        renderVault();
+      }, 150);
+    });
+
+    clearVaultBtn.addEventListener('click', async () => {
+      vaultCacheList = [];
+      vaultVisibleLimit = VAULT_PAGE_SIZE;
+      await VaultDB.clearAll();
+      renderVault();
+      renderHistory();
+      updateSaveToVaultButtonState();
+      showToast('All items removed from Permanent Vault', 'fa-solid fa-trash-can');
+    });
+
+    async function initVaultSystem() {
+      try {
+        if (navigator.storage?.persist) {
+          navigator.storage.persist().catch(() => {});
+        }
+        await VaultDB.open();
+
+        // One-time migration from legacy localStorage vault to IndexedDB
+        let legacyItems = [];
+        try {
+          const rawLegacy = localStorage.getItem(LEGACY_VAULT_KEY);
+          if (rawLegacy) {
+            const parsed = JSON.parse(rawLegacy);
+            if (Array.isArray(parsed)) legacyItems = parsed;
+          }
+        } catch {}
+
+        if (legacyItems.length > 0 && VaultDB.db) {
+          for (const item of legacyItems) {
+            if (item?.sourceUrl) await VaultDB.putMeta(item);
+          }
+          try { localStorage.removeItem(LEGACY_VAULT_KEY); } catch {}
+        }
+
+        vaultCacheList = await VaultDB.getAllMeta();
+        renderVault();
+        renderHistory();
+        updateSequentialUI();
+      } catch {
+        vaultCacheList = [];
+        renderVault();
+      }
     }
 
     // ==========================================
@@ -3372,9 +4507,9 @@
         const icon512 = createPwaIconDataUrl(512);
         const startHref = location.protocol.startsWith('http') ? location.pathname || './' : './';
         const manifest = {
-          name: 'AllSnap Pro — Universal Video Downloader',
+          name: 'AllSnap Pro — Universal Video Downloader & Offline Vault',
           short_name: 'AllSnap Pro',
-          description: 'Free All-in-One & Universal Web HD Video Downloader with Batch Queue, Saved Vault & auto-updating PWA support.',
+          description: 'Free All-in-One & Universal Web HD Video Downloader with Offline Saved Vault, Sequential Play-All & auto-updating PWA support.',
           start_url: startHref,
           scope: './',
           display: 'standalone',
@@ -3432,7 +4567,7 @@
         });
 
         if (!isStandalone && !deferredInstallPrompt) {
-          pwaStatusText.textContent = 'PWA v4.1 Ready';
+          pwaStatusText.textContent = 'PWA v4.2 Ready';
         }
       } catch {
         if (!isStandalone) pwaStatusText.textContent = 'Place sw.js next to index.html on your server for auto-sync';
@@ -3499,8 +4634,8 @@
       { key: 'youtube', icon: 'fa-brands fa-youtube', color: '#ff574f', label: 'https://youtube.com/shorts/... (or youtu.be/...)', meta: 'MP4 + MP3', hint: 'YouTube Video / Shorts', fill: 'https://youtube.com/shorts/' },
       { key: 'x twitter dailymotion vimeo reddit', icon: 'fa-solid fa-globe', color: '#10f5a0', label: 'https://x.com/... | dailymotion.com | vimeo.com | archive.org', meta: 'Universal', hint: 'Any Live Website URL', fill: 'https://' }
     ];
-
-    function renderSuggestions() {
+    
+       function renderSuggestions() {
       const val = videoUrlInput.value.trim();
       const lower = val.toLowerCase();
       const rows = [];
@@ -3612,220 +4747,6 @@
     batchModeBtn.addEventListener('click', () => switchMode('batch'));
 
     // ==========================================
-    // PERMANENT SAVED VAULT (VIDEOS & SONGS — NEVER RESETS)
-    // ==========================================
-    const VAULT_KEY = 'allsnap_permanent_vault_v1';
-
-    function getVault() {
-      try {
-        const raw = JSON.parse(localStorage.getItem(VAULT_KEY) || '[]');
-        return Array.isArray(raw) ? raw : [];
-      } catch {
-        return [];
-      }
-    }
-
-    function setVault(list) {
-      try {
-        localStorage.setItem(VAULT_KEY, JSON.stringify(list));
-      } catch {}
-    }
-
-    function isSavedInVault(sourceUrl) {
-      return getVault().some((x) => x.sourceUrl === sourceUrl);
-    }
-
-    function detectMediaKind(sourceUrl, data) {
-      const u = (sourceUrl || '').toLowerCase();
-      const t = (data?.title || '').toLowerCase();
-      if (/\.(mp3|m4a|aac|ogg|wav)(\?|$)/i.test(u) || (!data?.previewVideoUrl && !data?.youtubeId && (t.includes('song') || t.includes('audio') || t.includes('mp3')))) {
-        return 'song';
-      }
-      if (/\b(song|music|naat|nasheed|lyrics|audio|mp3)\b/i.test(t) && (data?.platformKey === 'youtube' || data?.platformKey === 'vidmate')) {
-        return 'song';
-      }
-      return 'video';
-    }
-
-    function saveItemToVault(sourceUrl, data, explicitKind = null) {
-      const list = getVault();
-      const existing = list.find((x) => x.sourceUrl === sourceUrl);
-      const kind = explicitKind || existing?.mediaType || detectMediaKind(sourceUrl, data);
-      const entry = {
-        sourceUrl,
-        mediaType: kind,
-        platformKey: data.platformKey || detectPlatform(sourceUrl) || 'web',
-        platformLabel: data.platformLabel || 'Video',
-        platformIcon: data.platformIcon || 'fa-solid fa-video',
-        title: data.title || 'Saved Media',
-        author: data.author || 'Creator',
-        poster: data.poster || data.previewImageUrl || '',
-        data: data,
-        savedAt: existing?.savedAt || Date.now()
-      };
-      const updated = [entry, ...list.filter((x) => x.sourceUrl !== sourceUrl)];
-      setVault(updated);
-      renderVault();
-      renderHistory();
-      updateSaveToVaultButtonState();
-    }
-
-    function removeFromVault(sourceUrl) {
-      const updated = getVault().filter((x) => x.sourceUrl !== sourceUrl);
-      setVault(updated);
-      renderVault();
-      renderHistory();
-      updateSaveToVaultButtonState();
-    }
-
-    function toggleVaultItemType(sourceUrl) {
-      const updated = getVault().map((x) => {
-        if (x.sourceUrl !== sourceUrl) return x;
-        return { ...x, mediaType: x.mediaType === 'song' ? 'video' : 'song' };
-      });
-      setVault(updated);
-      renderVault();
-    }
-
-    function updateSaveToVaultButtonState() {
-      if (!currentResultPayload) return;
-      const saved = isSavedInVault(currentResultPayload.rawUrl);
-      saveToVaultBtn.classList.toggle('saved', saved);
-      saveToVaultBtn.innerHTML = saved
-        ? '<i class="fa-solid fa-bookmark"></i> <span>Saved Forever</span>'
-        : '<i class="fa-regular fa-bookmark"></i> <span>Save Forever</span>';
-    }
-
-    saveToVaultBtn.addEventListener('click', () => {
-      if (!currentResultPayload) return;
-      const { rawUrl, data } = currentResultPayload;
-      if (isSavedInVault(rawUrl)) {
-        removeFromVault(rawUrl);
-        showToast('Removed from Permanent Saved Vault', 'fa-regular fa-bookmark');
-      } else {
-        saveItemToVault(rawUrl, data);
-        showToast('Saved Forever! This will never reset after 48h.', 'fa-solid fa-vault');
-      }
-    });
-
-    function renderVault() {
-      const list = getVault();
-      refreshStats();
-      clearVaultBtn.style.display = list.length > 0 ? 'inline-flex' : 'none';
-
-      const q = (vaultSearchInput.value || '').trim().toLowerCase();
-      const filtered = list.filter((item) => {
-        const typeMatch = currentVaultFilter === 'all' || item.mediaType === currentVaultFilter;
-        const searchMatch = !q || (item.title || '').toLowerCase().includes(q) || (item.author || '').toLowerCase().includes(q);
-        return typeMatch && searchMatch;
-      });
-
-      vaultGrid.innerHTML = '';
-      if (list.length === 0) {
-        vaultGrid.innerHTML = `
-          <div class="vault-empty" style="grid-column: 1 / -1;">
-            <i class="fa-solid fa-vault" style="font-size:1.4rem; color:var(--success); margin-bottom:6px; display:block;"></i>
-            <strong>Your Permanent Vault is empty.</strong><br />
-            Fetch any Video or Song and tap <strong>"Save Forever"</strong> (or click the <i class="fa-solid fa-bookmark"></i> icon on Recent Downloads) to keep it here permanently—it will <strong>never reset after 48 hours</strong>!
-          </div>
-        `;
-        return;
-      }
-
-      if (filtered.length === 0) {
-        vaultGrid.innerHTML = '<div style="color:var(--muted); font-size:0.86rem; grid-column:1/-1; text-align:center; padding:12px;">No matching saved videos or songs found.</div>';
-        return;
-      }
-
-      filtered.forEach((item) => {
-        const isSong = item.mediaType === 'song';
-        const card = document.createElement('div');
-        card.className = 'vault-item';
-        card.innerHTML = `
-          <div class="vault-top">
-            <div class="history-thumb">
-              ${item.poster ? `<img src="${item.poster}" alt="thumb" onerror="this.remove()" />` : `<i class="${isSong ? 'fa-solid fa-music' : item.platformIcon}"></i>`}
-            </div>
-            <div class="history-meta">
-              <div class="vault-type-row">
-                <div class="history-plat"><i class="${item.platformIcon}"></i> ${item.platformLabel}</div>
-                <button type="button" class="vault-type-badge ${isSong ? 'song' : ''}" title="Click to switch between Video and Song">
-                  <i class="${isSong ? 'fa-solid fa-music' : 'fa-solid fa-film'}"></i> ${isSong ? 'Song' : 'Video'}
-                </button>
-              </div>
-              <div class="history-title">${item.title}</div>
-              <div class="history-author">${item.author}</div>
-            </div>
-          </div>
-          <div class="vault-actions">
-            <button type="button" class="mini-btn primary vault-open-btn">
-              <i class="fa-solid fa-play"></i> Open
-            </button>
-            <button type="button" class="mini-btn vault-refetch-btn" title="Re-fetch fresh HD link">
-              <i class="fa-solid fa-rotate"></i> Re-Fetch
-            </button>
-            <button type="button" class="vault-del-btn" title="Remove from Saved Vault">
-              <i class="fa-solid fa-trash"></i>
-            </button>
-          </div>
-        `;
-
-        const openSaved = () => {
-          if (item.data && item.data.buttons && item.data.buttons.length > 0) {
-            renderResultData(item.sourceUrl, item.data);
-          } else {
-            if (batchPanel.classList.contains('active')) switchMode('single');
-            videoUrlInput.value = item.sourceUrl;
-            updateInputState();
-            downloadForm.dispatchEvent(new Event('submit'));
-          }
-        };
-
-        card.querySelector('.vault-top').addEventListener('click', (e) => {
-          if (e.target.closest('.vault-type-badge')) return;
-          openSaved();
-        });
-        card.querySelector('.vault-open-btn').addEventListener('click', openSaved);
-        card.querySelector('.vault-type-badge').addEventListener('click', (e) => {
-          e.stopPropagation();
-          toggleVaultItemType(item.sourceUrl);
-          showToast(`Tagged as ${isSong ? 'Video' : 'Song'}`, 'fa-solid fa-tag');
-        });
-        card.querySelector('.vault-refetch-btn').addEventListener('click', () => {
-          if (batchPanel.classList.contains('active')) switchMode('single');
-          videoUrlInput.value = item.sourceUrl;
-          updateInputState();
-          downloadForm.dispatchEvent(new Event('submit'));
-        });
-        card.querySelector('.vault-del-btn').addEventListener('click', () => {
-          removeFromVault(item.sourceUrl);
-          showToast('Removed from Permanent Vault', 'fa-solid fa-trash');
-        });
-
-        vaultGrid.appendChild(card);
-      });
-    }
-
-    vaultFilterBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        vaultFilterBtns.forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentVaultFilter = btn.dataset.vfilter;
-        renderVault();
-      });
-    });
-
-    vaultSearchInput.addEventListener('input', renderVault);
-
-    clearVaultBtn.addEventListener('click', () => {
-      setVault([]);
-      renderVault();
-      renderHistory();
-      updateSaveToVaultButtonState();
-      showToast('All items removed from Permanent Vault', 'fa-solid fa-trash-can');
-    });
-
-    // ==========================================
     // RECENT DOWNLOADS HISTORY (48H AUTO-RESET + PIN)
     // ==========================================
     const HISTORY_KEY = 'allsnap_pro_history_48h_v1';
@@ -3911,29 +4832,29 @@
         card.className = `history-item ${item.pinned ? 'pinned' : ''}`;
         card.innerHTML = `
           <div class="history-thumb">
-            ${item.poster ? `<img src="${item.poster}" alt="thumb" onerror="this.remove()" />` : `<i class="${item.platformIcon}"></i>`}
+            ${item.poster ? `<img src="${item.poster}" loading="lazy" alt="thumb" onerror="this.remove()" />` : `<i class="${item.platformIcon}"></i>`}
           </div>
           <div class="history-meta">
             <div class="history-plat"><i class="${item.platformIcon}"></i> ${item.platformLabel}</div>
             <div class="history-title">${item.title}</div>
             <div class="history-author">${item.author}</div>
           </div>
-          <button type="button" class="save-vault-mini-btn ${inVault ? 'active' : ''}" title="${inVault ? 'Saved Forever in Vault' : 'Save Forever (No 48h Reset)'}">
+          <button type="button" class="save-vault-mini-btn ${inVault ? 'active' : ''}" title="${inVault ? 'Saved Forever in Vault' : 'Save Forever (Offline + No 48h Reset)'}">
             <i class="${inVault ? 'fa-solid' : 'fa-regular'} fa-bookmark"></i>
           </button>
           <button type="button" class="pin-btn ${item.pinned ? 'active' : ''}" title="${item.pinned ? 'Unpin' : 'Pin Favorite (Never Expires)'}">
             <i class="fa-solid fa-thumbtack"></i>
           </button>
         `;
-        card.addEventListener('click', (e) => {
+        card.addEventListener('click', async (e) => {
           if (e.target.closest('.save-vault-mini-btn')) {
             e.stopPropagation();
             if (inVault) {
-              removeFromVault(item.sourceUrl);
+              await removeFromVault(item.sourceUrl);
               showToast('Removed from Saved Vault', 'fa-regular fa-bookmark');
             } else {
-              saveItemToVault(item.sourceUrl, item.fullData || item);
-              showToast('Saved Forever to Vault! (Never resets after 48h)', 'fa-solid fa-vault');
+              await saveItemToVault(item.sourceUrl, item.fullData || item);
+              showToast('Saved Forever & caching for Offline playback!', 'fa-solid fa-vault');
             }
             return;
           }
@@ -3943,6 +4864,17 @@
             showToast(item.pinned ? 'Removed from Pinned' : 'Pinned! Protected from 48h auto-reset', 'fa-solid fa-thumbtack');
             return;
           }
+
+          if (!navigator.onLine) {
+            const vaultItem = vaultCacheList.find((v) => v.sourceUrl === item.sourceUrl && v.hasOfflineBlob);
+            if (vaultItem) {
+              await openVaultItem(vaultItem, false);
+            } else {
+              showToast('Offline Mode: Only Offline-Ready Saved Vault videos & songs can play offline!', 'fa-solid fa-wifi');
+            }
+            return;
+          }
+
           if (batchPanel.classList.contains('active')) switchMode('single');
           videoUrlInput.value = item.sourceUrl;
           updateInputState();
@@ -3972,7 +4904,6 @@
       showToast('Unpinned recent history cleared!', 'fa-solid fa-trash-can');
     });
 
-    renderVault();
     renderHistory();
     setInterval(renderHistory, 60000);
 
@@ -4227,20 +5158,27 @@
       }
     }
 
+    function stopAllMediaPlayers() {
+      cancelAutoRestartCountdown();
+      cleanupHls();
+      videoPreview.pause();
+      songAudioPlayer.pause();
+      audioSync.pause();
+      videoPreview.src = '';
+      songAudioPlayer.src = '';
+      audioSync.src = '';
+      ytIframeFallback.src = '';
+      imagePreview.src = '';
+      revokeActiveBlobUrl();
+    }
+
     function openPage(pageName) {
       if (pageName === 'result') {
         homePage.classList.remove('active');
         resultPage.classList.add('active');
         if (location.hash !== '#video') history.pushState({ page: 'result' }, '', '#video');
       } else {
-        cancelAutoRestartCountdown();
-        cleanupHls();
-        videoPreview.pause();
-        audioSync.pause();
-        videoPreview.src = '';
-        audioSync.src = '';
-        ytIframeFallback.src = '';
-        imagePreview.src = '';
+        stopAllMediaPlayers();
         resultPage.classList.remove('active');
         homePage.classList.add('active');
         if (location.hash === '#video') history.pushState({ page: 'home' }, '', '#home');
@@ -4273,11 +5211,7 @@
         homePage.classList.remove('active');
         resultPage.classList.add('active');
       } else {
-        cancelAutoRestartCountdown();
-        cleanupHls();
-        videoPreview.pause();
-        audioSync.pause();
-        ytIframeFallback.src = '';
+        stopAllMediaPlayers();
         resultPage.classList.remove('active');
         homePage.classList.add('active');
       }
@@ -4289,30 +5223,35 @@
         speedBtns.forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
         videoPreview.playbackRate = rate;
+        songAudioPlayer.playbackRate = rate;
         if (needsAudioSync) audioSync.playbackRate = rate;
         showToast(`Playback speed: ${rate}x`, 'fa-solid fa-gauge-high');
       });
     });
 
     loopToggleBtn.addEventListener('click', () => {
-      videoPreview.loop = !videoPreview.loop;
-      if (needsAudioSync) audioSync.loop = videoPreview.loop;
-      loopToggleBtn.classList.toggle('active', videoPreview.loop);
-      if (videoPreview.loop) cancelAutoRestartCountdown();
-      showToast(videoPreview.loop ? 'Instant Loop Mode Enabled' : 'Instant Loop Mode Disabled', 'fa-solid fa-repeat');
+      const nextLoop = !getActivePlayerElement().loop;
+      videoPreview.loop = nextLoop;
+      songAudioPlayer.loop = nextLoop;
+      if (needsAudioSync) audioSync.loop = nextLoop;
+      loopToggleBtn.classList.toggle('active', nextLoop);
+      if (nextLoop) cancelAutoRestartCountdown();
+      showToast(nextLoop ? 'Instant Loop Mode Enabled' : 'Instant Loop Mode Disabled', 'fa-solid fa-repeat');
     });
 
     muteToggleBtn.addEventListener('click', () => {
-      videoPreview.muted = !videoPreview.muted;
-      if (needsAudioSync) audioSync.muted = videoPreview.muted;
-      muteToggleBtn.classList.toggle('active', videoPreview.muted);
-      muteToggleBtn.innerHTML = videoPreview.muted
+      const nextMuted = !getActivePlayerElement().muted;
+      videoPreview.muted = nextMuted;
+      songAudioPlayer.muted = nextMuted;
+      if (needsAudioSync) audioSync.muted = nextMuted;
+      muteToggleBtn.classList.toggle('active', nextMuted);
+      muteToggleBtn.innerHTML = nextMuted
         ? '<i class="fa-solid fa-volume-xmark"></i> Muted'
         : '<i class="fa-solid fa-volume-high"></i> Sound';
     });
 
     captureFrameBtn.addEventListener('click', () => {
-      if (!videoPreview.videoWidth) {
+      if (!videoPreview.videoWidth || videoPreview.style.display === 'none') {
         showToast('Play or load the video preview first to capture a frame!', 'fa-solid fa-camera');
         return;
       }
@@ -4339,7 +5278,7 @@
         } else if (videoPreview.requestPictureInPicture && videoPreview.style.display !== 'none') {
           await videoPreview.requestPictureInPicture();
         } else {
-          showToast('Picture-in-Picture is only available for active MP4 previews.', 'fa-solid fa-circle-info');
+          showToast('Picture-in-Picture is only available for active video previews.', 'fa-solid fa-circle-info');
         }
       } catch {
         showToast('Could not start Picture-in-Picture.', 'fa-solid fa-triangle-exclamation');
@@ -4356,6 +5295,7 @@
         audioSync.play().catch(() => {});
       }
     });
+    songAudioPlayer.addEventListener('play', cancelAutoRestartCountdown);
     videoPreview.addEventListener('pause', () => { if (needsAudioSync) audioSync.pause(); });
     videoPreview.addEventListener('seeked', () => { if (needsAudioSync && audioSync.src) audioSync.currentTime = videoPreview.currentTime; });
     videoPreview.addEventListener('volumechange', () => {
@@ -4367,7 +5307,7 @@
     videoPreview.addEventListener('ratechange', () => { if (needsAudioSync) audioSync.playbackRate = videoPreview.playbackRate; });
 
     videoPreview.addEventListener('error', () => {
-      if (activeYouTubeId && resultPage.classList.contains('active')) {
+      if (activeYouTubeId && resultPage.classList.contains('active') && navigator.onLine) {
         videoPreview.style.display = 'none';
         studioBar.style.display = 'none';
         ytIframeFallback.style.display = 'block';
@@ -4858,7 +5798,7 @@
               platformKey: 'instagram', platformLabel: 'Instagram', platformIcon: 'fa-brands fa-instagram',
               author: username ? (username.startsWith('@') ? username : '@' + username) : 'Instagram Creator',
               handle: 'Instagram Reel / Video', avatar: '', title: caption || 'Instagram Video Ready',
-              duration: '', poster: cleanEscapedUrl(imgSrc), previewVideoUrl: videoUrl, audioSyncUrl: '', isVertical
+              duration: '', poster: cleanEscapedUrl(imgSrc), previewVideoUrl: videoUrl, audioSyncUrl: '', isVertical: true, buttons
             };
           } else if (imgSrc && !imgSrc.includes('profile_pic')) {
             const cleanImg = cleanEscapedUrl(imgSrc);
@@ -5202,7 +6142,8 @@
         duration: duration || '',
         poster,
         previewVideoUrl: previewCapable,
-        previewImageUrl: !previewCapable && poster ? poster : '',
+        previewAudioUrl: !previewCapable && uniqueAudios[0] ? uniqueAudios[0] : '',
+        previewImageUrl: !previewCapable && !uniqueAudios[0] && poster ? poster : '',
         youtubeId: extraEmbedId || '',
         audioSyncUrl: '',
         isVertical: false,
@@ -5754,6 +6695,11 @@
     // ==========================================
     async function triggerDownload(url, filename, btn, openOnly = false) {
       if (!url) return;
+      if (!navigator.onLine && !url.startsWith('blob:')) {
+        showToast('You are offline! Connect to internet to download external links.', 'fa-solid fa-wifi');
+        return;
+      }
+
       const bar = btn.querySelector('.dl-progress-bar');
       const content = btn.querySelector('.dl-btn-content');
       const originalHTML = content.innerHTML;
@@ -5852,7 +6798,7 @@
     // ==========================================
     // RENDER RESULT PAGE HELPER
     // ==========================================
-    function renderResultData(rawUrl, data) {
+    function renderResultData(rawUrl, data, autoPlay = false) {
       cancelAutoRestartCountdown();
       cleanupHls();
       needsAudioSync = Boolean(data.audioSyncUrl);
@@ -5861,15 +6807,22 @@
 
       videoPreview.style.display = 'none';
       imagePreview.style.display = 'none';
+      songFallbackVisual.style.display = 'none';
+      songAudioPlayer.style.display = 'none';
       ytIframeFallback.style.display = 'none';
       ytIframeFallback.src = '';
       videoPreview.src = '';
+      songAudioPlayer.src = '';
       audioSync.src = '';
 
       videoPreview.muted = false;
+      songAudioPlayer.muted = false;
       videoPreview.loop = false;
+      songAudioPlayer.loop = false;
       videoPreview.volume = 1;
+      songAudioPlayer.volume = 1;
       videoPreview.playbackRate = 1;
+      songAudioPlayer.playbackRate = 1;
       loopToggleBtn.classList.remove('active');
       muteToggleBtn.classList.remove('active');
       muteToggleBtn.innerHTML = '<i class="fa-solid fa-volume-high"></i> Sound';
@@ -5889,6 +6842,22 @@
         }
 
         if (data.audioSyncUrl) audioSync.src = data.audioSyncUrl;
+        if (autoPlay) {
+          videoPreview.play().catch(() => {});
+        }
+      } else if (data.previewAudioUrl) {
+        songAudioPlayer.style.display = 'block';
+        studioBar.style.display = 'flex';
+        songAudioPlayer.src = data.previewAudioUrl;
+        if (data.poster && navigator.onLine) {
+          imagePreview.style.display = 'block';
+          imagePreview.src = data.poster;
+        } else {
+          songFallbackVisual.style.display = 'flex';
+        }
+        if (autoPlay) {
+          songAudioPlayer.play().catch(() => {});
+        }
       } else if (data.previewImageUrl) {
         imagePreview.style.display = 'block';
         studioBar.style.display = 'none';
@@ -5924,28 +6893,59 @@
       authorHandle.textContent = data.handle;
       videoTitle.textContent = data.title;
 
+      studioCleanTag.innerHTML = data._isOfflinePlayback
+        ? '<i class="fa-solid fa-plane-circle-check"></i> Playing from Offline IndexedDB Vault • Zero Internet Needed'
+        : '<i class="fa-solid fa-circle-check"></i> Clean HD Stream • Original Audio Ready';
+
       activeShareData = {
         title: data.title,
         url: rawUrl,
-        directUrl: data.previewVideoUrl || data.buttons[0]?.url || data.previewImageUrl || ''
+        directUrl: (data.previewVideoUrl && !data.previewVideoUrl.startsWith('blob:'))
+          ? data.previewVideoUrl
+          : data.buttons[0]?.url || data.previewImageUrl || ''
       };
 
       currentResultPayload = { rawUrl, data };
       updateSaveToVaultButtonState();
+      updateStudioQueueBar();
 
-      saveHistoryItem({
-        sourceUrl: rawUrl,
-        platformKey: data.platformKey || detectPlatform(rawUrl) || 'web',
-        platformLabel: data.platformLabel,
-        platformIcon: data.platformIcon,
-        title: data.title,
-        author: data.author,
-        poster: data.poster || data.previewImageUrl || '',
-        fullData: data
-      });
+      if (!data._isOfflinePlayback) {
+        saveHistoryItem({
+          sourceUrl: rawUrl,
+          platformKey: data.platformKey || detectPlatform(rawUrl) || 'web',
+          platformLabel: data.platformLabel,
+          platformIcon: data.platformIcon,
+          title: data.title,
+          author: data.author,
+          poster: data.poster || data.previewImageUrl || '',
+          fullData: data
+        });
+      }
 
       downloadActions.innerHTML = '';
-      data.buttons.forEach((b) => {
+      if (data._isOfflinePlayback && (data.previewVideoUrl || data.previewAudioUrl)) {
+        const offUrl = data.previewVideoUrl || data.previewAudioUrl;
+        const offExt = data.previewAudioUrl ? 'mp3' : 'mp4';
+        const safeName = (data.title || 'AllSnap_Offline').replace(/[^\w\s-]/g, '').trim().replace(/\s+/g, '_') || 'AllSnap_Offline';
+        const offBtn = document.createElement('button');
+        offBtn.className = 'dl-btn dl-primary';
+        offBtn.innerHTML = `
+          <span class="dl-progress-bar"></span>
+          <span class="dl-btn-content"><i class="fa-solid fa-floppy-disk"></i> Export Offline Cached File (.${offExt})</span>
+        `;
+        offBtn.addEventListener('click', () => {
+          const a = document.createElement('a');
+          a.href = offUrl;
+          a.download = `${safeName}.${offExt}`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          showToast('Exported offline file to Downloads!', 'fa-solid fa-circle-check');
+        });
+        downloadActions.appendChild(offBtn);
+      }
+
+      (data.buttons || []).forEach((b) => {
         const btn = document.createElement('button');
         btn.className = `dl-btn ${b.style}`;
         btn.innerHTML = `
@@ -5957,7 +6957,10 @@
       });
 
       hasLoadedMedia = true;
-      openPage('result');
+      homePage.classList.remove('active');
+      resultPage.classList.add('active');
+      if (location.hash !== '#video') history.pushState({ page: 'result' }, '', '#video');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     // ==========================================
@@ -5993,7 +6996,7 @@
         badge: '<i class="fa-solid fa-sparkles"></i> Official Ad • 15s',
         icon: '<i class="fa-brands fa-whatsapp"></i>',
         title: 'Join Our Official WhatsApp Channel!',
-        desc: 'Unlock instant update alerts, pro downloading tips, and early access to new AllSnap Pro v4.1 features.',
+        desc: 'Unlock instant update alerts, pro downloading tips, and early access to new AllSnap Pro v4.2 features.',
         perks: `
           <span class="wa-ad-perk"><i class="fa-solid fa-bolt" style="color:var(--accent-1);"></i> Instant Updates</span>
           <span class="wa-ad-perk"><i class="fa-solid fa-crown" style="color:var(--accent-4);"></i> VIP Tips</span>
@@ -6064,7 +7067,7 @@
     }
 
     // ==========================================
-    // SINGLE FORM SUBMISSION
+    // SINGLE FORM SUBMISSION (BLOCKED OFFLINE; ONLY SAVED VAULT PLAYS OFFLINE)
     // ==========================================
     function setLoaderStep(stage) {
       [step1, step2, step3].forEach((el) => el.classList.remove('active', 'done'));
@@ -6084,6 +7087,12 @@
       e.preventDefault();
       errorMsg.innerHTML = '';
       suggestionsBox.classList.remove('open');
+
+      if (!navigator.onLine) {
+        errorMsg.innerHTML = '<i class="fa-solid fa-wifi"></i> You are offline! Fetching new links requires internet. Only your <strong>Offline-Ready Saved Vault</strong> videos &amp; songs can play offline below.';
+        showToast('Offline Mode: Open a Saved Vault video or song below!', 'fa-solid fa-plane-circle-check');
+        return;
+      }
 
       let rawUrl = unwrapRedirectUrl(videoUrlInput.value.trim());
       if (rawUrl && !/^https?:\/\//i.test(rawUrl) && rawUrl.includes('.')) {
@@ -6145,6 +7154,7 @@
 
       if (fetchData) {
         incrementTotalCount();
+        revokeActiveBlobUrl();
         renderResultData(rawUrl, fetchData);
       }
     });
@@ -6178,7 +7188,10 @@
           openBtn.type = 'button';
           openBtn.className = 'mini-btn primary';
           openBtn.innerHTML = '<i class="fa-solid fa-play"></i> Open Studio';
-          openBtn.addEventListener('click', () => renderResultData(item.url, item.data));
+          openBtn.addEventListener('click', () => {
+            revokeActiveBlobUrl();
+            renderResultData(item.url, item.data);
+          });
           btnsDiv.appendChild(openBtn);
         }
         batchList.appendChild(row);
@@ -6195,6 +7208,11 @@
     });
 
     runBatchBtn.addEventListener('click', async () => {
+      if (!navigator.onLine) {
+        showToast('Offline Mode: Batch fetching requires internet. Play Saved Vault items offline!', 'fa-solid fa-wifi');
+        return;
+      }
+
       const lines = batchTextarea.value
         .split(/\r?\n/)
         .map((l) => unwrapRedirectUrl(l.trim()))
@@ -6259,8 +7277,10 @@
     });
 
     // ==========================================
-    // PWA SHARE TARGET & ?url= AUTO-LOADER
+    // PWA SHARE TARGET & ?url= AUTO-LOADER + VAULT BOOT
     // ==========================================
+    initVaultSystem();
+
     (function handleIncomingSharedUrl() {
       try {
         const params = new URLSearchParams(window.location.search);
@@ -6270,7 +7290,9 @@
           videoUrlInput.value = cleaned;
           updateInputState();
           history.replaceState({}, '', location.pathname);
-          setTimeout(() => downloadForm.dispatchEvent(new Event('submit')), 250);
+          if (navigator.onLine) {
+            setTimeout(() => downloadForm.dispatchEvent(new Event('submit')), 250);
+          }
         }
       } catch {}
     })();
